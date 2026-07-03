@@ -1,0 +1,89 @@
+{
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_custom_target"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/3rdparty/tbb/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 255,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "tbb_def_files::@f9c2ca0f4ee9d3a7c85d",
+	"name" : "tbb_def_files",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/tbb",
+		"source" : "3rdparty/MeshFEM/3rdparty/tbb"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				1
+			]
+		},
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				2,
+				3
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"isGenerated" : true,
+			"path" : "build-py310/3rdparty/MeshFEM/tbb/CMakeFiles/tbb_def_files",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build-py310/3rdparty/MeshFEM/tbb/CMakeFiles/tbb_def_files.rule",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"path" : "3rdparty/MeshFEM/3rdparty/tbb/src/tbb/mac64-tbb-export.def",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 0,
+			"path" : "3rdparty/MeshFEM/3rdparty/tbb/src/tbbmalloc/mac64-tbbmalloc-export.def",
+			"sourceGroupIndex" : 2
+		}
+	],
+	"type" : "UTILITY"
+}

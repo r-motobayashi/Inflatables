@@ -1,0 +1,104 @@
+{
+	"abstract" : true,
+	"backtrace" : 3,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include",
+			"set_property"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Common.cmake",
+			"3rdparty/MeshFEM/3rdparty/pybind11/CMakeLists.txt",
+			"3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Tools.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 169,
+				"parent" : 0
+			},
+			{
+				"file" : 0,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 62,
+				"parent" : 2
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 63,
+				"parent" : 2
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 201,
+				"parent" : 2
+			},
+			{
+				"file" : 2,
+				"parent" : 5
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 118,
+				"parent" : 6
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pybind11::embed::@38518f3fa8cd7261e672",
+	"imported" : true,
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "pybind11::pybind11::@38518f3fa8cd7261e672"
+		},
+		{
+			"backtrace" : 7,
+			"id" : "pybind11::pybind11::@38518f3fa8cd7261e672"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "pybind11::pybind11::@38518f3fa8cd7261e672"
+		},
+		{
+			"backtrace" : 7,
+			"id" : "pybind11::pybind11::@38518f3fa8cd7261e672"
+		},
+		{
+			"backtrace" : 7,
+			"fragment" : "/Users/ryosukemotobayashi/.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/lib/libpython3.10.dylib"
+		}
+	],
+	"name" : "pybind11::embed",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/3rdparty/pybind11",
+		"source" : "3rdparty/MeshFEM/3rdparty/pybind11"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

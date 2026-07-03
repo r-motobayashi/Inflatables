@@ -22,7 +22,7 @@ def getBdryWallVars(isheet):
     """
     import numpy as np
     m = isheet.mesh()
-    isTrueWallVertex = np.zeros(m.numVertices(), dtype=np.bool)
+    isTrueWallVertex = np.zeros(m.numVertices(), dtype=bool)
     isTrueWallVertex[isheet.trueWallVertices()] = True
     bv = m.boundaryVertices()
     bdryWallVertices = [v for v in bv if isTrueWallVertex[v]]

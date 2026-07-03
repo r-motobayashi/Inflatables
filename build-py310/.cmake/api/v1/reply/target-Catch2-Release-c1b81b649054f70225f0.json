@@ -1,0 +1,41 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/3rdparty/Catch2/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 67,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "Catch2::@887e1943b9586a9b1e8f",
+	"name" : "Catch2",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/3rdparty/Catch2",
+		"source" : "3rdparty/MeshFEM/3rdparty/Catch2"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

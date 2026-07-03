@@ -468,7 +468,7 @@ def getWallIndicatorColors(isheet, tubeColor = [1, 1, 1, 0.5]):
 
 def explodeFaceColors(V, F, N, FColors):
     nRepV = 3 * F.shape[0]
-    FRep = np.arange(np.prod(F.shape), dtype=np.int).reshape(-1, 3)
+    FRep = np.arange(np.prod(F.shape), dtype=int).reshape(-1, 3)
     VColors = np.empty((nRepV, FColors.shape[1]))
     VColors[FRep] = np.repeat(FColors[:, np.newaxis, :], 3, 1)
     return V[F].reshape(-1, 3), FRep, N[F].reshape(-1, 3), VColors
@@ -490,7 +490,7 @@ def saveColoredComponentMeshes(pathPrefix, m, wallLabels, colors, numTopSheetTri
     # Note: the tube mesh may be non-manifold, so directly calling `tubeMesh.vertexNormals()` may hang.
     mesh_operations.saveOBJWithNormals(f'{pathPrefix}.tubes.obj', tubeMesh.vertices(), tubeMesh.triangles(), mesh_operations.getVertexNormals(tubeMesh))
 
-    includeTri = np.zeros(len(wallLabels), dtype=np.bool)
+    includeTri = np.zeros(len(wallLabels), dtype=bool)
     for i, c in enumerate(colors):
         filename = f'{pathPrefix}.wall_color_' + '_'.join(map(lambda x: str(int(x)), c[0:-1] * 255)) + '.obj'
         includeTri[:numTopSheetTris] = (wallLabels == i)[:numTopSheetTris] # discard the coinciding bottom sheet wall triangles (if numTopSheetTris is not None)
@@ -541,7 +541,7 @@ def saveTubeAndWallMeshes(pathPrefix, isheet, scale=1.0):
     # Note: the tube mesh may be non-manifold, so directly calling `tubeMesh.vertexNormals()` may hang.
     mesh_operations.saveOBJWithNormals(f'{pathPrefix}.tubes.obj', tubeMesh.vertices(), tubeMesh.triangles(), mesh_operations.getVertexNormals(tubeMesh))
 
-    includeTri = np.zeros(len(wallLabels), dtype=np.bool)
+    includeTri = np.zeros(len(wallLabels), dtype=bool)
     includeTri[:numTopSheetTris] = (wallLabels >= 0)[:numTopSheetTris]
     wallMesh = mesh.Mesh(*mesh_operations.removeDanglingVertices(V, F[includeTri]), embeddingDimension=3)
     # Like with the tube mesh, vertexNormals() can hang...

@@ -1,0 +1,146 @@
+{
+	"abstract" : true,
+	"artifacts" : 
+	[
+		{
+			"path" : "/opt/homebrew/lib/libboost_atomic.dylib"
+		}
+	],
+	"backtrace" : 14,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include",
+			"find_package",
+			"boost_find_component",
+			"set_property"
+		],
+		"files" : 
+		[
+			"/opt/homebrew/lib/cmake/boost_atomic-1.90.0/libboost_atomic-variant-shared.cmake",
+			"/opt/homebrew/lib/cmake/boost_atomic-1.90.0/boost_atomic-config.cmake",
+			"/opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config.cmake",
+			"/opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake",
+			"/opt/homebrew/share/cmake/Modules/FindBoost.cmake",
+			"3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake",
+			"3rdparty/MeshFEM/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 6
+			},
+			{
+				"command" : 1,
+				"file" : 6,
+				"line" : 105,
+				"parent" : 0
+			},
+			{
+				"file" : 5,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 5,
+				"line" : 32,
+				"parent" : 2
+			},
+			{
+				"file" : 4,
+				"parent" : 3
+			},
+			{
+				"command" : 2,
+				"file" : 4,
+				"line" : 610,
+				"parent" : 4
+			},
+			{
+				"file" : 3,
+				"parent" : 5
+			},
+			{
+				"command" : 3,
+				"file" : 3,
+				"line" : 262,
+				"parent" : 6
+			},
+			{
+				"command" : 2,
+				"file" : 3,
+				"line" : 141,
+				"parent" : 7
+			},
+			{
+				"file" : 2,
+				"parent" : 8
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 102,
+				"parent" : 9
+			},
+			{
+				"file" : 1,
+				"parent" : 10
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 53,
+				"parent" : 11
+			},
+			{
+				"file" : 0,
+				"parent" : 12
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 58,
+				"parent" : 13
+			},
+			{
+				"command" : 4,
+				"file" : 1,
+				"line" : 103,
+				"parent" : 11
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "Boost::atomic::@da7b9902ae14ba60aa70",
+	"imported" : true,
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 15,
+			"id" : "Boost::headers::@da7b9902ae14ba60aa70"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 15,
+			"id" : "Boost::headers::@da7b9902ae14ba60aa70"
+		}
+	],
+	"local" : true,
+	"name" : "Boost::atomic",
+	"nameOnDisk" : "libboost_atomic.dylib",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM",
+		"source" : "3rdparty/MeshFEM"
+	},
+	"sources" : [],
+	"type" : "SHARED_LIBRARY"
+}

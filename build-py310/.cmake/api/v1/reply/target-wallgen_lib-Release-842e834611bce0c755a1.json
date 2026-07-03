@@ -1,0 +1,303 @@
+{
+	"archive" : {},
+	"artifacts" : 
+	[
+		{
+			"path" : "wall_generation/libwallgen_lib.a"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries",
+			"target_include_directories"
+		],
+		"files" : 
+		[
+			"wall_generation/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 4,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 8,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 7,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "StripePatterns::@cd6c54ca712156b472d3"
+		}
+	],
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : " -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++14 -arch arm64 -fPIC   -fdiagnostics-color=always"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-fvisibility=hidden"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 2,
+					"define" : "BENCHMARK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_ATOMIC_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_ATOMIC_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_CONTAINER_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_CONTAINER_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_FILESYSTEM_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_FILESYSTEM_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_PROGRAM_OPTIONS_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_PROGRAM_OPTIONS_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "MESHFEM_WITH_TBB"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 3,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/wall_generation/."
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/MeshFEM/.."
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/build-py310/exports"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/StripePatterns/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json/nlohmann"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/optional/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/triangle"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tinyexpr"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/opt/homebrew/include/suitesparse"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/opt/homebrew/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/spectra/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tbb/include"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					2
+				],
+				"standard" : "14"
+			},
+			"sourceIndexes" : 
+			[
+				0,
+				1
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_tinyexpr::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "tbb::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "tbbmalloc::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "triangle::@357a7ab48b9ad1cb04dd"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "StripePatterns::@cd6c54ca712156b472d3"
+		}
+	],
+	"id" : "wallgen_lib::@a9fe6fcaec7f99def3fb",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "StripePatterns::@cd6c54ca712156b472d3"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "StripePatterns::@cd6c54ca712156b472d3"
+		}
+	],
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "StripePatterns::@cd6c54ca712156b472d3"
+		}
+	],
+	"name" : "wallgen_lib",
+	"nameOnDisk" : "libwallgen_lib.a",
+	"paths" : 
+	{
+		"build" : "wall_generation",
+		"source" : "wall_generation"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "wall_generation/evaluate_stripe_field.cc",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "wall_generation/extract_contours.cc",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "STATIC_LIBRARY"
+}

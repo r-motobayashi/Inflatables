@@ -1,0 +1,92 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 31,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 33,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 57,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "offscreen_renderer::@d6522da38f761f4c3437",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_eigen::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "GLEW::GLEW::@d6522da38f761f4c3437"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "PNG::PNG::@d6522da38f761f4c3437"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_eigen::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "GLEW::GLEW::@d6522da38f761f4c3437"
+		},
+		{
+			"backtrace" : 2,
+			"fragment" : "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework"
+		},
+		{
+			"backtrace" : 2,
+			"fragment" : "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework"
+		},
+		{
+			"backtrace" : 3,
+			"id" : "PNG::PNG::@d6522da38f761f4c3437"
+		}
+	],
+	"name" : "offscreen_renderer",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer",
+		"source" : "3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

@@ -1,0 +1,54 @@
+{
+	"abstract" : true,
+	"backtrace" : 3,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Common.cmake",
+			"3rdparty/MeshFEM/3rdparty/pybind11/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 169,
+				"parent" : 0
+			},
+			{
+				"file" : 0,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 373,
+				"parent" : 2
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pybind11::lto::@38518f3fa8cd7261e672",
+	"imported" : true,
+	"name" : "pybind11::lto",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/3rdparty/pybind11",
+		"source" : "3rdparty/MeshFEM/3rdparty/pybind11"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

@@ -1,0 +1,82 @@
+{
+	"abstract" : true,
+	"backtrace" : 3,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include",
+			"target_link_libraries"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake",
+			"3rdparty/MeshFEM/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 105,
+				"parent" : 0
+			},
+			{
+				"file" : 0,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 113,
+				"parent" : 2
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 115,
+				"parent" : 2
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "tbb_tbb::@da7b9902ae14ba60aa70",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "tbbmalloc::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "tbb::@f9c2ca0f4ee9d3a7c85d"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "tbbmalloc::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "tbb::@f9c2ca0f4ee9d3a7c85d"
+		}
+	],
+	"name" : "tbb_tbb",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM",
+		"source" : "3rdparty/MeshFEM"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

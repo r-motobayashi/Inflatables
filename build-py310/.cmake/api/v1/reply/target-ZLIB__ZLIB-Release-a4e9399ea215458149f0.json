@@ -1,0 +1,66 @@
+{
+	"abstract" : true,
+	"backtrace" : 5,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"find_package"
+		],
+		"files" : 
+		[
+			"/opt/homebrew/share/cmake/Modules/FindZLIB.cmake",
+			"/opt/homebrew/share/cmake/Modules/FindPNG.cmake",
+			"3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 2
+			},
+			{
+				"command" : 1,
+				"file" : 2,
+				"line" : 55,
+				"parent" : 0
+			},
+			{
+				"file" : 1,
+				"parent" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 105,
+				"parent" : 2
+			},
+			{
+				"file" : 0,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 254,
+				"parent" : 4
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "ZLIB::ZLIB::@d6522da38f761f4c3437",
+	"imported" : true,
+	"local" : true,
+	"name" : "ZLIB::ZLIB",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer",
+		"source" : "3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer"
+	},
+	"sources" : [],
+	"type" : "UNKNOWN_LIBRARY"
+}

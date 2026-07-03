@@ -1,6 +1,7 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 #include <pybind11/eigen.h>
+#include <pybind11/numpy.h>
 #include <pybind11/iostream.h>
 namespace py = pybind11;
 
@@ -27,6 +28,40 @@ using Real_ = InflatableSheet::Real;
 using Mesh  = InflatableSheet::Mesh;
 using V3d   = InflatableSheet::V3d;
 using MX3d  = InflatableSheet::MX3d;
+
+static Eigen::MatrixXd matrixXdFromArray(py::array_t<double, py::array::c_style | py::array::forcecast> a) {
+    auto buf = a.request();
+    if (buf.ndim != 2) throw std::runtime_error("Expected a 2D floating-point array");
+    Eigen::MatrixXd result(buf.shape[0], buf.shape[1]);
+    const double *data = static_cast<const double *>(buf.ptr);
+    for (Eigen::Index i = 0; i < result.rows(); ++i) {
+        for (Eigen::Index j = 0; j < result.cols(); ++j)
+            result(i, j) = data[i * buf.shape[1] + j];
+    }
+    return result;
+}
+
+static Eigen::MatrixXi matrixXiFromArray(py::array_t<int, py::array::c_style | py::array::forcecast> a) {
+    auto buf = a.request();
+    if (buf.ndim != 2) throw std::runtime_error("Expected a 2D integer array");
+    Eigen::MatrixXi result(buf.shape[0], buf.shape[1]);
+    const int *data = static_cast<const int *>(buf.ptr);
+    for (Eigen::Index i = 0; i < result.rows(); ++i) {
+        for (Eigen::Index j = 0; j < result.cols(); ++j)
+            result(i, j) = data[i * buf.shape[1] + j];
+    }
+    return result;
+}
+
+static Eigen::VectorXd vectorXdFromArray(py::array_t<double, py::array::c_style | py::array::forcecast> a) {
+    auto buf = a.request();
+    if (buf.ndim != 1) throw std::runtime_error("Expected a 1D floating-point array");
+    Eigen::VectorXd result(buf.shape[0]);
+    const double *data = static_cast<const double *>(buf.ptr);
+    for (Eigen::Index i = 0; i < result.size(); ++i)
+        result[i] = data[i];
+    return result;
+}
 
 PYBIND11_MODULE(mesh_utilities, mod) {
     py::module::import("MeshFEM");
@@ -121,15 +156,31 @@ PYBIND11_MODULE(mesh_utilities, mod) {
     // SurfaceSampler
     ////////////////////////////////////////////////////////////////////////////////
     py::class_<SurfaceSampler>(mod, "SurfaceSampler")
-        .def(py::init<const Eigen::MatrixXd &, const Eigen::MatrixXi &>(),
+        .def(py::init([](py::array_t<double, py::array::c_style | py::array::forcecast> V,
+                         py::array_t<int, py::array::c_style | py::array::forcecast> F) {
+                return std::make_unique<SurfaceSampler>(matrixXdFromArray(V), matrixXiFromArray(F));
+             }),
              py::arg("V"), py::arg("F"))
-        .def("sample", &SurfaceSampler::sample<Eigen::VectorXd> , py::arg("P"), py::arg("fieldValues")) // Scalar field
-        .def("sample", &SurfaceSampler::sample<Eigen::MatrixX3d>, py::arg("P"), py::arg("fieldValues")) // Vector field
-        .def("closestTriAndBaryCoords", [](const SurfaceSampler &ss, const Eigen::MatrixXd &P) {
+        .def("sample", [](const SurfaceSampler &ss,
+                          py::array_t<double, py::array::c_style | py::array::forcecast> P,
+                          py::array_t<double, py::array::c_style | py::array::forcecast> fieldValues) {
+                auto fbuf = fieldValues.request();
+                auto points = matrixXdFromArray(P);
+                if (fbuf.ndim == 1) {
+                    auto field = vectorXdFromArray(fieldValues);
+                    return py::cast(ss.sample(points, field));
+                }
+                if (fbuf.ndim == 2) {
+                    auto field = matrixXdFromArray(fieldValues);
+                    return py::cast(ss.sample(points, field));
+                }
+                throw std::runtime_error("Expected a 1D or 2D field array");
+             }, py::arg("P"), py::arg("fieldValues"))
+        .def("closestTriAndBaryCoords", [](const SurfaceSampler &ss, py::array_t<double, py::array::c_style | py::array::forcecast> P) {
                 using RType = std::tuple<Eigen::VectorXi,   // I
                                          Eigen::MatrixX3d>; // B
                 RType result;
-                ss.closestTriAndBaryCoords(P, std::get<0>(result), std::get<1>(result));
+                ss.closestTriAndBaryCoords(matrixXdFromArray(P), std::get<0>(result), std::get<1>(result));
                 return result;
             }, py::arg("P"))
         ;

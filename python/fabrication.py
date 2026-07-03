@@ -57,6 +57,45 @@ def getAllPoints2D(polylines):
         else: flattened.append(p[:, 0:2])
     return np.vstack(flattened)
 
+def sanitizePolyline(polyline, label='polyline'):
+    p = np.asarray(polyline, dtype=float)
+    if (p.ndim != 2) or (p.shape[0] < 2) or (p.shape[1] < 2):
+        print(f'WARNING: dropping malformed {label} with shape {p.shape}', flush=True)
+        return None
+
+    finiteRows = np.all(np.isfinite(p[:, 0:2]), axis=1)
+    if not np.all(finiteRows):
+        print(f'WARNING: dropping {np.count_nonzero(~finiteRows)} non-finite point(s) from {label}', flush=True)
+        p = p[finiteRows]
+
+    if p.shape[0] < 2:
+        print(f'WARNING: dropping degenerate {label}', flush=True)
+        return None
+
+    maxAbsCoord = np.max(np.abs(p[:, 0:2]))
+    if maxAbsCoord > 1e12:
+        print(f'WARNING: dropping {label} with extreme coordinate magnitude {maxAbsCoord}', flush=True)
+        return None
+
+    return p
+
+def sanitizePolylinesSoup(polylinesSoup):
+    result = []
+    for i, p in enumerate(polylinesSoup):
+        if isinstance(p, list):
+            cleaned = []
+            for j, pp in enumerate(p):
+                cpp = sanitizePolyline(pp, f'polyline group {i}, component {j}')
+                if cpp is not None:
+                    cleaned.append(cpp)
+            if len(cleaned) > 0:
+                result.append(cleaned)
+        else:
+            cp = sanitizePolyline(p, f'polyline {i}')
+            if cp is not None:
+                result.append(cp)
+    return result
+
 def mapAllPolylines(polylinesSoup, f):
     result = []
     for p in polylinesSoup:
@@ -69,6 +108,13 @@ def mapAllPolylines(polylinesSoup, f):
 def transformAllPoints(polylinesSoup, xf):
     return mapAllPolylines(polylinesSoup, lambda p: xf(p[:, 0:2]))
 
+def rotate2dPoints(P, theta):
+    c, s = np.cos(theta), np.sin(theta)
+    result = np.empty_like(P[:, 0:2], dtype=float)
+    result[:, 0] = c * P[:, 0] - s * P[:, 1]
+    result[:, 1] = s * P[:, 0] + c * P[:, 1]
+    return result
+
 def orientOptimally(polylines, aspectRatio):
     """
     Brute-force search for optimal orientation of polylines `polylines` to fit within work area of aspect ratio `aspectRatio`.
@@ -76,26 +122,57 @@ def orientOptimally(polylines, aspectRatio):
     """
     print('Searching for optimal orientation')
     #return polylines
+    polylines = sanitizePolylinesSoup(polylines)
     P = getAllPoints2D(polylines)[:,0:2]
-    rot2d = lambda theta: np.array([[np.cos(theta), -np.sin(theta)], [np.sin(theta), np.cos(theta)]])
+    finiteRows = np.all(np.isfinite(P), axis=1)
+    if not np.all(finiteRows):
+        print(f'WARNING: dropping {np.count_nonzero(~finiteRows)} non-finite orientation point(s)', flush=True)
+        P = P[finiteRows]
+    if P.shape[0] == 0:
+        raise Exception('No valid points remain for orientation')
+    maxAbsCoord = np.max(np.abs(P))
+    if maxAbsCoord > 1e12:
+        raise Exception(f'Orientation point coordinates are too large: {maxAbsCoord}')
+
+    # The fabrication curves can contain hundreds of thousands of points. A
+    # dense brute-force orientation search on all of them is unnecessarily heavy
+    # and can destabilize notebooks, so use a deterministic subset for the search.
+    maxOrientationPts = int(os.environ.get('INFLATABLES_MAX_ORIENTATION_POINTS', '20000'))
+    Psearch = P
+    if P.shape[0] > maxOrientationPts:
+        idx = np.linspace(0, P.shape[0] - 1, maxOrientationPts, dtype=int)
+        Psearch = P[idx]
+        print(f'Using {Psearch.shape[0]} of {P.shape[0]} points for orientation search', flush=True)
+
     def scale(theta):
-        R = rot2d(theta)
-        Pxf = P @ R.T
+        with np.errstate(over='ignore', divide='ignore', invalid='ignore'):
+            Pxf = rotate2dPoints(Psearch, theta)
+        if not np.all(np.isfinite(Pxf)):
+            return 0
         bb = utils.bbox(Pxf)
         w, h = bb[1] - bb[0]
+        if (w <= 0) or (h <= 0): return 0
         return min(aspectRatio / w, 1 / h)
     thetas = np.linspace(0, np.pi / 2, 4096)
     #thetas = np.linspace(0, np.pi / 2, 12)
-    R_opt = rot2d(thetas[np.argmax([scale(theta) for theta in thetas])]) # maximize the admissible scale factor
-    Pxf = P @ R_opt.T
+    scores = np.array([scale(theta) for theta in thetas])
+    if not np.any(scores > 0):
+        print('WARNING: failed to find a finite orientation score; leaving orientation unchanged', flush=True)
+        return polylines
+    thetaOpt = thetas[np.argmax(scores)] # maximize the admissible scale factor
+    Pxf = rotate2dPoints(P, thetaOpt)
+    if not np.all(np.isfinite(Pxf)):
+        print('WARNING: optimal orientation produced non-finite points; leaving orientation unchanged', flush=True)
+        return polylines
     bb = utils.bbox(Pxf)
     t = -np.mean(bb, axis=0)
     print('Optimal bbox size: ', -np.subtract(*bb))
-    return transformAllPoints(polylines, lambda p: p[:, 0:2] @ R_opt.T + t)
+    return transformAllPoints(polylines, lambda p: rotate2dPoints(p, thetaOpt) + t)
 
-def write_polylines(outPath, polylines, physicalLineWidth=1.0, highlightMultipolygons=False, overlap=0, aspectRatio=1374/1325):
+def write_polylines(outPath, polylines, physicalLineWidth=1.0, highlightMultipolygons=False, overlap=0, aspectRatio=1374/1325, lineColor=None):
     print('appending overlap: ', overlap)
-    visualization.plot_polylines(orientOptimally(mapAllPolylines(polylines, lambda p: appendOverlap(p, overlap)), aspectRatio), physicalLineWidth=physicalLineWidth, highlightMultipolygons=highlightMultipolygons)
+    polylines = sanitizePolylinesSoup(polylines)
+    visualization.plot_polylines(orientOptimally(mapAllPolylines(polylines, lambda p: appendOverlap(p, overlap)), aspectRatio), physicalLineWidth=physicalLineWidth, highlightMultipolygons=highlightMultipolygons, colorOverride=lineColor)
     remove_axes_and_rescale()
     if outPath is not None:
         visualization.plt.savefig(outPath, transparent=True)
@@ -118,7 +195,12 @@ def flatten(inlist):
 def shapely_to_numpy_polylines(shapely_polygons):
     def deshapelyed(p):
         if isinstance(p,        list): return flatten(shapely_to_numpy_polylines(p)) # Flatten the result to properly handle the list-of-shapely-polygons case
-        if isinstance(p, shp.Polygon): return [polyline for polyline in ([np.array(p.exterior)] + [np.array(h) for h in p.interiors])] # pure list of polylines
+        if isinstance(p, shp.Polygon): return [polyline for polyline in ([np.array(p.exterior.coords)] + [np.array(h.coords) for h in p.interiors])] # pure list of polylines
+        if isinstance(p, shp.LinearRing): return np.array(p.coords)
+        if isinstance(p, shp.LineString): return np.array(p.coords)
+        if isinstance(p, shp.MultiPolygon): return flatten(shapely_to_numpy_polylines(list(p.geoms)))
+        if isinstance(p, shp.MultiLineString): return [np.array(g.coords) for g in p.geoms]
+        if isinstance(p, shp.GeometryCollection): return flatten(shapely_to_numpy_polylines(list(p.geoms)))
         if isinstance(p,  np.ndarray): return p
         raise Exception('Unexpected type')
     return [deshapelyed(l) for l in shapely_polygons]
@@ -127,7 +209,7 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
                       tabWidth=3, tabHeight=4, inletScale=2, tabBlacklist=[],
                       basePlate=False, tabRounding=0.2, fuseSeamWidth=None,
                       reconnect=True, numBoundaryLoops=1, overlap=0,
-                      smartOuterChannelForISheet=None):
+                      smartOuterChannelForISheet=None, lineColor=None):
     """
     Generate and write the polylines describing the final fusing/cutting geometry for
     a given design.
@@ -172,6 +254,8 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
     smartOuterChannelForISheet
         Instead of adding an outer air channel of constant width that will fight contraction, make a "smart" version that adds smaller air bypass channels
         only where needed. This needs access to the InflatableSheet instance.
+    lineColor
+        Optional Matplotlib color used for all exported SVG curves.
     """
     if (fuseSeamWidth is not None):
         degeneratedCount, reconnectedCount = 0, 0
@@ -194,7 +278,7 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
     sheetRegion = shp.Polygon(polylines_and_samples[-3])
     # Interpret all additional boundary loops (if they exist) as holes
     for pi in range(1, numBoundaryLoops):
-        sheetRegion = sheetRegion - shp.Polygon(polylines_and_samples[-3 - pi])
+        sheetRegion = sheetRegion.difference(shp.Polygon(polylines_and_samples[-3 - pi]))
     #utils.save(polylines_and_samples, 'polylines_and_samples.pk.gz')
     #utils.save(sheetRegion, 'sheetRegion.pkl.gz')
 
@@ -213,8 +297,7 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
         boundaryEdges = shp.MultiLineString([V[p] for p in polylines])
         #utils.save(boundaryEdges.buffer(channelMargin), 'test.pkl.gz')
         bypasses = boundaryEdges.buffer(channelMargin)
-        if bypasses.geom_type == 'Polygon': bypasses = [bypasses] # we generally expect a multipolygon...
-        outerAirChannelPolygons = [shapely.ops.unary_union([sheetRegion] + list(bypasses))]
+        outerAirChannelPolygons = [shapely.ops.unary_union([sheetRegion] + utils.polygonComponents(bypasses))]
     else:
         outerAirChannelPolygons = utils.normalOffset(sheetRegion, channelMargin)
     if (inletScale is not None) and (inletScale > 0):
@@ -275,14 +358,14 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
     print(f'Writing {outPath}')
     bb = utils.bbox(np.vstack([P[:, 0:2] for P in flatten(scaledOutputCurves)]))
     print(f'bbox: ', bb, ' dimensions: ', bb[1] - bb[0])
-    write_polylines(outPath, scaledOutputCurves, physicalLineWidth=fuseSeamWidth, overlap=overlap)
+    write_polylines(outPath, scaledOutputCurves, physicalLineWidth=fuseSeamWidth, overlap=overlap, lineColor=lineColor)
 
 def writeFabricationData(outPath, origDesign, optDesign, iwv, targetSurf, uv,
                          scale=1.0, channelMargin=0.5, tabMargin=0.5,
                          inletOffset=0.0, tabOffset=None, numTabs=50,
                          tabWidth=3, tabHeight=4, inletScale=2, tabBlacklist = [], tabRounding=0.2,
                          fuseSeamWidth=None, reconnect=True, inletBoundaryIdx=0,
-                         overlap=0, smartOuterChannel=None, flipped=True):
+                         overlap=0, smartOuterChannel=None, flipped=True, filePrefix=None, lineColor=None):
     """
     Write all the necessary fabrication data for a model
 
@@ -290,6 +373,10 @@ def writeFabricationData(outPath, origDesign, optDesign, iwv, targetSurf, uv,
     ----------
     outPath
         Output directory or None to display in notebook
+    filePrefix
+        Optional prefix prepended to generated fabrication SVG file names.
+    lineColor
+        Optional Matplotlib color used for all exported SVG curves, e.g. 'black' or '#ff0000'.
     origDesign, optDesign
         Original and optimized design meshes
     iwv
@@ -336,6 +423,12 @@ def writeFabricationData(outPath, origDesign, optDesign, iwv, targetSurf, uv,
         orientation for normal offsetting.
     """
     if outPath is not None: os.makedirs(outPath, exist_ok=True)
+    def outFile(filename):
+        if outPath is None: return None
+        if filePrefix is None or filePrefix == '':
+            return f'{outPath}/{filename}'
+        return f'{outPath}/{filePrefix}.{filename}'
+
     if tabOffset is None:
         tabOffset = 0.0
         if (numTabs > 0):
@@ -353,7 +446,7 @@ def writeFabricationData(outPath, origDesign, optDesign, iwv, targetSurf, uv,
 
         polysWithHoles = [i for i, p in enumerate(idxPolygons) if len(p.holes) > 0]
         if len(polysWithHoles) > 0:
-            write_polylines(f'{outPath}/{name}.holes.svg', [scale * p for p in (flatten(shapely_to_numpy_polylines([bdryLoops[i] for i in polysWithHoles])) + sheetBoundaries)])
+            write_polylines(outFile(f'{name}.holes.svg'), [scale * p for p in (flatten(shapely_to_numpy_polylines([bdryLoops[i] for i in polysWithHoles])) + sheetBoundaries)])
 
         # Move the "inlet boundary" to the end, where the rest of the code expects it...
         sheetBoundaries = sheetBoundaries[0:inletBoundaryIdx] + sheetBoundaries[inletBoundaryIdx + 1:] + [sheetBoundaries[inletBoundaryIdx]]
@@ -374,8 +467,9 @@ def writeFabricationData(outPath, origDesign, optDesign, iwv, targetSurf, uv,
                     basePlate=basePlate, tabRounding=tabRounding,
                     fuseSeamWidth=fuseSeamWidth, reconnect=reconnect,
                     numBoundaryLoops=len(sheetBoundaries), overlap=overlap,
-                    smartOuterChannelForISheet=isheet if (smartOuterChannel and not isMappedBoundary) else None)
-        wdf(f'{outPath}/{name}.wall_boundaries.svg' if outPath is not None else None, bdryLoops, basePlate=False, fuseSeamWidth=fuseSeamWidth, isMappedBoundary=False)
+                    smartOuterChannelForISheet=isheet if (smartOuterChannel and not isMappedBoundary) else None,
+                    lineColor=lineColor)
+        wdf(outFile(f'{name}.wall_boundaries.svg'), bdryLoops, basePlate=False, fuseSeamWidth=fuseSeamWidth, isMappedBoundary=False)
 
         # We have only one "wall matching map"; the one constructed for the original sheet would
         # be identical since the optimization simply moves the original vertices around (while preserving connectivity)
@@ -404,7 +498,7 @@ def writeFabricationData(outPath, origDesign, optDesign, iwv, targetSurf, uv,
             if zHeight > 1e-10:
                 print("WARNING: target boundary does not lie on z=0; projected down to xy plane anyway...")
                 print(f"(Height along z: {zHeight}")
-            wdf(f'{outPath}/mapped_wall_boundaries.svg' if outPath is not None else None, mappedBoundaryLoops, basePlate=True, fuseSeamWidth=None, isMappedBoundary=True)
+            wdf(outFile('mapped_wall_boundaries.svg'), mappedBoundaryLoops, basePlate=True, fuseSeamWidth=None, isMappedBoundary=True)
 
 def getDeformedBoundary(sheet):
     bdryPts = VertexMerger()

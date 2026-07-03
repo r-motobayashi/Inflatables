@@ -15,7 +15,7 @@ def registerFrames(frameDir, sheetMesh, iwv, liftedSheetPositions, placeAtopFloo
     nc, wallLabels = sheet_meshing.wallMeshComponents(isheet)
     numTopSheetTris = sheetMesh.numTris()
     # Include all triangles from the top sheet
-    includeTri = np.ones(2 * numTopSheetTris, dtype=np.bool)
+    includeTri = np.ones(2 * numTopSheetTris, dtype=bool)
     if (omitOverlappingTris):
         # Omit wall triangles from the bottom sheet
         includeTri[numTopSheetTris:] = wallLabels == -1
@@ -23,7 +23,7 @@ def registerFrames(frameDir, sheetMesh, iwv, liftedSheetPositions, placeAtopFloo
     isheet.setUninflatedDeformation(liftedSheetPositions.T, prepareRigidMotionPinConstraints=False)
     tgt_pts = isheet.visualizationMesh().vertices()[registrationVtxIdxs]
 
-    isRegistrationVtx = np.zeros(sheetMesh.numVertices(), dtype=np.bool)
+    isRegistrationVtx = np.zeros(sheetMesh.numVertices(), dtype=bool)
     isRegistrationVtx[registrationVtxIdxs] = True
     BE = sheetMesh.boundaryElements()
     registrationBE = np.array([be for be in BE if isRegistrationVtx[be].all()])

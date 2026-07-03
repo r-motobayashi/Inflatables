@@ -1,0 +1,602 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/triangulation.cpython-310-darwin.so"
+		}
+	],
+	"backtrace" : 2,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"pybind11_add_module",
+			"target_link_libraries",
+			"find_package",
+			"include",
+			"set_property",
+			"boost_find_component",
+			"add_custom_command",
+			"pybind11_strip"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Tools.cmake",
+			"3rdparty/MeshFEM/src/python_bindings/CMakeLists.txt",
+			"3rdparty/MeshFEM/src/lib/MeshFEM/CMakeLists.txt",
+			"3rdparty/MeshFEM/cmake/FindUMFPACK.cmake",
+			"3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake",
+			"3rdparty/MeshFEM/CMakeLists.txt",
+			"3rdparty/MeshFEM/cmake/FindCHOLMOD.cmake",
+			"/opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config.cmake",
+			"/opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake",
+			"/opt/homebrew/share/cmake/Modules/FindBoost.cmake",
+			"/opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config.cmake",
+			"3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Common.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 37,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 151,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 153,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 39,
+				"parent" : 0
+			},
+			{
+				"file" : 2
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 135,
+				"parent" : 5
+			},
+			{
+				"file" : 5
+			},
+			{
+				"command" : 4,
+				"file" : 5,
+				"line" : 105,
+				"parent" : 7
+			},
+			{
+				"file" : 4,
+				"parent" : 8
+			},
+			{
+				"command" : 3,
+				"file" : 4,
+				"line" : 149,
+				"parent" : 9
+			},
+			{
+				"file" : 3,
+				"parent" : 10
+			},
+			{
+				"command" : 2,
+				"file" : 3,
+				"line" : 67,
+				"parent" : 11
+			},
+			{
+				"command" : 3,
+				"file" : 4,
+				"line" : 146,
+				"parent" : 9
+			},
+			{
+				"file" : 6,
+				"parent" : 13
+			},
+			{
+				"command" : 2,
+				"file" : 6,
+				"line" : 112,
+				"parent" : 14
+			},
+			{
+				"command" : 2,
+				"file" : 4,
+				"line" : 40,
+				"parent" : 9
+			},
+			{
+				"command" : 3,
+				"file" : 4,
+				"line" : 32,
+				"parent" : 9
+			},
+			{
+				"file" : 9,
+				"parent" : 17
+			},
+			{
+				"command" : 3,
+				"file" : 9,
+				"line" : 610,
+				"parent" : 18
+			},
+			{
+				"file" : 8,
+				"parent" : 19
+			},
+			{
+				"command" : 6,
+				"file" : 8,
+				"line" : 262,
+				"parent" : 20
+			},
+			{
+				"command" : 3,
+				"file" : 8,
+				"line" : 141,
+				"parent" : 21
+			},
+			{
+				"file" : 7,
+				"parent" : 22
+			},
+			{
+				"command" : 5,
+				"file" : 7,
+				"line" : 103,
+				"parent" : 23
+			},
+			{
+				"command" : 6,
+				"file" : 8,
+				"line" : 262,
+				"parent" : 20
+			},
+			{
+				"command" : 3,
+				"file" : 8,
+				"line" : 141,
+				"parent" : 25
+			},
+			{
+				"file" : 10,
+				"parent" : 26
+			},
+			{
+				"command" : 5,
+				"file" : 10,
+				"line" : 103,
+				"parent" : 27
+			},
+			{
+				"command" : 2,
+				"file" : 4,
+				"line" : 115,
+				"parent" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 180,
+				"parent" : 1
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 185,
+				"parent" : 1
+			},
+			{
+				"command" : 7,
+				"file" : 11,
+				"line" : 388,
+				"parent" : 31
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 3,
+			"id" : "pybind11::module::@38518f3fa8cd7261e672"
+		},
+		{
+			"backtrace" : 30,
+			"id" : "pybind11::lto::@38518f3fa8cd7261e672"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "intel_pybind_14_hack::@33d269d9c12c5beae5ad"
+		}
+	],
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : " -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=c++14 -arch arm64 -fPIC -fvisibility=hidden   -fdiagnostics-color=always"
+				},
+				{
+					"backtrace" : 4,
+					"fragment" : "-fvisibility=hidden"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 4,
+					"define" : "BENCHMARK"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "BOOST_ATOMIC_DYN_LINK"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "BOOST_ATOMIC_NO_LIB"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "BOOST_CONTAINER_DYN_LINK"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "BOOST_CONTAINER_NO_LIB"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "BOOST_FILESYSTEM_DYN_LINK"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "BOOST_FILESYSTEM_NO_LIB"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "BOOST_PROGRAM_OPTIONS_DYN_LINK"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "BOOST_PROGRAM_OPTIONS_NO_LIB"
+				},
+				{
+					"backtrace" : 4,
+					"define" : "MESHFEM_WITH_TBB"
+				},
+				{
+					"define" : "triangulation_EXPORTS"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 4,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/MeshFEM/.."
+				},
+				{
+					"backtrace" : 4,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/build-py310/exports"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/include"
+				},
+				{
+					"backtrace" : 3,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/.local/share/uv/python/cpython-3.10-macos-aarch64-none/include/python3.10"
+				},
+				{
+					"backtrace" : 3,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/include"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json/nlohmann"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/optional/include"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/triangle"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tinyexpr"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/opt/homebrew/include/suitesparse"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/opt/homebrew/include"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/spectra/include"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tbb/include"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					3,
+					3,
+					3,
+					4
+				],
+				"standard" : "14"
+			},
+			"sourceIndexes" : 
+			[
+				0
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "meshfem_tinyexpr::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "tbb::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "tbbmalloc::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "triangle::@357a7ab48b9ad1cb04dd"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		}
+	],
+	"id" : "triangulation::@33d269d9c12c5beae5ad",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "intel_pybind_14_hack::@33d269d9c12c5beae5ad"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "intel_pybind_14_hack::@33d269d9c12c5beae5ad"
+		}
+	],
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-bundle -Wl,-headerpad_max_install_names",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 3,
+				"fragment" : "-Xlinker",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 3,
+				"fragment" : "-undefined",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 3,
+				"fragment" : "-Xlinker",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 3,
+				"fragment" : "dynamic_lookup",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/src/lib/MeshFEM -Wl,-rpath,/Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/tbb",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 4,
+				"fragment" : "3rdparty/MeshFEM/src/lib/MeshFEM/libMeshFEM.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 6,
+				"fragment" : "3rdparty/MeshFEM/triangle/libtriangle.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 6,
+				"fragment" : "3rdparty/MeshFEM/libmeshfem_tinyexpr.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 12,
+				"fragment" : "/opt/homebrew/lib/libumfpack.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 15,
+				"fragment" : "/opt/homebrew/lib/libcholmod.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 12,
+				"fragment" : "/opt/homebrew/lib/libcolamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 12,
+				"fragment" : "/opt/homebrew/lib/libamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 15,
+				"fragment" : "/opt/homebrew/lib/libcamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 15,
+				"fragment" : "/opt/homebrew/lib/libccolamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 16,
+				"fragment" : "/opt/homebrew/lib/libboost_filesystem.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 24,
+				"fragment" : "/opt/homebrew/lib/libboost_atomic.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 16,
+				"fragment" : "/opt/homebrew/lib/libboost_program_options.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 28,
+				"fragment" : "/opt/homebrew/lib/libboost_container.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 29,
+				"fragment" : "3rdparty/MeshFEM/tbb/libtbbmalloc.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 29,
+				"fragment" : "3rdparty/MeshFEM/tbb/libtbb.dylib",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX"
+	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 3,
+			"id" : "pybind11::module::@38518f3fa8cd7261e672"
+		},
+		{
+			"backtrace" : 30,
+			"id" : "pybind11::lto::@38518f3fa8cd7261e672"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "intel_pybind_14_hack::@33d269d9c12c5beae5ad"
+		}
+	],
+	"name" : "triangulation",
+	"nameOnDisk" : "triangulation.cpython-310-darwin.so",
+	"orderDependencies" : 
+	[
+		{
+			"backtrace" : 32,
+			"id" : "triangulation::@33d269d9c12c5beae5ad"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/src/python_bindings",
+		"source" : "3rdparty/MeshFEM/src/python_bindings"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/python_bindings/triangulation.cc",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "MODULE_LIBRARY"
+}

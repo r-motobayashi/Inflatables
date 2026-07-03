@@ -1,0 +1,41 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/src/python_bindings/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 4,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "intel_pybind_14_hack::@33d269d9c12c5beae5ad",
+	"name" : "intel_pybind_14_hack",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/src/python_bindings",
+		"source" : "3rdparty/MeshFEM/src/python_bindings"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

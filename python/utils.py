@@ -30,7 +30,7 @@ def sheetTrisForVar(sheet, varIdx):
     return result
 
 def maskForIndexList(indices, size):
-    mask = np.zeros(size, dtype=np.bool)
+    mask = np.zeros(size, dtype=bool)
     mask[indices] = True
     return mask
 
@@ -48,7 +48,7 @@ def allEnergies(obj):
 
 def allGradientNorms(obj, freeVariables = None):
     if freeVariables is None:
-        freeVariables = np.arange(obj.numVars(), dtype=np.int)
+        freeVariables = np.arange(obj.numVars(), dtype=int)
     return {name: np.linalg.norm(obj.gradient(etype)[freeVariables]) for name, etype in obj.EnergyType.__members__.items()}
 
 def loadObj(path):
@@ -247,6 +247,17 @@ import shapely
 import shapely.ops
 import shapely.geometry as shp
 
+def polygonComponents(geom):
+    if geom.is_empty:
+        return []
+    if isinstance(geom, shp.Polygon):
+        return [geom]
+    if isinstance(geom, shp.MultiPolygon):
+        return list(geom.geoms)
+    if isinstance(geom, shp.GeometryCollection):
+        return [g for part in geom.geoms for g in polygonComponents(part)]
+    raise Exception('Unexpected polygon result type')
+
 def normalOffset(polygon, dist):
     """
     Offset points on the planar curve or shp.Polygon "polygon" in the normal
@@ -260,11 +271,7 @@ def normalOffset(polygon, dist):
         polygon = shp.Polygon(polygon[:, 0:2])
     offsetResult = polygon.buffer(dist)
     # Note: the result could be a Polygon or a MultiPolygon...
-    if (isinstance(offsetResult, shp.Polygon)):
-        return [offsetResult]
-    elif (isinstance(offsetResult, shp.MultiPolygon)):
-        return list(offsetResult)
-    else: raise Exception('Unexpected polygon offset result type')
+    return polygonComponents(offsetResult)
 
 def getBoundary(polygon, getAll = False):
     """
@@ -274,10 +281,11 @@ def getBoundary(polygon, getAll = False):
     """
     result = polygon.boundary
     if result.geom_type == 'LineString':
-        if getAll: return [np.array(result)]
-        return np.array(result)
+        boundary = np.array(result.coords)
+        if getAll: return [boundary]
+        return boundary
     if result.geom_type == 'MultiLineString':
-        allBoundaries = sorted([np.array(r) for r in result], key=lambda a: -len(a))
+        allBoundaries = sorted([np.array(r.coords) for r in result.geoms], key=lambda a: -len(a))
         if getAll: return allBoundaries
         print('WARNING: union boundary has multiple components; returning the largest one')
         return allBoundaries[0]
@@ -363,7 +371,8 @@ def reconnectPolygons2(inputPolygons, originatingPolygon, fuseWidth, includeExte
     eps = 1e-6
     polygons = [shp.Polygon(p).buffer(fuseWidth / 2 + eps) for p in inputPolygons]
     originatingPolygon = shp.Polygon(originatingPolygon)
-    bridges = [p for p in originatingPolygon.difference(shapely.ops.unary_union(polygons)) if p.boundary.length > 3 * fuseWidth]
+    bridgeCandidates = polygonComponents(originatingPolygon.difference(shapely.ops.unary_union(polygons)))
+    bridges = [p for p in bridgeCandidates if p.boundary.length > 3 * fuseWidth]
     outputPolylines = inputPolygons.copy()
     for b in bridges:
         distances = np.array([b.distance(p) for p in polygons])
@@ -374,14 +383,14 @@ def reconnectPolygons2(inputPolygons, originatingPolygon, fuseWidth, includeExte
             bridgeRegion = b.buffer(2 * fuseWidth)
             p0, p1 = shapely.ops.nearest_points(bridgeRegion.intersection(polygons[closest[0]]),
                                                 bridgeRegion.intersection(polygons[closest[1]]))
-            outputPolylines.append(np.array([np.asarray(p0), np.asarray(p1)]))
+            outputPolylines.append(np.array([np.asarray(p0.coords[0]), np.asarray(p1.coords[0])]))
         elif includeExtensions:
             if (b.boundary.length > 4 * fuseWidth):
-                bdryPts = np.array(b.boundary)
+                bdryPts = np.array(b.exterior.coords)
                 _, p0 = shapely.ops.nearest_points(b, polygons[closest[0]])
-                b_to_p0 = scipy.spatial.distance.cdist([np.asarray(p0)], bdryPts[:, 0:2])[0]
+                b_to_p0 = scipy.spatial.distance.cdist([np.asarray(p0.coords[0])], bdryPts[:, 0:2])[0]
                 farthest = np.argmax(b_to_p0)
                 if (b_to_p0[farthest] > 4 * fuseWidth):
                     p1, _ = shapely.ops.nearest_points(polygons[closest[0]], shp.Point(bdryPts[farthest, 0:2]))
-                    outputPolylines.append(np.array([np.asarray(p1), bdryPts[farthest, 0:2]]))
+                    outputPolylines.append(np.array([np.asarray(p1.coords[0]), bdryPts[farthest, 0:2]]))
     return outputPolylines

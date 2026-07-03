@@ -1,0 +1,53 @@
+{
+	"abstract" : true,
+	"backtrace" : 3,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/cmake/Warnings.cmake",
+			"3rdparty/MeshFEM/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 64,
+				"parent" : 0
+			},
+			{
+				"file" : 0,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 149,
+				"parent" : 2
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "warnings_all::@da7b9902ae14ba60aa70",
+	"name" : "warnings_all",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM",
+		"source" : "3rdparty/MeshFEM"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

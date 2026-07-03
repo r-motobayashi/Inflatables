@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="Darwin-clang++"
+	BuildStamp="20260622-0941-Experimental"
+	Name="Ryosukes-MacBook-Pro.local"
+	Generator="ctest-4.3.1"
+	CompilerName="/usr/bin/clang++"
+	CompilerVersion="21.0.0.21000101"
+	OSName="macOS"
+	Hostname="Ryosukes-MacBook-Pro.local"
+	OSRelease="26.5"
+	OSVersion="25F71"
+	OSPlatform="arm64"
+	Is64Bits="1"
+	VendorString="Apple"
+	VendorID="Apple"
+	FamilyID="0"
+	ModelID="0"
+	ModelName="Apple M4"
+	ProcessorCacheSize="131072"
+	NumberOfLogicalCPU="10"
+	NumberOfPhysicalCPU="10"
+	TotalVirtualMemory="5120"
+	TotalPhysicalMemory="16384"
+	LogicalProcessorsPerPhysical="10"
+	ProcessorClockFrequency="0.000000"
+	>
+	<Testing>
+		<StartDateTime>Jul 03 13:23 JST</StartDateTime>
+		<StartTestTime>1783052633</StartTestTime>
+		<TestList/>
+		<EndDateTime>Jul 03 13:23 JST</EndDateTime>
+		<EndTestTime>1783052633</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

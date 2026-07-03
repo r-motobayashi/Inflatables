@@ -705,6 +705,7 @@
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/pthread/sched.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/runetype.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sched.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/setjmp.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stddef.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdint.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdio.h \
@@ -839,6 +840,7 @@
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/RAIIGLResource.hh \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/Shader.hh \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/UASetters.hh \
+  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/write_png.h \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/Cholesky \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/Core \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/Dense \
@@ -1011,8 +1013,13 @@
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/Image.h \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/Kernel.h \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/RealSvd2x2.h \
-  /opt/homebrew/include/GL/glew.h
+  /opt/homebrew/include/GL/glew.h \
+  /opt/homebrew/include/png.h \
+  /opt/homebrew/include/pngconf.h \
+  /opt/homebrew/include/pnglibconf.h
 
+
+/opt/homebrew/include/pngconf.h:
 
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/RealSvd2x2.h:
 
@@ -1206,6 +1213,8 @@
 
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/Dense:
 
+/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/write_png.h:
+
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/Shader.hh:
 
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/RAIIGLResource.hh:
@@ -1278,14 +1287,6 @@
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:
 
-/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/Core/SelfAdjointView.h:
-
-/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__math/hyperbolic_functions.h:
-
-/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__math/hypot.h:
-
-/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/appleapiopts.h:
-
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_wchar_t.h:
 
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/Core/products/SelfadjointRank2Update.h:
@@ -1346,6 +1347,8 @@
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int32_t.h:
 
+/opt/homebrew/include/png.h:
+
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/copy.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iomanip:
@@ -1405,6 +1408,16 @@
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/ios:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stddef.h:
+
+/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/Core/SelfAdjointView.h:
+
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__math/hyperbolic_functions.h:
+
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__math/hypot.h:
+
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/appleapiopts.h:
+
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/setjmp.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/pthread/qos.h:
 
@@ -2579,6 +2592,8 @@
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/transform.h:
+
+/opt/homebrew/include/pnglibconf.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__bit/popcount.h:
 

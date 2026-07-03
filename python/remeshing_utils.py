@@ -54,7 +54,7 @@ def permuteWallVerticesToMatch(remeshedVF, remeshedIWV, origSheet):
     # with all the non-wall vertices appearing below in their original orders
     remeshedWVIndices    = np.flatnonzero( remeshedIWV)
     remeshedWVComplement = np.flatnonzero(~remeshedIWV)
-    reorder = np.empty(len(remeshedIWV), dtype=np.int)
+    reorder = np.empty(len(remeshedIWV), dtype=int)
     reorder[0:nwv] = remeshedWVIndices[wvPerm]
     reorder[nwv:]  = remeshedWVComplement
 
@@ -97,7 +97,7 @@ def remeshStretchedTubes(isheet, triArea, areaRelThreshold = 1.5):
     m = isheet.mesh()
     V, F = m.vertices(), m.triangles()
     alteredAreas = m.elementVolumes()
-    remeshedRegion = np.zeros(m.numTris(), dtype=np.bool)
+    remeshedRegion = np.zeros(m.numTris(), dtype=bool)
 
     getIsBoundaryVtx = lambda m: utils.maskForIndexList(m.boundaryVertices(), m.numVertices())
 

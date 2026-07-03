@@ -11,6 +11,7 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 #include <pybind11/eigen.h>
+#include <pybind11/numpy.h>
 #include <pybind11/iostream.h>
 #include <pybind11/functional.h>
 namespace py = pybind11;
@@ -62,6 +63,22 @@ OutType from_pytuple(const py::tuple &t) {
 
 using namespace parametrization;
 
+static UVMap uvMapFromArray(py::array_t<Real, py::array::c_style | py::array::forcecast> uv) {
+    auto buf = uv.request();
+    if (buf.ndim != 2)
+        throw std::runtime_error("Expected a 2D UV array");
+    if (buf.shape[1] != 2)
+        throw std::runtime_error("Expected an N x 2 UV array");
+
+    UVMap result(buf.shape[0], 2);
+    const Real *data = static_cast<const Real *>(buf.ptr);
+    for (Eigen::Index i = 0; i < result.rows(); ++i) {
+        result(i, 0) = data[i * 2 + 0];
+        result(i, 1) = data[i * 2 + 1];
+    }
+    return result;
+}
+
 PYBIND11_MODULE(inflatables_parametrization, m) {
     m.doc() = "Shear metric parametrization";
 
@@ -93,7 +110,9 @@ PYBIND11_MODULE(inflatables_parametrization, m) {
     // Parametrization base class
     ////////////////////////////////////////////////////////////////////////////////
     py::class_<Parametrizer>(m, "Parametrizer")
-        .def("setUV",    &Parametrizer::setUV, py::arg("uv"))
+        .def("setUV",    [](Parametrizer &p, py::array_t<Real, py::array::c_style | py::array::forcecast> uv) {
+                p.setUV(uvMapFromArray(uv));
+            }, py::arg("uv"))
         .def("uv",       &Parametrizer::uv)
         .def("mesh",     py::overload_cast<>(&Parametrizer::mesh), py::return_value_policy::reference)
         .def("jacobian", &Parametrizer::jacobian, py::arg("tri_idx"))
@@ -109,7 +128,9 @@ PYBIND11_MODULE(inflatables_parametrization, m) {
     // Local-global solver
     ////////////////////////////////////////////////////////////////////////////////
     py::class_<LocalGlobalParametrizer, Parametrizer>(m, "LocalGlobalParametrizer")
-        .def(py::init<const std::shared_ptr<Mesh> &, const UVMap &>())
+        .def(py::init([](const std::shared_ptr<Mesh> &mesh, py::array_t<Real, py::array::c_style | py::array::forcecast> uv) {
+                return std::make_unique<LocalGlobalParametrizer>(mesh, uvMapFromArray(uv));
+            }), py::arg("mesh"), py::arg("uv"))
         .def_property("alphaMin", [](const LocalGlobalParametrizer &lg) { return lg.alphaMin(); },
                                   [](      LocalGlobalParametrizer &lg, Real val) { return lg.setAlphaMin(val); })
         .def_property("alphaMax", [](const LocalGlobalParametrizer &lg) { return lg.alphaMax(); },
@@ -204,7 +225,13 @@ PYBIND11_MODULE(inflatables_parametrization, m) {
         ;
 
     pyRegParamSVD
-        .def(py::init<const std::shared_ptr<Mesh> &, const UVMap &, Real, Real, bool>(), py::arg("mesh"), py::arg("uv"), py::arg("alphaMin") = 1.0, py::arg("alphaMax") = 1.0, py::arg("transformForRigidMotionConstraint") = true)
+        .def(py::init([](const std::shared_ptr<Mesh> &mesh,
+                         py::array_t<Real, py::array::c_style | py::array::forcecast> uv,
+                         Real alphaMin,
+                         Real alphaMax,
+                         bool transformForRigidMotionConstraint) {
+                return std::make_unique<RegularizedParametrizerSVD>(mesh, uvMapFromArray(uv), alphaMin, alphaMax, transformForRigidMotionConstraint);
+            }), py::arg("mesh"), py::arg("uv"), py::arg("alphaMin") = 1.0, py::arg("alphaMax") = 1.0, py::arg("transformForRigidMotionConstraint") = true)
         .def(py::init<LocalGlobalParametrizer &>(), py::arg("lgparam"))
 
         .def(   "uvOffset", &RegularizedParametrizerSVD::uvOffset)

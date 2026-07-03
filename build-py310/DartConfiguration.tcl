@@ -14,7 +14,7 @@ CostDataFile:
 Site: Ryosukes-MacBook-Pro.local
 
 # Build name is osname-revision-compiler, i.e. Linux-2.4.2-2smp-c++
-BuildName: Darwin-c++
+BuildName: Darwin-clang++
 
 # Subprojects
 LabelsForSubprojects: 
@@ -63,7 +63,7 @@ UpdateOptions:
 UpdateType: 
 
 # Compiler info
-Compiler: /usr/bin/c++
+Compiler: /usr/bin/clang++
 CompilerVersion: 21.0.0.21000101
 
 # Dynamic analysis (MemCheck)

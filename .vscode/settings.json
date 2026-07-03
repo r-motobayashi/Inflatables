@@ -1,0 +1,6 @@
+{
+  "cmake.buildDirectory": "${workspaceFolder}/build-py310",
+  "cmake.configureArgs": [
+    "-DPYTHON_EXECUTABLE=${workspaceFolder}/.venv/bin/python"
+  ]
+}

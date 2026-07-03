@@ -1,0 +1,1646 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/libMeshFEM.dylib"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries",
+			"find_package",
+			"include",
+			"set_property",
+			"boost_find_component",
+			"target_compile_options",
+			"target_compile_definitions",
+			"target_include_directories",
+			"target_compile_features"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/src/lib/MeshFEM/CMakeLists.txt",
+			"3rdparty/MeshFEM/cmake/FindUMFPACK.cmake",
+			"3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake",
+			"3rdparty/MeshFEM/CMakeLists.txt",
+			"3rdparty/MeshFEM/cmake/FindCHOLMOD.cmake",
+			"/opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config.cmake",
+			"/opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake",
+			"/opt/homebrew/share/cmake/Modules/FindBoost.cmake",
+			"/opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 3,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 135,
+				"parent" : 0
+			},
+			{
+				"file" : 3
+			},
+			{
+				"command" : 3,
+				"file" : 3,
+				"line" : 105,
+				"parent" : 3
+			},
+			{
+				"file" : 2,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 149,
+				"parent" : 5
+			},
+			{
+				"file" : 1,
+				"parent" : 6
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 67,
+				"parent" : 7
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 146,
+				"parent" : 5
+			},
+			{
+				"file" : 4,
+				"parent" : 9
+			},
+			{
+				"command" : 1,
+				"file" : 4,
+				"line" : 112,
+				"parent" : 10
+			},
+			{
+				"command" : 1,
+				"file" : 2,
+				"line" : 40,
+				"parent" : 5
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 32,
+				"parent" : 5
+			},
+			{
+				"file" : 7,
+				"parent" : 13
+			},
+			{
+				"command" : 2,
+				"file" : 7,
+				"line" : 610,
+				"parent" : 14
+			},
+			{
+				"file" : 6,
+				"parent" : 15
+			},
+			{
+				"command" : 5,
+				"file" : 6,
+				"line" : 262,
+				"parent" : 16
+			},
+			{
+				"command" : 2,
+				"file" : 6,
+				"line" : 141,
+				"parent" : 17
+			},
+			{
+				"file" : 5,
+				"parent" : 18
+			},
+			{
+				"command" : 4,
+				"file" : 5,
+				"line" : 103,
+				"parent" : 19
+			},
+			{
+				"command" : 5,
+				"file" : 6,
+				"line" : 262,
+				"parent" : 16
+			},
+			{
+				"command" : 2,
+				"file" : 6,
+				"line" : 141,
+				"parent" : 21
+			},
+			{
+				"file" : 8,
+				"parent" : 22
+			},
+			{
+				"command" : 4,
+				"file" : 8,
+				"line" : 103,
+				"parent" : 23
+			},
+			{
+				"command" : 1,
+				"file" : 2,
+				"line" : 115,
+				"parent" : 5
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 154,
+				"parent" : 0
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 178,
+				"parent" : 0
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 196,
+				"parent" : 0
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 153,
+				"parent" : 0
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 130,
+				"parent" : 0
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 185,
+				"parent" : 0
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 133,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "Threads::Threads::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_eigen::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_json::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "optional_lite::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "triangle::@357a7ab48b9ad1cb04dd"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_tinyexpr::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "umfpack::umfpack::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "cholmod::cholmod::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_boost::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_spectra::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "warnings_all::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 26,
+			"id" : "tbb_tbb::@da7b9902ae14ba60aa70"
+		}
+	],
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : " -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=c++14 -arch arm64 -fPIC   -fdiagnostics-color=always"
+				},
+				{
+					"backtrace" : 27,
+					"fragment" : "-fvisibility=hidden"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wextra"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-pedantic"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wunused"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-long-long"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wpointer-arith"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wformat=2"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wuninitialized"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wcast-qual"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wmissing-format-attribute"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wredundant-decls"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=nonnull"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=init-self"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=main"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=missing-braces"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=sequence-point"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=return-type"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=trigraphs"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=array-bounds"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=write-strings"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=address"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=int-to-pointer-cast"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-unused-variable"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wunused-but-set-variable"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-unused-parameter"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-old-style-cast"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wshadow"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Woverloaded-virtual"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wsign-promo"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstack-protector"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstrict-aliasing"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstrict-aliasing=2"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wswitch-default"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wswitch-enum"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wcast-align"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wdisabled-optimization"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Winvalid-pch"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wpacked"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-padded"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstrict-overflow"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstrict-overflow=2"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wctor-dtor-privacy"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wnon-virtual-dtor"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wdelete-non-virtual-dtor"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=non-virtual-dtor"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=delete-non-virtual-dtor"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wnull-dereference"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-fdelete-null-pointer-checks"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wmisleading-indentation"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-fno-omit-frame-pointer"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-fno-optimize-sibling-calls"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 28,
+					"define" : "BENCHMARK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_ATOMIC_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_ATOMIC_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_CONTAINER_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_CONTAINER_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_FILESYSTEM_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_FILESYSTEM_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_PROGRAM_OPTIONS_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_PROGRAM_OPTIONS_NO_LIB"
+				},
+				{
+					"backtrace" : 29,
+					"define" : "MESHFEM_WITH_TBB"
+				},
+				{
+					"define" : "MeshFEM_EXPORTS"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 30,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/MeshFEM/.."
+				},
+				{
+					"backtrace" : 31,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/build-py310/exports"
+				},
+				{
+					"backtrace" : 26,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json/nlohmann"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/optional/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/triangle"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tinyexpr"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/opt/homebrew/include/suitesparse"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/opt/homebrew/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/spectra/include"
+				},
+				{
+					"backtrace" : 26,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tbb/include"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					32
+				],
+				"standard" : "14"
+			},
+			"sourceIndexes" : 
+			[
+				2,
+				10,
+				15,
+				24,
+				26,
+				29,
+				40,
+				44,
+				46,
+				53,
+				55,
+				65,
+				77,
+				118
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_tinyexpr::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 26,
+			"id" : "tbb::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 26,
+			"id" : "tbbmalloc::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "triangle::@357a7ab48b9ad1cb04dd"
+		}
+	],
+	"id" : "MeshFEM::@dd11b9942e066430952d",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "Threads::Threads::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_eigen::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_json::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "optional_lite::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "triangle::@357a7ab48b9ad1cb04dd"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_tinyexpr::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "umfpack::umfpack::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "cholmod::cholmod::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_boost::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_spectra::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 26,
+			"id" : "tbb_tbb::@da7b9902ae14ba60aa70"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "Threads::Threads::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_eigen::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_json::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "optional_lite::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "triangle::@357a7ab48b9ad1cb04dd"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_tinyexpr::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "umfpack::umfpack::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "cholmod::cholmod::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_boost::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_spectra::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 26,
+			"id" : "tbb_tbb::@da7b9902ae14ba60aa70"
+		}
+	],
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-dynamiclib -Wl,-headerpad_max_install_names",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/tbb",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "3rdparty/MeshFEM/triangle/libtriangle.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "3rdparty/MeshFEM/libmeshfem_tinyexpr.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 8,
+				"fragment" : "/opt/homebrew/lib/libumfpack.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 11,
+				"fragment" : "/opt/homebrew/lib/libcholmod.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 8,
+				"fragment" : "/opt/homebrew/lib/libcolamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 8,
+				"fragment" : "/opt/homebrew/lib/libamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 11,
+				"fragment" : "/opt/homebrew/lib/libcamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 11,
+				"fragment" : "/opt/homebrew/lib/libccolamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 12,
+				"fragment" : "/opt/homebrew/lib/libboost_filesystem.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 20,
+				"fragment" : "/opt/homebrew/lib/libboost_atomic.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 12,
+				"fragment" : "/opt/homebrew/lib/libboost_program_options.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 24,
+				"fragment" : "/opt/homebrew/lib/libboost_container.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 25,
+				"fragment" : "3rdparty/MeshFEM/tbb/libtbbmalloc.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 25,
+				"fragment" : "3rdparty/MeshFEM/tbb/libtbb.dylib",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX"
+	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "Threads::Threads::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_eigen::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_json::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "optional_lite::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "triangle::@357a7ab48b9ad1cb04dd"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_tinyexpr::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "umfpack::umfpack::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "cholmod::cholmod::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_boost::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_spectra::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "warnings_all::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 26,
+			"id" : "tbb_tbb::@da7b9902ae14ba60aa70"
+		}
+	],
+	"name" : "MeshFEM",
+	"nameOnDisk" : "libMeshFEM.dylib",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/src/lib/MeshFEM",
+		"source" : "3rdparty/MeshFEM/src/lib/MeshFEM"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				11,
+				12,
+				13,
+				14,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				25,
+				27,
+				28,
+				30,
+				31,
+				32,
+				33,
+				34,
+				35,
+				36,
+				37,
+				38,
+				39,
+				41,
+				42,
+				43,
+				45,
+				47,
+				48,
+				49,
+				50,
+				51,
+				52,
+				54,
+				56,
+				57,
+				58,
+				59,
+				60,
+				61,
+				62,
+				63,
+				64,
+				66,
+				67,
+				68,
+				69,
+				70,
+				71,
+				72,
+				73,
+				74,
+				75,
+				76,
+				78,
+				79,
+				80,
+				81,
+				82,
+				83,
+				84,
+				85,
+				86,
+				87,
+				88,
+				89,
+				90,
+				91,
+				92,
+				93,
+				94,
+				95,
+				96,
+				97,
+				98,
+				99,
+				100,
+				101,
+				102,
+				103,
+				104,
+				105,
+				106,
+				107,
+				108,
+				109,
+				110,
+				111,
+				112,
+				113,
+				114,
+				115,
+				116,
+				117,
+				119,
+				120
+			]
+		},
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				2,
+				10,
+				15,
+				24,
+				26,
+				29,
+				40,
+				44,
+				46,
+				53,
+				55,
+				65,
+				77,
+				118
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Algebra.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/BaseCellType.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/BoundaryConditions.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/BoundaryConditions.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/BoundaryLaplacian.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/BoundaryMesh.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/CollisionGrid.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/ComponentMask.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Concepts.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/DenseCollisionGrid.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/EdgeFields.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/EdgeFields.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/ElasticityTensor.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/EmbeddedElement.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/ExpressionVector.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Eigensolver.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Eigensolver.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/FEMMesh.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/FEMMesh.inl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Fields.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Flattening.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/function_traits.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Functions.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Future.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/FieldSampler.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/FieldSampler.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/GaussQuadrature.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/GaussQuadrature.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Geometry.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/GlobalBenchmark.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/GlobalBenchmark.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/GridFunction.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/InterpolantRestriction.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/JSFieldWriter.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Laplacian.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/LinearElasticity.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/LinearIndexer.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/MassMatrix.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/MaterialField.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/MaterialOptimization.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Materials.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Materials.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/MeshDataTraits.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Meshing.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/MeshIO.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/MeshIO.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/MSHFieldParser.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/MSHFieldParser.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/MSHFieldWriter.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/NTuple.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/OneForm.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/OrthotropicHomogenization.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Parallelism.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Parallelism.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/ParallelAssembly.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Parametrization.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Parametrization.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/PeriodicBoundaryMatcher.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/PeriodicHomogenization.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/PerturbMesh.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Poisson.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Simplex.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/SimplicialMesh.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/SimplicialMeshInterface.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/SparseMatrices.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/StringUtils.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/StringUtils.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/SymmetricMatrix.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/SymmetricMatrixInterpolant.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/TemplateHacks.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/TensorProjection.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/TetMesh.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/TetMesh.inl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Timer.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Triangulate.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/TriMesh.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/TriMesh.inl",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Types.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Types.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/UniformLaplacian.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/util.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/utils.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/VonMises.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/algorithms/get_element_components.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/algorithms/remove_if_index.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/CurveCleanup.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/extract_hole_boundaries.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/extract_polygons.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/extrude.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/gen_cursor.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/gen_grid.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/hex_tet_subdiv.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/highlight_dangling_vertices.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/merge_duplicate_vertices.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/quad_subdiv.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/quad_subdiv_high_aspect.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/quad_tri_subdiv.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/quad_tri_subdiv_asymmetric.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/reflect.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/remove_dangling_vertices.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/remove_small_components.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/reorient_negative_elements.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/ResampleCurve.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/subdivide.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/filters/voxels_to_simplices.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Handles/FEMMeshHandles.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Handles/Handle.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Handles/TetMeshHandles.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Handles/TriMeshHandles.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Utilities/apply.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Utilities/ci_string.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Utilities/EdgeAccessAdaptor.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Utilities/EdgeSoupAdaptor.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Utilities/IteratorMap.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Utilities/NDArray.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Utilities/RandomAccessIndexSet.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/Utilities/NameMangling.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/wrappers/meshfem_triangle.h",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/newton_optimizer/newton_optimizer.cc",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/newton_optimizer/newton_optimizer.hh",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "3rdparty/MeshFEM/src/lib/MeshFEM/newton_optimizer/ConvergenceReport.hh",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "SHARED_LIBRARY"
+}

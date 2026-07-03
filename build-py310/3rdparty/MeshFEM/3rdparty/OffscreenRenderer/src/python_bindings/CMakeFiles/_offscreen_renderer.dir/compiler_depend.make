@@ -722,6 +722,7 @@
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/pthread/sched.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/runetype.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sched.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/setjmp.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stddef.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdint.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdio.h \
@@ -968,6 +969,7 @@
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/RAIIGLResource.hh \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/Shader.hh \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/UASetters.hh \
+  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/write_png.h \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/python_bindings/py_gl_enum.inl \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/include/pybind11/attr.h \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/include/pybind11/buffer_info.h \
@@ -1196,8 +1198,13 @@
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/Image.h \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/Kernel.h \
   /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/RealSvd2x2.h \
-  /opt/homebrew/include/GL/glew.h
+  /opt/homebrew/include/GL/glew.h \
+  /opt/homebrew/include/png.h \
+  /opt/homebrew/include/pngconf.h \
+  /opt/homebrew/include/pnglibconf.h
 
+
+/opt/homebrew/include/pngconf.h:
 
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/RealSvd2x2.h:
 
@@ -1412,6 +1419,8 @@
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/include/pybind11/attr.h:
 
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/python_bindings/py_gl_enum.inl:
+
+/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/write_png.h:
 
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/Shader.hh:
 
@@ -1665,6 +1674,10 @@
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int64_t.h:
 
+/Users/ryosukemotobayashi/.local/share/uv/python/cpython-3.10-macos-aarch64-none/include/python3.10/bltinmodule.h:
+
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int32_t.h:
+
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/memory.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int16_t.h:
@@ -1710,6 +1723,8 @@
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int8_t.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int32_t.h:
+
+/opt/homebrew/include/png.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/copy.h:
 
@@ -1774,6 +1789,8 @@
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/ios:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stddef.h:
+
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/setjmp.h:
 
 /Users/ryosukemotobayashi/.local/share/uv/python/cpython-3.10-macos-aarch64-none/include/python3.10/codecs.h:
 
@@ -1856,10 +1873,6 @@
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/math.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/set:
-
-/Users/ryosukemotobayashi/.local/share/uv/python/cpython-3.10-macos-aarch64-none/include/python3.10/bltinmodule.h:
-
-/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int32_t.h:
 
 /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/QR/HouseholderQR.h:
 
@@ -3096,6 +3109,8 @@
 /Users/ryosukemotobayashi/.local/share/uv/python/cpython-3.10-macos-aarch64-none/include/python3.10/rangeobject.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/transform.h:
+
+/opt/homebrew/include/pnglibconf.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__bit/popcount.h:
 

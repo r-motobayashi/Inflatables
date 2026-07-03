@@ -50,6 +50,52 @@ auto bindCPMod(py::module &m, const std::string &name) {
                                          int(0) /* Hack to prefer custom serialization implementation when available */);
 }
 
+InflatableSheet::M3Xd m3xdFromArray(py::array_t<double, py::array::c_style | py::array::forcecast> arr) {
+    auto buf = arr.request();
+    if (buf.ndim != 2) throw std::runtime_error("Expected a 2D deformation array");
+
+    const auto rows = static_cast<Eigen::Index>(buf.shape[0]);
+    const auto cols = static_cast<Eigen::Index>(buf.shape[1]);
+    const double *data = static_cast<const double *>(buf.ptr);
+
+    if (rows == 3) {
+        InflatableSheet::M3Xd result(3, cols);
+        for (Eigen::Index i = 0; i < rows; ++i) {
+            for (Eigen::Index j = 0; j < cols; ++j)
+                result(i, j) = static_cast<InflatableSheet::Real>(data[i * cols + j]);
+        }
+        return result;
+    }
+
+    if (cols == 3) {
+        InflatableSheet::M3Xd result(3, rows);
+        for (Eigen::Index i = 0; i < rows; ++i) {
+            for (Eigen::Index j = 0; j < cols; ++j)
+                result(j, i) = static_cast<InflatableSheet::Real>(data[i * cols + j]);
+        }
+        return result;
+    }
+
+    throw std::runtime_error("Deformation array must have shape 3xN or Nx3");
+}
+
+Eigen::VectorXd vectorXdFromObject(py::object obj) {
+    if (obj.is_none()) return Eigen::VectorXd();
+
+    auto arr = py::array_t<double, py::array::c_style | py::array::forcecast>::ensure(obj);
+    if (!arr) throw std::runtime_error("Expected a 1D floating-point array");
+
+    auto buf = arr.request();
+    if (buf.ndim != 1) throw std::runtime_error("Expected a 1D floating-point array");
+
+    Eigen::VectorXd result(static_cast<Eigen::Index>(buf.shape[0]));
+    const double *data = static_cast<const double *>(buf.ptr);
+    for (Eigen::Index i = 0; i < result.rows(); ++i)
+        result[i] = data[i];
+
+    return result;
+}
+
 PYBIND11_MODULE(inflation, m) {
     m.doc() = "Inflation simulation";
     py::module detail_module = m.def_submodule("detail");
@@ -103,10 +149,16 @@ PYBIND11_MODULE(inflation, m) {
         .def("mesh",    [](InflatableSheet &s) { return s.meshPtr(); })
         .def("numSheetTris", &InflatableSheet::numSheetTris)
         .def("numVars",      &InflatableSheet::numVars)
-        .def("getVars",      &InflatableSheet::getVars)
-        .def("setVars",      &InflatableSheet::setVars)
+        .def("getVars",      [](const InflatableSheet &isheet) { return InflatableSheet::VXd(isheet.getVars()); })
+        .def("setVars",      [](InflatableSheet &isheet, py::array_t<double, py::array::c_style | py::array::forcecast> vars) {
+                isheet.setVars(vectorXdFromObject(vars));
+            }, py::arg("vars"))
         .def("setIdentityDeformation", &InflatableSheet::setIdentityDeformation)
-        .def("setUninflatedDeformation", &InflatableSheet::setUninflatedDeformation, py::arg("P"), py::arg("prepareRigidMotionPinConstraints") = true)
+        .def("setUninflatedDeformation", [](InflatableSheet &isheet,
+                                            py::array_t<double, py::array::c_style | py::array::forcecast> P,
+                                            bool prepareRigidMotionPinConstraints) {
+                isheet.setUninflatedDeformation(m3xdFromArray(P), prepareRigidMotionPinConstraints);
+            }, py::arg("P"), py::arg("prepareRigidMotionPinConstraints") = true)
         .def("setRestVertexPositions", [](InflatableSheet &isheet, const Eigen::MatrixXd &P) {
                 if (P.cols() == 2)      { isheet.setRestVertexPositions(InflatableSheet::MX2d(P.cast<InflatableSheet::Real>())); }
                 else throw std::runtime_error("P must be Vx2.");
@@ -157,7 +209,9 @@ PYBIND11_MODULE(inflation, m) {
         .def_property("youngModulus", &InflatableSheet::getYoungModulus, &InflatableSheet::setYoungModulus)
 
         .def("energy",   &InflatableSheet::energy  , py::arg("energyType") = IEType::Full)
-        .def("gradient", &InflatableSheet::gradient, py::arg("energyType") = IEType::Full)
+        .def("gradient", [](const InflatableSheet &isheet, IEType energyType) {
+                return InflatableSheet::VXd(isheet.gradient(energyType));
+            }, py::arg("energyType") = IEType::Full)
 
         .def("hessianSparsityPattern", &InflatableSheet::hessianSparsityPattern, py::arg("val") = 1.0)
         .def("hessian",  py::overload_cast<IEType>(&InflatableSheet::hessian, py::const_), py::arg("energyType") = IEType::Full)
@@ -374,11 +428,15 @@ PYBIND11_MODULE(inflation, m) {
         .def_readwrite("fittingWeight", &TAI::fittingWeight)
 
         .def("numVars", &TAI::numVars)
-        .def("getVars", &TAI::getVars)
-        .def("setVars", &TAI::setVars)
+        .def("getVars", [](const TAI &tai) { return TAI::VXd(tai.getVars()); })
+        .def("setVars", [](TAI &tai, py::array_t<double, py::array::c_style | py::array::forcecast> vars) {
+                tai.setVars(vectorXdFromObject(vars));
+            }, py::arg("vars"))
 
         .def("energy",   &TAI::energy  , py::arg("energyType") = TAIEType::Full)
-        .def("gradient", &TAI::gradient, py::arg("energyType") = TAIEType::Full)
+        .def("gradient", [](const TAI &tai, TAIEType energyType) {
+                return TAI::VXd(tai.gradient(energyType));
+            }, py::arg("energyType") = TAIEType::Full)
 
         .def("hessianSparsityPattern", &TAI::hessianSparsityPattern, py::arg("val") = 1.0)
         .def("hessian",  py::overload_cast<TAIEType>(&TAI::hessian, py::const_), py::arg("energyType") = TAIEType::Full)
@@ -448,10 +506,26 @@ PYBIND11_MODULE(inflation, m) {
         ;
 
     pyReducedSheetOptimizer
-        .def(py::init<std::shared_ptr<TargetAttractedInflation>, const std::vector<size_t> &, const NewtonOptimizerOptions &, double, ReducedSheetOptimizer::VXd, const Mesh *>(),
+        .def(py::init([](std::shared_ptr<TargetAttractedInflation> targetAttractedInflation,
+                         const std::vector<size_t> &fixedVars,
+                         const NewtonOptimizerOptions &eopts,
+                         double detActivationThreshold,
+                         py::object initialVars,
+                         py::object originalDesignMesh) {
+                std::shared_ptr<Mesh> originalDesignMeshHolder;
+                const Mesh *originalDesignMeshPtr = nullptr;
+                if (!originalDesignMesh.is_none()) {
+                    originalDesignMeshHolder = originalDesignMesh.cast<std::shared_ptr<Mesh>>();
+                    originalDesignMeshPtr = originalDesignMeshHolder.get();
+                }
+
+                return std::make_unique<ReducedSheetOptimizer>(
+                    targetAttractedInflation, fixedVars, eopts, detActivationThreshold,
+                    vectorXdFromObject(initialVars), originalDesignMeshPtr);
+            }),
                 py::arg("targetAttractedInflation"), py::arg("fixedVars") = std::vector<size_t>(), py::arg("eopts") = NewtonOptimizerOptions(), py::arg("detActivationThreshold") = 0.9,
-                py::arg("initialVars") = ReducedSheetOptimizer::VXd(),
-                py::arg("originalDesignMesh") = nullptr)
+                py::arg("initialVars") = py::none(),
+                py::arg("originalDesignMesh") = py::none())
         .def("mesh",                     py::overload_cast<>(&ReducedSheetOptimizer::mesh),                py::return_value_policy::reference)
         .def("originalMesh",                                 &ReducedSheetOptimizer::originalMesh,         py::return_value_policy::reference)
         .def("sheet",                    py::overload_cast<>(&ReducedSheetOptimizer::sheet),               py::return_value_policy::reference)
@@ -459,11 +533,22 @@ PYBIND11_MODULE(inflation, m) {
         .def("targetAttractedInflation", &ReducedSheetOptimizer::targetAttractedInflationPtr)
 
         .def("numVars", &ReducedSheetOptimizer::numVars)
-        .def("getVars", &ReducedSheetOptimizer::getVars)
-        .def("setVars", &ReducedSheetOptimizer::setVars, py::arg("vars"), py::arg("bailEarlyOnCollapse") = false, py::arg("bailEnergyThreshold") = std::numeric_limits<float>::max())
+        .def("getVars", [](const ReducedSheetOptimizer &rso) {
+                return ReducedSheetOptimizer::VXd(rso.getVars());
+            })
+        .def("setVars", [](ReducedSheetOptimizer &rso,
+                           py::array_t<double, py::array::c_style | py::array::forcecast> vars,
+                           bool bailEarlyOnCollapse,
+                           ReducedSheetOptimizer::Real bailEnergyThreshold) {
+                return rso.setVars(vectorXdFromObject(vars), bailEarlyOnCollapse, bailEnergyThreshold);
+            }, py::arg("vars"), py::arg("bailEarlyOnCollapse") = false, py::arg("bailEnergyThreshold") = std::numeric_limits<float>::max())
 
-        .def("getCommittedVars",          &ReducedSheetOptimizer::getCommittedVars)
-        .def("getCommittedEquilibrium",   &ReducedSheetOptimizer::getCommittedEquilibrium)
+        .def("getCommittedVars", [](const ReducedSheetOptimizer &rso) {
+                return ReducedSheetOptimizer::VXd(rso.getCommittedVars());
+            })
+        .def("getCommittedEquilibrium", [](const ReducedSheetOptimizer &rso) {
+                return ReducedSheetOptimizer::VXd(rso.getCommittedEquilibrium());
+            })
         .def("getCommittedRestPositions", &ReducedSheetOptimizer::getCommittedRestPositions)
 
         .def("varsForDesignMesh", &ReducedSheetOptimizer::varsForDesignMesh, py::arg("alteredMesh"))
@@ -475,7 +560,9 @@ PYBIND11_MODULE(inflation, m) {
         .def("getEquilibriumSolver", &ReducedSheetOptimizer::getEquilibriumSolver, py::return_value_policy::reference)
 
         .def("energy",   &ReducedSheetOptimizer::energy,   py::arg("etype") = RSOEType::Full)
-        .def("gradient", &ReducedSheetOptimizer::gradient, py::arg("etype") = RSOEType::Full)
+        .def("gradient", [](const ReducedSheetOptimizer &rso, RSOEType etype) {
+                return ReducedSheetOptimizer::VXd(rso.gradient(etype));
+            }, py::arg("etype") = RSOEType::Full)
 
         .def("apply_d2E_dxdX",               &ReducedSheetOptimizer::apply_d2E_dxdX,               py::arg("delta_x"))
         .def("apply_d2E_dxdX_unaccelerated", &ReducedSheetOptimizer::apply_d2E_dxdX_unaccelerated, py::arg("delta_x"))

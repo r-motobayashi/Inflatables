@@ -212,6 +212,14 @@ class PySheetOptimizer():
     def _generateViewers(self):
         if not self.visualizationEnabled(): return
         import visualization
+        isheet = self.targetAttractedSheet.sheet()
+        if self.renderMode == RenderMode.PYTHREEJS:
+            maxInteractiveTris = int(os.environ.get('INFLATABLES_MAX_PYTHREEJS_TRIS', '250000'))
+            visTris = 2 * isheet.mesh().numTris()
+            if visTris > maxInteractiveTris:
+                print(f'Disabling pythreejs viewers for large mesh ({visTris} visualization triangles > {maxInteractiveTris}).', flush=True)
+                self.renderMode = RenderMode.NONE
+                return
         if self.renderMode == RenderMode.PYTHREEJS:
             offscreen = False
             width, height = 640, 512
@@ -219,7 +227,6 @@ class PySheetOptimizer():
             offscreen = True
             width, height = 5120, 4096
         else: raise Exception('Unexpected RenderMode')
-        isheet = self.targetAttractedSheet.sheet()
         self.flat_viewer, self.deploy_viewer = visualization.optimizationViewers(isheet, width, height, offscreen)
         self.deploy_viewer.scalarFieldGetter = visualization.ISheetScalarField.TGT_DIST(isheet, utils.getTargetSurf(self.targetAttractedSheet)) # visualize distance to the target surf
 

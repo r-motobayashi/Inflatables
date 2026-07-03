@@ -723,6 +723,7 @@
  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/pthread/sched.h
  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/runetype.h
  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sched.h
+ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/setjmp.h
  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stddef.h
  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdint.h
  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdio.h
@@ -969,6 +970,7 @@
  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/RAIIGLResource.hh
  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/Shader.hh
  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/UASetters.hh
+ /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/write_png.h
  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/python_bindings/py_gl_enum.inl
  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/include/pybind11/attr.h
  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/include/pybind11/buffer_info.h
@@ -1198,4 +1200,7 @@
  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/Kernel.h
  /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/eigen/Eigen/src/misc/RealSvd2x2.h
  /opt/homebrew/include/GL/glew.h
+ /opt/homebrew/include/png.h
+ /opt/homebrew/include/pngconf.h
+ /opt/homebrew/include/pnglibconf.h
 

@@ -1,0 +1,97 @@
+{
+	"abstract" : true,
+	"backtrace" : 5,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"find_package",
+			"include",
+			"target_link_libraries"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/cmake/FindCHOLMOD.cmake",
+			"3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake",
+			"3rdparty/MeshFEM/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 2
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 105,
+				"parent" : 0
+			},
+			{
+				"file" : 1,
+				"parent" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 146,
+				"parent" : 2
+			},
+			{
+				"file" : 0,
+				"parent" : 3
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 110,
+				"parent" : 4
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 112,
+				"parent" : 4
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "cholmod::cholmod::@da7b9902ae14ba60aa70",
+	"imported" : true,
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 6,
+			"fragment" : "/opt/homebrew/lib/libcholmod.dylib"
+		},
+		{
+			"backtrace" : 6,
+			"fragment" : "/opt/homebrew/lib/libamd.dylib"
+		},
+		{
+			"backtrace" : 6,
+			"fragment" : "/opt/homebrew/lib/libcolamd.dylib"
+		},
+		{
+			"backtrace" : 6,
+			"fragment" : "/opt/homebrew/lib/libcamd.dylib"
+		},
+		{
+			"backtrace" : 6,
+			"fragment" : "/opt/homebrew/lib/libccolamd.dylib"
+		}
+	],
+	"local" : true,
+	"name" : "cholmod::cholmod",
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM",
+		"source" : "3rdparty/MeshFEM"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}
