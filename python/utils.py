@@ -293,10 +293,14 @@ def getBoundary(polygon, getAll = False):
 
 def unionPolygons(polygons):
     """
-    Union two or more polygons [ptsA, ptsB, ...] described by point lists `ptsA` and `ptsB`.
-    (For each of these lists, the first and last points must agree)
+    Union two or more polygons described by point lists or Shapely geometries.
+    For point lists, the first and last points must agree.
     """
-    return shapely.ops.unary_union([shp.Polygon(p) for p in polygons])
+    def asGeometry(p):
+        if hasattr(p, 'geom_type'):
+            return p
+        return shp.Polygon(p)
+    return shapely.ops.unary_union([asGeometry(p) for p in polygons])
 
 import os
 def get_nonexistant_path(fname_path):

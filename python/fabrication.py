@@ -209,7 +209,7 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
                       tabWidth=3, tabHeight=4, inletScale=2, tabBlacklist=[],
                       basePlate=False, tabRounding=0.2, fuseSeamWidth=None,
                       reconnect=True, numBoundaryLoops=1, overlap=0,
-                      smartOuterChannelForISheet=None, lineColor=None):
+                      smartOuterChannelForISheet=None, lineColor=None, tabAirChannel=False):
     """
     Generate and write the polylines describing the final fusing/cutting geometry for
     a given design.
@@ -256,6 +256,9 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
         only where needed. This needs access to the InflatableSheet instance.
     lineColor
         Optional Matplotlib color used for all exported SVG curves.
+    tabAirChannel
+        If true, derive the outer air channel boundary by offsetting the
+        final tabbed cut boundary inward by tabMargin.
     """
     if (fuseSeamWidth is not None):
         degeneratedCount, reconnectedCount = 0, 0
@@ -312,7 +315,6 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
                                                     mapToEdge(inletGeometry, inletEdge, channelMargin * 0.5)])
     else:
         sheetWithOuterChannel = utils.unionPolygons(outerAirChannelPolygons)
-    fusingCurves.extend(utils.getBoundary(sheetWithOuterChannel, getAll=True))
 
     tabPoints = polylines_and_samples[-1]
     tabInwardExtension = 0 # We need to extend the tabs inward significantly to avoid creating holes when unioning with "smartOuterChannel"
@@ -336,21 +338,35 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
     tabGeometry = tabMargin * np.array([[-tabWidth / 2, -tabInwardExtension], [ tabWidth / 2, -tabInwardExtension],
                                         [ tabWidth / 2,           tabHeight], [-tabWidth / 2,           tabHeight],
                                         [-tabWidth / 2, -tabInwardExtension]])
-    # Offset the outer border air channel boundary(s) outward to produce the outer cut boundary.
-    sheetWithOuterChannelAndCutLine = sheetWithOuterChannel.buffer(tabMargin)
     tabPolygons = [mapToEdge(tabGeometry, np.array(tabEdge), channelMargin + tabMargin * (0.0 if not basePlate else 1.1))
                         for i, tabEdge in enumerate(zip(tabPoints[::2], tabPoints[1::2])) if i not in tabBlacklist]
+
     # For the sheet pattern: union the tabs with the design outline to generate the tab cut paths.
     # For the basePlate, we generate a bunch of disconnected slits in place of the tabs.
     if (not basePlate):
         try:
+            # Offset the outer border air channel boundary(s) outward to produce the outer cut boundary.
+            sheetWithOuterChannelAndCutLine = sheetWithOuterChannel.buffer(tabMargin)
             outerBoundary = utils.unionPolygons([sheetWithOuterChannelAndCutLine] + tabPolygons)
             if (tabRounding > 0):
                 outerBoundary = outerBoundary.buffer(tabRounding * (tabMargin / (1 - tabRounding)))
+            if tabAirChannel and len(tabPolygons) > 0:
+                # Keep the tab cut geometry unchanged, but pull the air channel
+                # boundary from the final outer cut boundary. This makes the
+                # channel follow each tab at constant tabMargin distance.
+                tabFollowingChannel = outerBoundary.buffer(-tabMargin)
+                if tabFollowingChannel.is_empty:
+                    print("WARNING: tabAirChannel offset eliminated the outer air channel; leaving the original channel boundary.")
+                else:
+                    sheetWithOuterChannel = tabFollowingChannel
+            fusingCurves.extend(utils.getBoundary(sheetWithOuterChannel, getAll=True))
             laserCutCurves = utils.getBoundary(outerBoundary, getAll=True)
         except AttributeError as e:
             print("Exception while unioning tab geometry; is a tab inside the inlet region or floating outside a concavity? Check output and try changing tabOffset.")
     else:
+        # Offset the outer border air channel boundary(s) outward to produce the outer cut boundary.
+        sheetWithOuterChannelAndCutLine = sheetWithOuterChannel.buffer(tabMargin)
+        fusingCurves.extend(utils.getBoundary(sheetWithOuterChannel, getAll=True))
         laserCutCurves = utils.getBoundary(sheetWithOuterChannelAndCutLine, getAll=True) + tabPolygons
 
     outputCurves = shapely_to_numpy_polylines(fusingCurves + laserCutCurves)
@@ -365,7 +381,8 @@ def writeFabricationData(outPath, origDesign, optDesign, iwv, targetSurf, uv,
                          inletOffset=0.0, tabOffset=None, numTabs=50,
                          tabWidth=3, tabHeight=4, inletScale=2, tabBlacklist = [], tabRounding=0.2,
                          fuseSeamWidth=None, reconnect=True, inletBoundaryIdx=0,
-                         overlap=0, smartOuterChannel=None, flipped=True, filePrefix=None, lineColor=None):
+                         overlap=0, smartOuterChannel=None, flipped=True, filePrefix=None, lineColor=None,
+                         tabAirChannel=False):
     """
     Write all the necessary fabrication data for a model
 
@@ -377,6 +394,9 @@ def writeFabricationData(outPath, origDesign, optDesign, iwv, targetSurf, uv,
         Optional prefix prepended to generated fabrication SVG file names.
     lineColor
         Optional Matplotlib color used for all exported SVG curves, e.g. 'black' or '#ff0000'.
+    tabAirChannel
+        If true, make the outer air channel follow every non-blacklisted tab
+        at constant tabMargin distance from the final cut boundary.
     origDesign, optDesign
         Original and optimized design meshes
     iwv
@@ -468,7 +488,8 @@ def writeFabricationData(outPath, origDesign, optDesign, iwv, targetSurf, uv,
                     fuseSeamWidth=fuseSeamWidth, reconnect=reconnect,
                     numBoundaryLoops=len(sheetBoundaries), overlap=overlap,
                     smartOuterChannelForISheet=isheet if (smartOuterChannel and not isMappedBoundary) else None,
-                    lineColor=lineColor)
+                    lineColor=lineColor,
+                    tabAirChannel=tabAirChannel and not isMappedBoundary)
         wdf(outFile(f'{name}.wall_boundaries.svg'), bdryLoops, basePlate=False, fuseSeamWidth=fuseSeamWidth, isMappedBoundary=False)
 
         # We have only one "wall matching map"; the one constructed for the original sheet would

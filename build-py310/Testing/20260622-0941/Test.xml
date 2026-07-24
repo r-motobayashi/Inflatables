@@ -19,17 +19,17 @@
 	ProcessorCacheSize="131072"
 	NumberOfLogicalCPU="10"
 	NumberOfPhysicalCPU="10"
-	TotalVirtualMemory="5120"
+	TotalVirtualMemory="2048"
 	TotalPhysicalMemory="16384"
 	LogicalProcessorsPerPhysical="10"
 	ProcessorClockFrequency="0.000000"
 	>
 	<Testing>
-		<StartDateTime>Jul 03 16:40 JST</StartDateTime>
-		<StartTestTime>1783064433</StartTestTime>
+		<StartDateTime>Jul 23 18:17 JST</StartDateTime>
+		<StartTestTime>1784798276</StartTestTime>
 		<TestList/>
-		<EndDateTime>Jul 03 16:40 JST</EndDateTime>
-		<EndTestTime>1783064433</EndTestTime>
+		<EndDateTime>Jul 23 18:17 JST</EndDateTime>
+		<EndTestTime>1784798276</EndTestTime>
 		<ElapsedMinutes>0</ElapsedMinutes>
 	</Testing>
 </Site>
