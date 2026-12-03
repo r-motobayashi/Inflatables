@@ -1,0 +1,21 @@
+{
+  "input": "/Users/ryosukemotobayashi/Inflatables/examples/ellipsoide_cut_low/negative.msh",
+  "target_length": 0.14409098027513245,
+  "rings": 2,
+  "iterations": 5,
+  "collapsed_boundary_edges": 37,
+  "before": {
+    "vertices": 771,
+    "faces": 1383,
+    "shortest_boundary_edge": 2.4269570627934082e-06,
+    "minimum_angle_deg": 0.0016870210786461472,
+    "face_minimum_angle_p01_deg": 3.343239524345788
+  },
+  "after": {
+    "vertices": 674,
+    "faces": 1276,
+    "shortest_boundary_edge": 0.04785864685983762,
+    "minimum_angle_deg": 12.71711180217566,
+    "face_minimum_angle_p01_deg": 22.511010045360337
+  }
+}

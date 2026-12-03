@@ -524,10 +524,11 @@ def forward_design_mesh(V, E, fusedPts, holePts, triArea):
 
     # Create a SDF field indicating the wall regions (the data needed by newMeshingAlgorithm)
     nc, c = meshComponents(minit, edgeMarkers)
-    sdf = c
+    sdf = c.copy()
     fs = field_sampler.FieldSampler(minit)
     if len(fusedPts) > 0:
-        fusedComponents = np.array(np.unique(fs.sample(fusedPts, c)), dtype=int)
-        sdf[c == fusedComponents] = -1
+        samplePoints = np.asarray(fusedPts, dtype=float).reshape((-1, 2))
+        fusedComponents = np.unique(fs.sample(samplePoints, c[:, None])).astype(int)
+        sdf[np.isin(c, fusedComponents)] = -1
 
     return newMeshingAlgorithm(sdfV, sdfF, sdf, V, E, triArea=triArea)

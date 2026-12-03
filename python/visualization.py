@@ -434,9 +434,10 @@ class EquilibriumMesh:
     def visualizationGeometry(self):
         return self.isheet.visualizationMesh().visualizationGeometry()
 
-import MeshFEM, tri_mesh_viewer
 def forceViewer(isheet):
-    return tri_mesh_viewer.TriMeshViewer(isheet.visualizationMesh(), vectorField=vectorFieldFromISheetVarField(isheet, isheet.gradient()))
+    from tri_mesh_viewer import TriMeshViewer
+
+    return TriMeshViewer(isheet.visualizationMesh(), vectorField=vectorFieldFromISheetVarField(isheet, isheet.gradient()))
 
 ################################################################################
 # Functions for extracting/exporting render data for the paper.
@@ -575,6 +576,8 @@ def writeParametrizationVisualizations(pathPrefix, rparam, paramBounds = [(-625,
     plt.close(), plt.close(); plt.close(); plt.close()
 
 def getFlatViewer(isheet, width, height, offscreen):
+    import tri_mesh_viewer
+
     # Color each wall region using the matplotlib color scheme
     flat_colors = getWallIndicatorColors(isheet, tubeColor=[1.0, 1.0, 1.0, 1.0])[:, 0:3]
     Viewer = tri_mesh_viewer.OffscreenTriMeshViewer if offscreen else tri_mesh_viewer.TriMeshViewer
@@ -585,6 +588,8 @@ def getFlatViewer(isheet, width, height, offscreen):
     return flat_viewer
 
 def optimizationViewers(isheet, width, height, offscreen):
+    import tri_mesh_viewer
+
     flat_viewer = getFlatViewer(isheet, width, height, offscreen)
     deploy_colors = flat_viewer.scalarField.copy() # TODO: we don't need to replicate here since visualizationField does that for us.
 
@@ -597,7 +602,6 @@ def optimizationViewers(isheet, width, height, offscreen):
     deploy_viewer.normalCreaseAngle = np.pi / 6
     return (flat_viewer, deploy_viewer)
 
-import vis
 class ISheetScalarField:
     class NONE:
         def __call__(self, isheet):
@@ -622,7 +626,9 @@ class ISheetScalarField:
             self.vmax = vmax
 
         def __call__(self, isheet):
-            return vis.fields.ScalarField(isheet, self.dist(isheet), vmin=self.vmin, vmax=self.vmax, colormap=self.cmap)
+            from vis.fields import ScalarField
+
+            return ScalarField(isheet, self.dist(isheet), vmin=self.vmin, vmax=self.vmax, colormap=self.cmap)
 
 def figImageData(fig, dpi = 72):
     fig.set_dpi(dpi)
@@ -650,7 +656,6 @@ def plotEnergies(energies, width = 10, height = 8, iterate = None, keys = None, 
     return fig
 
 import pickle, gzip
-import video_writer
 def renderOptimizationIterateData(tas_in_path_fmt, out_path_prefix, opt_report, width, height, deployCam = None, flatCam = None, upscale=2, maxFrames = np.inf):
     """
     Render and plot optimization iterate data from pickled target-attracted sheet files
@@ -666,8 +671,10 @@ def renderOptimizationIterateData(tas_in_path_fmt, out_path_prefix, opt_report, 
     flat_viewer, deploy_viewer = optimizationViewers(sheet, width * upscale, height * upscale, offscreen=True)
     plot_writer = None
     if opt_report is not None:
+        from video_writer import PlotVideoWriter
+
         fig = plotEnergies(opt_report.energies)
-        plot_writer = video_writer.PlotVideoWriter(out_path_prefix + 'energies.mp4', fig)
+        plot_writer = PlotVideoWriter(out_path_prefix + 'energies.mp4', fig)
         plt.close()
 
     if   flatCam is not None:   flat_viewer.setCameraParams(  flatCam)

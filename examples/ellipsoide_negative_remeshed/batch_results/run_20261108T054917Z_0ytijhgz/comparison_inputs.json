@@ -1,0 +1,8 @@
+{
+  "available": false,
+  "config_sha256": "011f1e3711ca6be6151b75df11fa720a7a7367df1bea87a0cd9a3f0725a6d184",
+  "files": {},
+  "parts": [],
+  "reason": "Set original_mesh and metadata_path to preserve cut comparison inputs",
+  "schema_version": 1
+}

@@ -174,3 +174,9 @@ endif()
 
 enable_testing()
 add_subdirectory(tests)
+
+# Standalone triangle-surface plane cutter (no changes to MeshFEM required).
+option(INFLATABLES_BUILD_MESH_PLANE_CUT "Build plane-cut CLI and library" ON)
+if(INFLATABLES_BUILD_MESH_PLANE_CUT)
+    add_subdirectory(mesh_plane_cut)
+endif()

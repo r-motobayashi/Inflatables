@@ -1,0 +1,724 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "tests/test_svd_sensitivity"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_executable",
+			"target_link_libraries",
+			"find_package",
+			"include",
+			"set_property",
+			"boost_find_component"
+		],
+		"files" : 
+		[
+			"tests/CMakeLists.txt",
+			"CMakeLists.txt",
+			"3rdparty/MeshFEM/src/lib/MeshFEM/CMakeLists.txt",
+			"3rdparty/MeshFEM/cmake/FindUMFPACK.cmake",
+			"3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake",
+			"3rdparty/MeshFEM/CMakeLists.txt",
+			"3rdparty/MeshFEM/cmake/FindCHOLMOD.cmake",
+			"/opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config.cmake",
+			"/opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake",
+			"/opt/homebrew/share/cmake/Modules/FindBoost.cmake",
+			"/opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 6,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 9,
+				"parent" : 0
+			},
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 129,
+				"parent" : 3
+			},
+			{
+				"file" : 2
+			},
+			{
+				"command" : 1,
+				"file" : 2,
+				"line" : 135,
+				"parent" : 5
+			},
+			{
+				"file" : 5
+			},
+			{
+				"command" : 3,
+				"file" : 5,
+				"line" : 105,
+				"parent" : 7
+			},
+			{
+				"file" : 4,
+				"parent" : 8
+			},
+			{
+				"command" : 2,
+				"file" : 4,
+				"line" : 149,
+				"parent" : 9
+			},
+			{
+				"file" : 3,
+				"parent" : 10
+			},
+			{
+				"command" : 1,
+				"file" : 3,
+				"line" : 67,
+				"parent" : 11
+			},
+			{
+				"command" : 2,
+				"file" : 4,
+				"line" : 146,
+				"parent" : 9
+			},
+			{
+				"file" : 6,
+				"parent" : 13
+			},
+			{
+				"command" : 1,
+				"file" : 6,
+				"line" : 112,
+				"parent" : 14
+			},
+			{
+				"command" : 1,
+				"file" : 4,
+				"line" : 40,
+				"parent" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 4,
+				"line" : 32,
+				"parent" : 9
+			},
+			{
+				"file" : 9,
+				"parent" : 17
+			},
+			{
+				"command" : 2,
+				"file" : 9,
+				"line" : 610,
+				"parent" : 18
+			},
+			{
+				"file" : 8,
+				"parent" : 19
+			},
+			{
+				"command" : 5,
+				"file" : 8,
+				"line" : 262,
+				"parent" : 20
+			},
+			{
+				"command" : 2,
+				"file" : 8,
+				"line" : 141,
+				"parent" : 21
+			},
+			{
+				"file" : 7,
+				"parent" : 22
+			},
+			{
+				"command" : 4,
+				"file" : 7,
+				"line" : 103,
+				"parent" : 23
+			},
+			{
+				"command" : 5,
+				"file" : 8,
+				"line" : 262,
+				"parent" : 20
+			},
+			{
+				"command" : 2,
+				"file" : 8,
+				"line" : 141,
+				"parent" : 25
+			},
+			{
+				"file" : 10,
+				"parent" : 26
+			},
+			{
+				"command" : 4,
+				"file" : 10,
+				"line" : 103,
+				"parent" : 27
+			},
+			{
+				"command" : 1,
+				"file" : 4,
+				"line" : 115,
+				"parent" : 9
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "parametrization_lib::@6890427a1f51a3e7e1df"
+		}
+	],
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : " -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++14 -arch arm64 -fPIE   -fdiagnostics-color=always"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-fvisibility=hidden"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wextra"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-pedantic"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wunused"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-long-long"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wpointer-arith"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wformat=2"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wuninitialized"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wcast-qual"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wmissing-format-attribute"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wredundant-decls"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=nonnull"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=init-self"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=main"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=missing-braces"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=sequence-point"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=return-type"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=trigraphs"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=array-bounds"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=write-strings"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=address"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=int-to-pointer-cast"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-unused-variable"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wunused-but-set-variable"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-unused-parameter"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-old-style-cast"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wshadow"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Woverloaded-virtual"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wsign-promo"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstack-protector"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstrict-aliasing"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstrict-aliasing=2"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wswitch-default"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wswitch-enum"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wcast-align"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wdisabled-optimization"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Winvalid-pch"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wpacked"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wno-padded"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstrict-overflow"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wstrict-overflow=2"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wctor-dtor-privacy"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wnon-virtual-dtor"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wdelete-non-virtual-dtor"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=non-virtual-dtor"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Werror=delete-non-virtual-dtor"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wnull-dereference"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-fdelete-null-pointer-checks"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-Wmisleading-indentation"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-fno-omit-frame-pointer"
+				},
+				{
+					"backtrace" : 2,
+					"fragment" : "-fno-optimize-sibling-calls"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 2,
+					"define" : "BENCHMARK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_ATOMIC_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_ATOMIC_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_CONTAINER_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_CONTAINER_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_FILESYSTEM_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_FILESYSTEM_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_PROGRAM_OPTIONS_DYN_LINK"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "BOOST_PROGRAM_OPTIONS_NO_LIB"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "MESHFEM_WITH_TBB"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 2,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/."
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/MeshFEM/.."
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/build-py310/exports"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json/nlohmann"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/optional/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/triangle"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tinyexpr"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/opt/homebrew/include/suitesparse"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/opt/homebrew/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/spectra/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tbb/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "/Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/../include"
+				}
+			],
+			"language" : "CXX",
+			"languageStandard" : 
+			{
+				"backtraces" : 
+				[
+					2,
+					2
+				],
+				"standard" : "14"
+			},
+			"sourceIndexes" : 
+			[
+				0
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "meshfem_tinyexpr::@da7b9902ae14ba60aa70"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "tbb::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "tbbmalloc::@f9c2ca0f4ee9d3a7c85d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "triangle::@357a7ab48b9ad1cb04dd"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "MeshFEM::@dd11b9942e066430952d"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "geometry_lib::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "parametrization_lib::@6890427a1f51a3e7e1df"
+		}
+	],
+	"id" : "test_svd_sensitivity::@a44f0ac069e85531cdee",
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-Wl,-search_paths_first -Wl,-headerpad_max_install_names",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/src/lib/MeshFEM -Wl,-rpath,/Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/tbb",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "libparametrization_lib.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 4,
+				"fragment" : "libgeometry_lib.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 4,
+				"fragment" : "3rdparty/MeshFEM/src/lib/MeshFEM/libMeshFEM.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 6,
+				"fragment" : "3rdparty/MeshFEM/triangle/libtriangle.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 6,
+				"fragment" : "3rdparty/MeshFEM/libmeshfem_tinyexpr.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 12,
+				"fragment" : "/opt/homebrew/lib/libumfpack.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 15,
+				"fragment" : "/opt/homebrew/lib/libcholmod.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 12,
+				"fragment" : "/opt/homebrew/lib/libcolamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 12,
+				"fragment" : "/opt/homebrew/lib/libamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 15,
+				"fragment" : "/opt/homebrew/lib/libcamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 15,
+				"fragment" : "/opt/homebrew/lib/libccolamd.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 16,
+				"fragment" : "/opt/homebrew/lib/libboost_filesystem.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 24,
+				"fragment" : "/opt/homebrew/lib/libboost_atomic.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 16,
+				"fragment" : "/opt/homebrew/lib/libboost_program_options.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 28,
+				"fragment" : "/opt/homebrew/lib/libboost_container.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 29,
+				"fragment" : "3rdparty/MeshFEM/tbb/libtbbmalloc.dylib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 29,
+				"fragment" : "3rdparty/MeshFEM/tbb/libtbb.dylib",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX"
+	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "parametrization_lib::@6890427a1f51a3e7e1df"
+		}
+	],
+	"name" : "test_svd_sensitivity",
+	"nameOnDisk" : "test_svd_sensitivity",
+	"paths" : 
+	{
+		"build" : "tests",
+		"source" : "tests"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "tests/test_svd_sensitivity.cc",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"type" : "EXECUTABLE"
+}

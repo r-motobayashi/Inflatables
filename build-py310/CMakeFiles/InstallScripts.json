@@ -16,7 +16,8 @@
 		"/Users/ryosukemotobayashi/Inflatables/build-py310/wall_generation/cmake_install.cmake",
 		"/Users/ryosukemotobayashi/Inflatables/build-py310/python_bindings/cmake_install.cmake",
 		"/Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/Catch2/cmake_install.cmake",
-		"/Users/ryosukemotobayashi/Inflatables/build-py310/tests/cmake_install.cmake"
+		"/Users/ryosukemotobayashi/Inflatables/build-py310/tests/cmake_install.cmake",
+		"/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

@@ -450,6 +450,9 @@ GLEW_LIBRARY_DEBUG:FILEPATH=GLEW_LIBRARY_DEBUG-NOTFOUND
 //Path to a library.
 GLEW_LIBRARY_RELEASE:FILEPATH=GLEW_LIBRARY_RELEASE-NOTFOUND
 
+//Build plane-cut CLI and library
+INFLATABLES_BUILD_MESH_PLANE_CUT:BOOL=ON
+
 //Use 'long double' as the real number type for inflation
 INFLATABLES_LONG_DOUBLE:BOOL=OFF
 
@@ -565,6 +568,21 @@ MESHFEM_WITH_TBB:BOOL=ON
 //Compile MeshFEM with UMFPACK for LU factorization (GPL licensed)
 MESHFEM_WITH_UMFPACK:BOOL=OFF
 
+//Build cutter tests
+MESH_PLANE_CUT_BUILD_TESTS:BOOL=ON
+
+//libigl headers (default: the Inflatables bundled libigl)
+MESH_PLANE_CUT_LIBIGL_INCLUDE_DIR:PATH=/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include
+
+//Directory containing the existing mesh module
+MESH_PLANE_CUT_MESHFEM_MODULE_DIR:PATH=
+
+//Existing Inflatables Python executable for integration test
+MESH_PLANE_CUT_MESHFEM_PYTHON:FILEPATH=
+
+//Optional real MSH input
+MESH_PLANE_CUT_REAL_INPUT:FILEPATH=
+
 //Value Computed by CMake
 MeshFEM_BINARY_DIR:STATIC=/Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM
 
@@ -573,6 +591,15 @@ MeshFEM_IS_TOP_LEVEL:STATIC=OFF
 
 //Value Computed by CMake
 MeshFEM_SOURCE_DIR:STATIC=/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM
+
+//Value Computed by CMake
+MeshPlaneCut_BINARY_DIR:STATIC=/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut
+
+//Value Computed by CMake
+MeshPlaneCut_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+MeshPlaneCut_SOURCE_DIR:STATIC=/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut
 
 //Include for the OpenGL GLU library
 OPENGL_GLU_INCLUDE_DIR:PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework
@@ -898,7 +925,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=16
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=17
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP
@@ -983,6 +1010,8 @@ FIND_PACKAGE_MESSAGE_DETAILS_GLEW:INTERNAL=[/opt/homebrew/lib/cmake/glew/glew-co
 FIND_PACKAGE_MESSAGE_DETAILS_OpenGL:INTERNAL=[/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework][/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework][ ][v()]
 //Details about finding PYTHON
 FIND_PACKAGE_MESSAGE_DETAILS_PYTHON:INTERNAL=/Users/ryosukemotobayashi/Inflatables/.venv/bin/python3.10.20
+//Details about finding Python3
+FIND_PACKAGE_MESSAGE_DETAILS_Python3:INTERNAL=[/Users/ryosukemotobayashi/miniconda3/bin/python3.13][found components: Interpreter ][v3.13.12()]
 //Details about finding PythonInterp
 FIND_PACKAGE_MESSAGE_DETAILS_PythonInterp:INTERNAL=[/Users/ryosukemotobayashi/Inflatables/.venv/bin/python][v3.10.20()]
 //Details about finding Threads
@@ -1174,6 +1203,17 @@ _CATCH_DISCOVER_TESTS_SCRIPT:INTERNAL=/Users/ryosukemotobayashi/Inflatables/3rdp
 //CMAKE_INSTALL_PREFIX during last run
 _GNUInstallDirs_LAST_CMAKE_INSTALL_PREFIX:INTERNAL=/usr/local
 _Python:INTERNAL=PYTHON
+//Compiler reason failure
+_Python3_Compiler_REASON_FAILURE:INTERNAL=
+//Development reason failure
+_Python3_Development_REASON_FAILURE:INTERNAL=
+//Path to a program.
+_Python3_EXECUTABLE:INTERNAL=/Users/ryosukemotobayashi/miniconda3/bin/python3.13
+//Python3 Properties
+_Python3_INTERPRETER_PROPERTIES:INTERNAL=Python;3;13;12;64;32;<none>;cpython-313-darwin;abi3;/Users/ryosukemotobayashi/miniconda3/lib/python3.13;/Users/ryosukemotobayashi/miniconda3/lib/python3.13;/Users/ryosukemotobayashi/miniconda3/lib/python3.13/site-packages;/Users/ryosukemotobayashi/miniconda3/lib/python3.13/site-packages
+_Python3_INTERPRETER_SIGNATURE:INTERNAL=12e0b73459e10c65902e287eee657b4b
+//NumPy reason failure
+_Python3_NumPy_REASON_FAILURE:INTERNAL=
 //ADVANCED property for variable: boost_atomic_DIR
 boost_atomic_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: boost_container_DIR

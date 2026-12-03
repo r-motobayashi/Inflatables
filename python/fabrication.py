@@ -288,11 +288,17 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
     # Transform inlet/tab geometry to originate at the center of edge "e" and
     # orient the +x axis along e (e.g., so that inlet points along the normal)
     def mapToEdge(geometry, e, normalOffset):
-        t = np.diff(e.T)[0:2, 0]
-        t = t / np.linalg.norm(t)
+        e = np.asarray(e, dtype=float)[:, :2]
+        if e.shape != (2, 2) or not np.isfinite(e).all():
+            raise ValueError('Invalid inlet/tab placement edge; check the sheet boundary.')
+        t = e[1] - e[0]
+        length = np.linalg.norm(t)
+        if not np.isfinite(length) or length <= 0:
+            raise ValueError('Zero-length inlet/tab placement edge; check the sheet boundary.')
+        t = t / length
         n = np.array([-t[1], t[0]])
-        R = np.stack((t, n), axis=1)
-        return geometry @ R.T + e.mean(axis=0)[0:2] + normalOffset * n
+        return (geometry[:, 0, None] * t + geometry[:, 1, None] * n
+                + e.mean(axis=0) + normalOffset * n)
 
     if smartOuterChannelForISheet is not None:
         V = smartOuterChannelForISheet.mesh().vertices()
@@ -312,7 +318,8 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
         inletEdge = polylines_and_samples[-2]
         #utils.save(outerAirChannelPolygons, 'outerAirChannelPolygons.pkl.gz')
         sheetWithOuterChannel = utils.unionPolygons([*outerAirChannelPolygons,
-                                                    mapToEdge(inletGeometry, inletEdge, channelMargin * 0.5)])
+                                                    mapToEdge(inletGeometry, inletEdge, channelMargin * 0.5)],
+                                                   context='outer air channel and inlet')
     else:
         sheetWithOuterChannel = utils.unionPolygons(outerAirChannelPolygons)
 
@@ -347,7 +354,8 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
         try:
             # Offset the outer border air channel boundary(s) outward to produce the outer cut boundary.
             sheetWithOuterChannelAndCutLine = sheetWithOuterChannel.buffer(tabMargin)
-            outerBoundary = utils.unionPolygons([sheetWithOuterChannelAndCutLine] + tabPolygons)
+            outerBoundary = utils.unionPolygons([sheetWithOuterChannelAndCutLine] + tabPolygons,
+                                               context='outer cut boundary and tabs')
             if (tabRounding > 0):
                 outerBoundary = outerBoundary.buffer(tabRounding * (tabMargin / (1 - tabRounding)))
             if tabAirChannel and len(tabPolygons) > 0:
@@ -362,7 +370,7 @@ def write_design_file(outPath, polylines_and_samples, scale, channelMargin, tabM
             fusingCurves.extend(utils.getBoundary(sheetWithOuterChannel, getAll=True))
             laserCutCurves = utils.getBoundary(outerBoundary, getAll=True)
         except AttributeError as e:
-            print("Exception while unioning tab geometry; is a tab inside the inlet region or floating outside a concavity? Check output and try changing tabOffset.")
+            raise ValueError('Failed to construct the tab cut boundary; check tab placement.') from e
     else:
         # Offset the outer border air channel boundary(s) outward to produce the outer cut boundary.
         sheetWithOuterChannelAndCutLine = sheetWithOuterChannel.buffer(tabMargin)

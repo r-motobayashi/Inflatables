@@ -1,0 +1,128 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install"
+		],
+		"files" : 
+		[
+			"3rdparty/MeshFEM/3rdparty/tbb/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 313,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 376,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 429,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 431,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 445,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"3rdparty/MeshFEM/tbb/libtbb.dylib"
+			],
+			"targetId" : "tbb::@f9c2ca0f4ee9d3a7c85d",
+			"targetIndex" : 56,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"3rdparty/MeshFEM/tbb/libtbbmalloc.dylib"
+			],
+			"targetId" : "tbbmalloc::@f9c2ca0f4ee9d3a7c85d",
+			"targetIndex" : 58,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 3,
+			"component" : "Unspecified",
+			"destination" : "include",
+			"paths" : 
+			[
+				"3rdparty/MeshFEM/3rdparty/tbb/include/tbb"
+			],
+			"type" : "directory"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "lib/cmake/tbb",
+			"exportName" : "TBB",
+			"exportTargets" : 
+			[
+				{
+					"id" : "tbb::@f9c2ca0f4ee9d3a7c85d",
+					"index" : 56
+				},
+				{
+					"id" : "tbbmalloc::@f9c2ca0f4ee9d3a7c85d",
+					"index" : 58
+				}
+			],
+			"paths" : 
+			[
+				"3rdparty/MeshFEM/tbb/CMakeFiles/Export/1cbbd7bfecde7138b261ef55faa8907d/TBBConfig.cmake"
+			],
+			"type" : "export"
+		},
+		{
+			"backtrace" : 5,
+			"component" : "Unspecified",
+			"destination" : "lib/cmake/tbb",
+			"paths" : 
+			[
+				"build-py310/3rdparty/MeshFEM/tbb/TBBConfigVersion.cmake"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "3rdparty/MeshFEM/tbb",
+		"source" : "3rdparty/MeshFEM/3rdparty/tbb"
+	}
+}

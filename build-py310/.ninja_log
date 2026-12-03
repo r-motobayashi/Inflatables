@@ -116,7 +116,7 @@
 16370	22959	1782167371708517607	3rdparty/MeshFEM/src/python_bindings/CMakeFiles/curvature.dir/curvature.cc.o	aa3e8f9ea1731779
 16575	24423	1782167371913765119	3rdparty/MeshFEM/src/python_bindings/CMakeFiles/py_newton_optimizer.dir/newton_optimizer.cc.o	1ec2fc7aea4b01b6
 15910	24730	1782167371248057913	3rdparty/MeshFEM/src/python_bindings/CMakeFiles/differential_operators.dir/differential_operators.cc.o	a9f8f7f13da0f7bf
-18882	24339	1782167374220522272	3rdparty/MeshFEM/src/python_bindings/CMakeFiles/parametrization.dir/parametrization.cc.o	ba32f380c2ae1c29
+56	2540	1793760573496785218	3rdparty/MeshFEM/src/python_bindings/CMakeFiles/parametrization.dir/parametrization.cc.o	ba32f380c2ae1c29
 20887	23803	1782167376225567817	python_bindings/CMakeFiles/mesh_utilities.dir/__/SurfaceSampler.cc.o	bdc93c2e7ac4d4cc
 12520	25031	1782167367858409449	3rdparty/MeshFEM/src/python_bindings/CMakeFiles/tensors.dir/tensors.cc.o	c59e30a152010260
 13	3096	1782168108539175695	3rdparty/MeshFEM/src/python_bindings/CMakeFiles/field_sampler.dir/field_sampler.cc.o	dbeea779861fcedc
@@ -140,7 +140,7 @@
 26154	27428	1782167381492469469	tests/CMakeFiles/test_tension_field_energy.dir/test_tension_field_energy.cc.o	a9971e425b911fd7
 28512	28590	1782167383850156729	/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/py_newton_optimizer.cpython-310-darwin.so	ceac0d2d226a958b
 3096	3205	1782168111622111091	/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/field_sampler.cpython-310-darwin.so	ddb038a13db59236
-28590	28670	1782167383928269616	/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/parametrization.cpython-310-darwin.so	4decdbd23ab0bfa4
+2540	2846	1793760575981336195	/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/parametrization.cpython-310-darwin.so	4decdbd23ab0bfa4
 28592	28644	1782167383930011364	3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/demo	259c6217c0077c01
 28644	28703	1782167383982491932	3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/demo_multicontext	f0b07b7a33515481
 28671	28743	1782167384008706945	/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/python/_offscreen_renderer.cpython-310-darwin.so	bec01b73de41a411

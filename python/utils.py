@@ -291,16 +291,80 @@ def getBoundary(polygon, getAll = False):
         return allBoundaries[0]
     raise Exception('Unexpected boundary result type')
 
-def unionPolygons(polygons):
+def unionPolygons(polygons, context='polygon union'):
     """
     Union two or more polygons described by point lists or Shapely geometries.
     For point lists, the first and last points must agree.
     """
-    def asGeometry(p):
-        if hasattr(p, 'geom_type'):
-            return p
-        return shp.Polygon(p)
-    return shapely.ops.unary_union([asGeometry(p) for p in polygons])
+    import warnings
+    from shapely.errors import GEOSException
+    from shapely.validation import explain_validity
+
+    def checkPolygon(g, label):
+        if g.is_empty or g.geom_type not in ('Polygon', 'MultiPolygon'):
+            raise ValueError(f'{context}: {label} has no usable polygon area ({g.geom_type})')
+        if not np.isfinite(shapely.get_coordinates(g)).all():
+            raise ValueError(f'{context}: {label} contains non-finite coordinates')
+
+    geometries = []
+    for i, p in enumerate(polygons):
+        g = p if hasattr(p, 'geom_type') else shp.Polygon(p)
+        checkPolygon(g, f'input {i}')
+        if not g.is_valid:
+            reason = explain_validity(g)
+            repaired = shapely.make_valid(g)
+            # Do not discard collapsed lines or points from a fabrication contour.
+            checkPolygon(repaired, f'repaired input {i}')
+            if not repaired.is_valid:
+                raise ValueError(f'{context}: input {i} could not be repaired: {reason}')
+            warnings.warn(f'{context}: repaired input {i}: {reason}. '
+                          'Inspect the exported fabrication contours.', RuntimeWarning, stacklevel=2)
+            g = repaired
+        geometries.append(g)
+    if not geometries:
+        raise ValueError(f'{context}: no polygons to combine')
+
+    try:
+        result = shapely.ops.unary_union(geometries)
+        if result.is_valid:
+            checkPolygon(result, 'result')
+            return result
+        failure = explain_validity(result)
+    except GEOSException as error:
+        failure = str(error)
+
+    # Valid polygons can still trigger GEOS overlay errors at nearly coincident
+    # edges. Retry on a tiny common grid, never by deleting tabs or filling holes.
+    bounds = np.array([g.bounds for g in geometries])
+    extent = max(np.max(bounds[:, 2:], axis=0) - np.min(bounds[:, :2], axis=0))
+    grid = max(extent * 1e-12, np.max(np.abs(bounds)) * np.finfo(float).eps * 16)
+
+    def topology(g):
+        parts = [g] if g.geom_type == 'Polygon' else list(g.geoms)
+        return len(parts), sum(len(p.interiors) for p in parts)
+
+    if grid > 0:
+        try:
+            snapped = [shapely.set_precision(g, grid) for g in geometries]
+            for i, (before, after) in enumerate(zip(geometries, snapped)):
+                checkPolygon(after, f'precision-adjusted input {i}')
+                if topology(before) != topology(after):
+                    raise ValueError(f'{context}: precision adjustment would collapse or split '
+                                     f'a polygon/hole in input {i}; refusing to export')
+                if abs(after.area - before.area) > 4 * grid * before.length:
+                    raise ValueError(f'{context}: excessive area change in input {i}')
+            result = shapely.union_all(snapped, grid_size=grid)
+            checkPolygon(result, 'precision-adjusted result')
+            if result.is_valid:
+                warnings.warn(f'{context}: GEOS union required a coordinate grid of {grid:.6g} '
+                              'in model units. Inspect the exported fabrication contours.',
+                              RuntimeWarning, stacklevel=2)
+                return result
+            failure = explain_validity(result)
+        except GEOSException as error:
+            failure = str(error)
+    raise ValueError(f'{context}: polygon union failed after repair: {failure}. '
+                     'Check the boundary, tabOffset, tabWidth and tabMargin.')
 
 import os
 def get_nonexistant_path(fname_path):

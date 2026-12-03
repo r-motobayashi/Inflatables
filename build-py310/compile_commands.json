@@ -736,5 +736,65 @@
   "command": "/usr/bin/clang++ -DBENCHMARK -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_CONTAINER_DYN_LINK -DBOOST_CONTAINER_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DMESHFEM_WITH_TBB -I/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/Catch2/single_include -I/Users/ryosukemotobayashi/Inflatables/. -I/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/MeshFEM/.. -I/Users/ryosukemotobayashi/Inflatables/build-py310/exports -I/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/json/nlohmann -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/optional/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/triangle -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tinyexpr -isystem /opt/homebrew/include/suitesparse -isystem /opt/homebrew/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/spectra/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/tbb/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/../include  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++14 -arch arm64 -fPIE   -fdiagnostics-color=always -fvisibility=hidden -Wall -Wextra -pedantic -Wunused -Wno-long-long -Wpointer-arith -Wformat=2 -Wuninitialized -Wcast-qual -Wmissing-format-attribute -Wredundant-decls -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Wno-unused-variable -Wunused-but-set-variable -Wno-unused-parameter -Wno-old-style-cast -Wshadow -Woverloaded-virtual -Wsign-promo -Wstack-protector -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch-default -Wswitch-enum -Wcast-align -Wdisabled-optimization -Winvalid-pch -Wpacked -Wno-padded -Wstrict-overflow -Wstrict-overflow=2 -Wctor-dtor-privacy -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Werror=non-virtual-dtor -Werror=delete-non-virtual-dtor -Wnull-dereference -fdelete-null-pointer-checks -Wmisleading-indentation -fno-omit-frame-pointer -fno-optimize-sibling-calls -o tests/CMakeFiles/unit_tests.dir/catch2_tf_validation.cc.o -c /Users/ryosukemotobayashi/Inflatables/tests/catch2_tf_validation.cc",
   "file": "/Users/ryosukemotobayashi/Inflatables/tests/catch2_tf_validation.cc",
   "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/tests/CMakeFiles/unit_tests.dir/catch2_tf_validation.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic -o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Reader.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/MSH22Reader.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/MSH22Reader.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Reader.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic -o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Writer.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/MSH22Writer.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/MSH22Writer.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Writer.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic -o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Validation.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/Validation.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/Validation.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Validation.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic -o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Reindexer.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/Reindexer.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/Reindexer.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Reindexer.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic -o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/PlaneCutter.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/PlaneCutter.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/PlaneCutter.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/PlaneCutter.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic -o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/BoundaryRepair.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/BoundaryRepair.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/BoundaryRepair.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/BoundaryRepair.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic -o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/QemFlipRepair.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/QemFlipRepair.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/QemFlipRepair.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/QemFlipRepair.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic -o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Metadata.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/Metadata.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/Metadata.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Metadata.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIE   -fdiagnostics-color=always -o mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir/src/main.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/main.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/main.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir/src/main.cc.o"
+},
+{
+  "directory": "/Users/ryosukemotobayashi/Inflatables/build-py310",
+  "command": "/usr/bin/clang++ -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen  -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIE   -fdiagnostics-color=always -o mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir/tests/test_cutter.cc.o -c /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/tests/test_cutter.cc",
+  "file": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/tests/test_cutter.cc",
+  "output": "/Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir/tests/test_cutter.cc.o"
 }
 ]

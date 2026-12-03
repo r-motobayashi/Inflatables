@@ -4170,6 +4170,265 @@ build tests/CMakeFiles/ContinuousSubmit | ${cmake_ninja_workdir}tests/CMakeFiles
   pool = console
 
 # =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /Users/ryosukemotobayashi/Inflatables/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target mesh_plane_cut_lib
+
+
+#############################################
+# Order-only phony target for mesh_plane_cut_lib
+
+build cmake_object_order_depends_target_mesh_plane_cut_lib: phony || .
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Reader.cc.o: CXX_COMPILER__mesh_plane_cut_lib_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/MSH22Reader.cc || cmake_object_order_depends_target_mesh_plane_cut_lib
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Reader.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Writer.cc.o: CXX_COMPILER__mesh_plane_cut_lib_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/MSH22Writer.cc || cmake_object_order_depends_target_mesh_plane_cut_lib
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Writer.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Validation.cc.o: CXX_COMPILER__mesh_plane_cut_lib_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/Validation.cc || cmake_object_order_depends_target_mesh_plane_cut_lib
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Validation.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Reindexer.cc.o: CXX_COMPILER__mesh_plane_cut_lib_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/Reindexer.cc || cmake_object_order_depends_target_mesh_plane_cut_lib
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Reindexer.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/PlaneCutter.cc.o: CXX_COMPILER__mesh_plane_cut_lib_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/PlaneCutter.cc || cmake_object_order_depends_target_mesh_plane_cut_lib
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/PlaneCutter.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/BoundaryRepair.cc.o: CXX_COMPILER__mesh_plane_cut_lib_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/BoundaryRepair.cc || cmake_object_order_depends_target_mesh_plane_cut_lib
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/BoundaryRepair.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/QemFlipRepair.cc.o: CXX_COMPILER__mesh_plane_cut_lib_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/QemFlipRepair.cc || cmake_object_order_depends_target_mesh_plane_cut_lib
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/QemFlipRepair.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Metadata.cc.o: CXX_COMPILER__mesh_plane_cut_lib_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/Metadata.cc || cmake_object_order_depends_target_mesh_plane_cut_lib
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Metadata.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIC   -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/../3rdparty/libigl/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target mesh_plane_cut_lib
+
+
+#############################################
+# Link the static library mesh_plane_cut/libmesh_plane_cut_lib.a
+
+build mesh_plane_cut/libmesh_plane_cut_lib.a: CXX_STATIC_LIBRARY_LINKER__mesh_plane_cut_lib_Release mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Reader.cc.o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/MSH22Writer.cc.o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Validation.cc.o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Reindexer.cc.o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/PlaneCutter.cc.o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/BoundaryRepair.cc.o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/QemFlipRepair.cc.o mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir/src/Metadata.cc.o
+  ARCH_FLAGS = -arch arm64
+  CONFIG = Release
+  LANGUAGE_COMPILE_FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = mesh_plane_cut/libmesh_plane_cut_lib.a
+  TARGET_PDB = mesh_plane_cut_lib.a.dbg
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_lib.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target mesh_plane_cut
+
+
+#############################################
+# Order-only phony target for mesh_plane_cut
+
+build cmake_object_order_depends_target_mesh_plane_cut: phony || cmake_object_order_depends_target_mesh_plane_cut_lib
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir/src/main.cc.o: CXX_COMPILER__mesh_plane_cut_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/src/main.cc || cmake_object_order_depends_target_mesh_plane_cut
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir/src/main.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIE   -fdiagnostics-color=always
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir/src
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target mesh_plane_cut
+
+
+#############################################
+# Link the executable mesh_plane_cut/mesh_plane_cut
+
+build mesh_plane_cut/mesh_plane_cut: CXX_EXECUTABLE_LINKER__mesh_plane_cut_Release mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir/src/main.cc.o | mesh_plane_cut/libmesh_plane_cut_lib.a || mesh_plane_cut/libmesh_plane_cut_lib.a
+  CONFIG = Release
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -arch arm64
+  LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names
+  LINK_LIBRARIES = mesh_plane_cut/libmesh_plane_cut_lib.a
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = mesh_plane_cut/mesh_plane_cut
+  TARGET_PDB = mesh_plane_cut.dbg
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target mesh_plane_cut_tests
+
+
+#############################################
+# Order-only phony target for mesh_plane_cut_tests
+
+build cmake_object_order_depends_target_mesh_plane_cut_tests: phony || cmake_object_order_depends_target_mesh_plane_cut_lib
+
+build mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir/tests/test_cutter.cc.o: CXX_COMPILER__mesh_plane_cut_tests_unscanned_Release /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/tests/test_cutter.cc || cmake_object_order_depends_target_mesh_plane_cut_tests
+  CONFIG = Release
+  DEP_FILE = mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir/tests/test_cutter.cc.o.d
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -std=gnu++17 -arch arm64 -fPIE   -fdiagnostics-color=always
+  INCLUDES = -I/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/include -isystem /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/../3rdparty/eigen
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir
+  OBJECT_FILE_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir/tests
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target mesh_plane_cut_tests
+
+
+#############################################
+# Link the executable mesh_plane_cut/mesh_plane_cut_tests
+
+build mesh_plane_cut/mesh_plane_cut_tests: CXX_EXECUTABLE_LINKER__mesh_plane_cut_tests_Release mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir/tests/test_cutter.cc.o | mesh_plane_cut/libmesh_plane_cut_lib.a || mesh_plane_cut/libmesh_plane_cut_lib.a
+  CONFIG = Release
+  FLAGS = -Wall -Wextra -pedantic -Wno-comment -O3 -DNDEBUG -arch arm64
+  LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names
+  LINK_LIBRARIES = mesh_plane_cut/libmesh_plane_cut_lib.a
+  OBJECT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = mesh_plane_cut/mesh_plane_cut_tests
+  TARGET_PDB = mesh_plane_cut_tests.dbg
+  TARGET_SUPPORT_DIR = mesh_plane_cut/CMakeFiles/mesh_plane_cut_tests.dir
+
+
+#############################################
+# Utility command for test
+
+build mesh_plane_cut/CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut && /opt/homebrew/bin/ctest
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build mesh_plane_cut/test: phony mesh_plane_cut/CMakeFiles/test.util
+
+
+#############################################
+# Utility command for edit_cache
+
+build mesh_plane_cut/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut && /opt/homebrew/bin/ccmake -S/Users/ryosukemotobayashi/Inflatables -B/Users/ryosukemotobayashi/Inflatables/build-py310
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build mesh_plane_cut/edit_cache: phony mesh_plane_cut/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build mesh_plane_cut/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut && /opt/homebrew/bin/cmake --regenerate-during-build -S/Users/ryosukemotobayashi/Inflatables -B/Users/ryosukemotobayashi/Inflatables/build-py310
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build mesh_plane_cut/rebuild_cache: phony mesh_plane_cut/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build mesh_plane_cut/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build mesh_plane_cut/CMakeFiles/install.util: CUSTOM_COMMAND mesh_plane_cut/all
+  COMMAND = cd /Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut && /opt/homebrew/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build mesh_plane_cut/install: phony mesh_plane_cut/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build mesh_plane_cut/CMakeFiles/install/local.util: CUSTOM_COMMAND mesh_plane_cut/all
+  COMMAND = cd /Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut && /opt/homebrew/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build mesh_plane_cut/install/local: phony mesh_plane_cut/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build mesh_plane_cut/CMakeFiles/install/strip.util: CUSTOM_COMMAND mesh_plane_cut/all
+  COMMAND = cd /Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut && /opt/homebrew/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build mesh_plane_cut/install/strip: phony mesh_plane_cut/CMakeFiles/install/strip.util
+
+# =============================================================================
 # Target aliases.
 
 build Continuous: phony tests/Continuous
@@ -4280,6 +4539,8 @@ build libMeshFEM.dylib: phony 3rdparty/MeshFEM/src/lib/MeshFEM/libMeshFEM.dylib
 
 build libStripePatterns.a: phony 3rdparty/StripePatterns/libStripePatterns.a
 
+build libmesh_plane_cut_lib.a: phony mesh_plane_cut/libmesh_plane_cut_lib.a
+
 build libmeshfem_tinyexpr.a: phony 3rdparty/MeshFEM/libmeshfem_tinyexpr.a
 
 build libtbb.dylib: phony 3rdparty/MeshFEM/tbb/libtbb.dylib
@@ -4293,6 +4554,12 @@ build libwallgen_lib.a: phony wall_generation/libwallgen_lib.a
 build mesh: phony /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/mesh.cpython-310-darwin.so
 
 build mesh.cpython-310-darwin.so: phony /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/mesh.cpython-310-darwin.so
+
+build mesh_plane_cut: phony mesh_plane_cut/mesh_plane_cut
+
+build mesh_plane_cut_lib: phony mesh_plane_cut/libmesh_plane_cut_lib.a
+
+build mesh_plane_cut_tests: phony mesh_plane_cut/mesh_plane_cut_tests
 
 build mesh_utilities: phony /Users/ryosukemotobayashi/Inflatables/python/mesh_utilities.cpython-310-darwin.so
 
@@ -4368,7 +4635,7 @@ build wallgen_lib: phony wall_generation/libwallgen_lib.a
 #############################################
 # Folder: /Users/ryosukemotobayashi/Inflatables/build-py310
 
-build all: phony libgeometry_lib.a libparametrization_lib.a libinflation_lib.a libmetric_fit_lib.a 3rdparty/MeshFEM/all 3rdparty/StripePatterns/all wall_generation/all python_bindings/all 3rdparty/MeshFEM/3rdparty/Catch2/all tests/all
+build all: phony libgeometry_lib.a libparametrization_lib.a libinflation_lib.a libmetric_fit_lib.a 3rdparty/MeshFEM/all 3rdparty/StripePatterns/all wall_generation/all python_bindings/all 3rdparty/MeshFEM/3rdparty/Catch2/all tests/all mesh_plane_cut/all
 
 # =============================================================================
 
@@ -4457,6 +4724,13 @@ build 3rdparty/StripePatterns/all: phony 3rdparty/StripePatterns/libStripePatter
 # =============================================================================
 
 #############################################
+# Folder: /Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut
+
+build mesh_plane_cut/all: phony mesh_plane_cut/libmesh_plane_cut_lib.a mesh_plane_cut/mesh_plane_cut mesh_plane_cut/mesh_plane_cut_tests
+
+# =============================================================================
+
+#############################################
 # Folder: /Users/ryosukemotobayashi/Inflatables/build-py310/python_bindings
 
 build python_bindings/all: phony /Users/ryosukemotobayashi/Inflatables/python/mesh_utilities.cpython-310-darwin.so /Users/ryosukemotobayashi/Inflatables/python/inflatables_parametrization.cpython-310-darwin.so /Users/ryosukemotobayashi/Inflatables/python/metric_fit.cpython-310-darwin.so /Users/ryosukemotobayashi/Inflatables/python/inflation.cpython-310-darwin.so /Users/ryosukemotobayashi/Inflatables/python/wall_generation.cpython-310-darwin.so
@@ -4482,14 +4756,14 @@ build wall_generation/all: phony wall_generation/libwallgen_lib.a
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /Users/ryosukemotobayashi/Inflatables/build-py310/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/tbb/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/triangle/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/src/lib/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/src/lib/MeshFEM/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/pybind11/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/src/python_bindings/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/python_bindings/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/StripePatterns/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/wall_generation/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/python_bindings/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/Catch2/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/tests/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/CTestTestfile.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/tests/CTestTestfile.cmake: RERUN_CMAKE | /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/Catch2/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/Catch2/contrib/Catch.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/FindPythonLibsNew.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Common.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Tools.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/build/version_string.ver.in /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/triangle/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/CXXFeatures.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/DownloadProject.CMakeLists.cmake.in /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/DownloadProject.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/FindCHOLMOD.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/FindUMFPACK.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMDownloadExternal.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMUtils.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/Warnings.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/init_template.py /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/MeshFEM/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/StripePatterns/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/CXXFeatures.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/DownloadProject.CMakeLists.cmake.in /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/DownloadProject.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/LibiglDownloadExternal.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/libigl.cmake /Users/ryosukemotobayashi/Inflatables/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/cmake/FindLIBIGL.cmake /Users/ryosukemotobayashi/Inflatables/cmake/UseColors.cmake /Users/ryosukemotobayashi/Inflatables/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/tests/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/wall_generation/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/BoostDetectToolset-1.90.0.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/boost_atomic-config-version.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/boost_atomic-config.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/libboost_atomic-variant-shared.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/libboost_atomic-variant-static.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/boost_container-config-version.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/boost_container-config.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/libboost_container-variant-shared.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/libboost_container-variant-static.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config-version.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/libboost_filesystem-variant-shared.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/libboost_filesystem-variant-static.cmake /opt/homebrew/lib/cmake/boost_headers-1.90.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.90.0/boost_headers-config.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config-version.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/libboost_program_options-variant-shared.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/libboost_program_options-variant-static.cmake /opt/homebrew/lib/cmake/glew/CopyImportedTargetProperties.cmake /opt/homebrew/lib/cmake/glew/glew-config.cmake /opt/homebrew/lib/cmake/glew/glew-targets-release.cmake /opt/homebrew/lib/cmake/glew/glew-targets.cmake /opt/homebrew/share/cmake/Modules/BasicConfigVersion-AnyNewerVersion.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeDependentOption.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakePackageConfigHelpers.cmake /opt/homebrew/share/cmake/Modules/CMakeParseArguments.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckCSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/CheckCXXCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/CheckCXXSourceRuns.cmake /opt/homebrew/share/cmake/Modules/CheckCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckIncludeFile.cmake /opt/homebrew/share/cmake/Modules/CheckLibraryExists.cmake /opt/homebrew/share/cmake/Modules/CheckSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/ExternalProject/shared_internal_commands.cmake /opt/homebrew/share/cmake/Modules/FetchContent.cmake /opt/homebrew/share/cmake/Modules/FindBoost.cmake /opt/homebrew/share/cmake/Modules/FindGLEW.cmake /opt/homebrew/share/cmake/Modules/FindOpenGL.cmake /opt/homebrew/share/cmake/Modules/FindPNG.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindPythonInterp.cmake /opt/homebrew/share/cmake/Modules/FindThreads.cmake /opt/homebrew/share/cmake/Modules/FindZLIB.cmake /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/GenerateExportHeader.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckFlagCommonConfig.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckSourceRuns.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Modules/SelectLibraryConfigurations.cmake /opt/homebrew/share/cmake/Modules/WriteBasicConfigVersionFile.cmake /opt/homebrew/share/cmake/Modules/exportheader.cmake.in /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in /opt/homebrew/share/eigen3/cmake/Eigen3ConfigVersion.cmake CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake
+build build.ninja /Users/ryosukemotobayashi/Inflatables/build-py310/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/tbb/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/triangle/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/src/lib/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/src/lib/MeshFEM/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/pybind11/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/src/python_bindings/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/python_bindings/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/StripePatterns/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/wall_generation/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/python_bindings/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/3rdparty/MeshFEM/3rdparty/Catch2/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/tests/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/cmake_install.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/CTestTestfile.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/tests/CTestTestfile.cmake /Users/ryosukemotobayashi/Inflatables/build-py310/mesh_plane_cut/CTestTestfile.cmake: RERUN_CMAKE | /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/Catch2/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/Catch2/contrib/Catch.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/FindPythonLibsNew.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Common.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Tools.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/build/version_string.ver.in /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/triangle/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/CXXFeatures.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/DownloadProject.CMakeLists.cmake.in /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/DownloadProject.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/FindCHOLMOD.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/FindUMFPACK.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMDownloadExternal.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMUtils.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/Warnings.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/init_template.py /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/MeshFEM/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/StripePatterns/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/CXXFeatures.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/DownloadProject.CMakeLists.cmake.in /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/DownloadProject.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/LibiglDownloadExternal.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/libigl.cmake /Users/ryosukemotobayashi/Inflatables/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/cmake/FindLIBIGL.cmake /Users/ryosukemotobayashi/Inflatables/cmake/UseColors.cmake /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/tests/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/wall_generation/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/BoostDetectToolset-1.90.0.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/boost_atomic-config-version.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/boost_atomic-config.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/libboost_atomic-variant-shared.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/libboost_atomic-variant-static.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/boost_container-config-version.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/boost_container-config.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/libboost_container-variant-shared.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/libboost_container-variant-static.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config-version.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/libboost_filesystem-variant-shared.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/libboost_filesystem-variant-static.cmake /opt/homebrew/lib/cmake/boost_headers-1.90.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.90.0/boost_headers-config.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config-version.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/libboost_program_options-variant-shared.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/libboost_program_options-variant-static.cmake /opt/homebrew/lib/cmake/glew/CopyImportedTargetProperties.cmake /opt/homebrew/lib/cmake/glew/glew-config.cmake /opt/homebrew/lib/cmake/glew/glew-targets-release.cmake /opt/homebrew/lib/cmake/glew/glew-targets.cmake /opt/homebrew/share/cmake/Modules/BasicConfigVersion-AnyNewerVersion.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeDependentOption.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakePackageConfigHelpers.cmake /opt/homebrew/share/cmake/Modules/CMakeParseArguments.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckCSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/CheckCXXCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/CheckCXXSourceRuns.cmake /opt/homebrew/share/cmake/Modules/CheckCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckIncludeFile.cmake /opt/homebrew/share/cmake/Modules/CheckLibraryExists.cmake /opt/homebrew/share/cmake/Modules/CheckSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/ExternalProject/shared_internal_commands.cmake /opt/homebrew/share/cmake/Modules/FetchContent.cmake /opt/homebrew/share/cmake/Modules/FindBoost.cmake /opt/homebrew/share/cmake/Modules/FindGLEW.cmake /opt/homebrew/share/cmake/Modules/FindOpenGL.cmake /opt/homebrew/share/cmake/Modules/FindPNG.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindPython/Support.cmake /opt/homebrew/share/cmake/Modules/FindPython3.cmake /opt/homebrew/share/cmake/Modules/FindPythonInterp.cmake /opt/homebrew/share/cmake/Modules/FindThreads.cmake /opt/homebrew/share/cmake/Modules/FindZLIB.cmake /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/GenerateExportHeader.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckFlagCommonConfig.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckSourceRuns.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Modules/SelectLibraryConfigurations.cmake /opt/homebrew/share/cmake/Modules/WriteBasicConfigVersionFile.cmake /opt/homebrew/share/cmake/Modules/exportheader.cmake.in /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in /opt/homebrew/share/eigen3/cmake/Eigen3ConfigVersion.cmake CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/Catch2/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/Catch2/contrib/Catch.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/FindPythonLibsNew.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Common.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Tools.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/build/version_string.ver.in /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/triangle/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/CXXFeatures.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/DownloadProject.CMakeLists.cmake.in /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/DownloadProject.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/FindCHOLMOD.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/FindUMFPACK.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMDownloadExternal.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMUtils.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/Warnings.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/init_template.py /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/MeshFEM/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/StripePatterns/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/CXXFeatures.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/DownloadProject.CMakeLists.cmake.in /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/DownloadProject.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/LibiglDownloadExternal.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/libigl.cmake /Users/ryosukemotobayashi/Inflatables/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/cmake/FindLIBIGL.cmake /Users/ryosukemotobayashi/Inflatables/cmake/UseColors.cmake /Users/ryosukemotobayashi/Inflatables/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/tests/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/wall_generation/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/BoostDetectToolset-1.90.0.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/boost_atomic-config-version.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/boost_atomic-config.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/libboost_atomic-variant-shared.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/libboost_atomic-variant-static.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/boost_container-config-version.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/boost_container-config.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/libboost_container-variant-shared.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/libboost_container-variant-static.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config-version.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/libboost_filesystem-variant-shared.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/libboost_filesystem-variant-static.cmake /opt/homebrew/lib/cmake/boost_headers-1.90.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.90.0/boost_headers-config.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config-version.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/libboost_program_options-variant-shared.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/libboost_program_options-variant-static.cmake /opt/homebrew/lib/cmake/glew/CopyImportedTargetProperties.cmake /opt/homebrew/lib/cmake/glew/glew-config.cmake /opt/homebrew/lib/cmake/glew/glew-targets-release.cmake /opt/homebrew/lib/cmake/glew/glew-targets.cmake /opt/homebrew/share/cmake/Modules/BasicConfigVersion-AnyNewerVersion.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeDependentOption.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakePackageConfigHelpers.cmake /opt/homebrew/share/cmake/Modules/CMakeParseArguments.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckCSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/CheckCXXCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/CheckCXXSourceRuns.cmake /opt/homebrew/share/cmake/Modules/CheckCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckIncludeFile.cmake /opt/homebrew/share/cmake/Modules/CheckLibraryExists.cmake /opt/homebrew/share/cmake/Modules/CheckSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/ExternalProject/shared_internal_commands.cmake /opt/homebrew/share/cmake/Modules/FetchContent.cmake /opt/homebrew/share/cmake/Modules/FindBoost.cmake /opt/homebrew/share/cmake/Modules/FindGLEW.cmake /opt/homebrew/share/cmake/Modules/FindOpenGL.cmake /opt/homebrew/share/cmake/Modules/FindPNG.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindPythonInterp.cmake /opt/homebrew/share/cmake/Modules/FindThreads.cmake /opt/homebrew/share/cmake/Modules/FindZLIB.cmake /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/GenerateExportHeader.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckFlagCommonConfig.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckSourceRuns.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Modules/SelectLibraryConfigurations.cmake /opt/homebrew/share/cmake/Modules/WriteBasicConfigVersionFile.cmake /opt/homebrew/share/cmake/Modules/exportheader.cmake.in /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in /opt/homebrew/share/eigen3/cmake/Eigen3ConfigVersion.cmake CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake: phony
+build /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/Catch2/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/Catch2/contrib/Catch.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/OffscreenRenderer/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/OffscreenRenderer/src/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/FindPythonLibsNew.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Common.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/pybind11/tools/pybind11Tools.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/tbb/build/version_string.ver.in /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/3rdparty/triangle/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/CXXFeatures.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/DownloadProject.CMakeLists.cmake.in /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/DownloadProject.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/FindCHOLMOD.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/FindUMFPACK.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMDependencies.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMDownloadExternal.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/MeshFEMUtils.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/cmake/Warnings.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/init_template.py /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/lib/MeshFEM/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/src/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/StripePatterns/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/CXXFeatures.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/DownloadProject.CMakeLists.cmake.in /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/DownloadProject.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/LibiglDownloadExternal.cmake /Users/ryosukemotobayashi/Inflatables/3rdparty/libigl/cmake/libigl.cmake /Users/ryosukemotobayashi/Inflatables/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/cmake/FindLIBIGL.cmake /Users/ryosukemotobayashi/Inflatables/cmake/UseColors.cmake /Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/python_bindings/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/tests/CMakeLists.txt /Users/ryosukemotobayashi/Inflatables/wall_generation/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/BoostDetectToolset-1.90.0.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/boost_atomic-config-version.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/boost_atomic-config.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/libboost_atomic-variant-shared.cmake /opt/homebrew/lib/cmake/boost_atomic-1.90.0/libboost_atomic-variant-static.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/boost_container-config-version.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/boost_container-config.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/libboost_container-variant-shared.cmake /opt/homebrew/lib/cmake/boost_container-1.90.0/libboost_container-variant-static.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config-version.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/boost_filesystem-config.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/libboost_filesystem-variant-shared.cmake /opt/homebrew/lib/cmake/boost_filesystem-1.90.0/libboost_filesystem-variant-static.cmake /opt/homebrew/lib/cmake/boost_headers-1.90.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.90.0/boost_headers-config.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config-version.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/boost_program_options-config.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/libboost_program_options-variant-shared.cmake /opt/homebrew/lib/cmake/boost_program_options-1.90.0/libboost_program_options-variant-static.cmake /opt/homebrew/lib/cmake/glew/CopyImportedTargetProperties.cmake /opt/homebrew/lib/cmake/glew/glew-config.cmake /opt/homebrew/lib/cmake/glew/glew-targets-release.cmake /opt/homebrew/lib/cmake/glew/glew-targets.cmake /opt/homebrew/share/cmake/Modules/BasicConfigVersion-AnyNewerVersion.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeDependentOption.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakePackageConfigHelpers.cmake /opt/homebrew/share/cmake/Modules/CMakeParseArguments.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckCSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/CheckCXXCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/CheckCXXSourceRuns.cmake /opt/homebrew/share/cmake/Modules/CheckCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/CheckIncludeFile.cmake /opt/homebrew/share/cmake/Modules/CheckLibraryExists.cmake /opt/homebrew/share/cmake/Modules/CheckSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/ExternalProject/shared_internal_commands.cmake /opt/homebrew/share/cmake/Modules/FetchContent.cmake /opt/homebrew/share/cmake/Modules/FindBoost.cmake /opt/homebrew/share/cmake/Modules/FindGLEW.cmake /opt/homebrew/share/cmake/Modules/FindOpenGL.cmake /opt/homebrew/share/cmake/Modules/FindPNG.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindPython/Support.cmake /opt/homebrew/share/cmake/Modules/FindPython3.cmake /opt/homebrew/share/cmake/Modules/FindPythonInterp.cmake /opt/homebrew/share/cmake/Modules/FindThreads.cmake /opt/homebrew/share/cmake/Modules/FindZLIB.cmake /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/GenerateExportHeader.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckFlagCommonConfig.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake /opt/homebrew/share/cmake/Modules/Internal/CheckSourceRuns.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-C.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Modules/SelectLibraryConfigurations.cmake /opt/homebrew/share/cmake/Modules/WriteBasicConfigVersionFile.cmake /opt/homebrew/share/cmake/Modules/exportheader.cmake.in /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in /opt/homebrew/share/eigen3/cmake/Eigen3ConfigVersion.cmake CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake: phony
 
 
 #############################################

@@ -1,0 +1,2 @@
+part_id,status,completed,stage,convergence,evaluation_valid,fabrication,saved_state_verification,unit,forward_rms,forward_p95,forward_sample_max,reverse_rms,target_area,output_dir,error
+negative_remeshed,completed,True,finished,unknown,True,completed,failed,design_unit,3.896878005512687,6.9879562388385885,10.613236987624058,4.003742516863435,38413.26510543267,/Users/ryosukemotobayashi/Inflatables/examples/ellipsoide_negative_remeshed/batch_results/run_20261108T054917Z_0ytijhgz/part_000,

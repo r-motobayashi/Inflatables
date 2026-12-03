@@ -7,8 +7,8 @@
 	CompilerVersion="21.0.0.21000101"
 	OSName="macOS"
 	Hostname="Ryosukes-MacBook-Pro.local"
-	OSRelease="26.5"
-	OSVersion="25F71"
+	OSRelease="26.6.2"
+	OSVersion="25G83"
 	OSPlatform="arm64"
 	Is64Bits="1"
 	VendorString="Apple"
@@ -19,17 +19,17 @@
 	ProcessorCacheSize="131072"
 	NumberOfLogicalCPU="10"
 	NumberOfPhysicalCPU="10"
-	TotalVirtualMemory="2048"
+	TotalVirtualMemory="4096"
 	TotalPhysicalMemory="16384"
 	LogicalProcessorsPerPhysical="10"
 	ProcessorClockFrequency="0.000000"
 	>
 	<Testing>
-		<StartDateTime>Jul 23 18:17 JST</StartDateTime>
-		<StartTestTime>1784798276</StartTestTime>
+		<StartDateTime>Dec 03 11:35 JST</StartDateTime>
+		<StartTestTime>1796265324</StartTestTime>
 		<TestList/>
-		<EndDateTime>Jul 23 18:17 JST</EndDateTime>
-		<EndTestTime>1784798276</EndTestTime>
+		<EndDateTime>Dec 03 11:35 JST</EndDateTime>
+		<EndTestTime>1796265324</EndTestTime>
 		<ElapsedMinutes>0</ElapsedMinutes>
 	</Testing>
 </Site>
