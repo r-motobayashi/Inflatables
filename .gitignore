@@ -7,3 +7,7 @@ __pycache__
 .DS_Store
 .nfs*
 results*
+
+# Generated experiment runs stay local; keep experiments/*.example.json tracked.
+/experiments/plane_cut_bo/
+/experiments/plane_cut_grid/
