@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "51a08ff8320152741ecbf9821118eec1338101098dd1d6e5d4faf6b216c7d52b",
+    "part_000/design_target.npz": "fb788aeb3627631fd6ace29cb6c9a6791c1bb0beb944134544e9784cfc716c84",
+    "part_000/final_surface.npz": "ca500670fae0319eb4f8b5efefec3c3a103e928943deb87d7aa1e88493a4795c",
+    "part_000/input_info.json": "eae7e221fa461d6e759a9b0666d508440a8859964d2d69ec730a81999576d453",
+    "part_000/input_target.npz": "c2569d4f89f5b55a62aebc6a8931f9d1c0eedc63512d449b9dec1fef92dd4464",
+    "part_000/metrics.json": "a1e1bb151f661b42a994b0a7b6000a69a60bd0d229e8edd4bcfd107cfc721284",
+    "part_000/metrics_input_target.json": "731b1245fe98cd4e1c87364f39a09d1fea7370519b1771fc54a34d4b44fcb6c2",
+    "part_000/pipeline_result.json": "d627f128cd1c2f524211a3326b7350f1589af81cdeffadb3f35841926e5ba63b",
+    "part_000/status.json": "1dec8e783ac8d9f9e349cbf3434f94056fd4b8bfab96cd32a92e0702e2629035",
+    "part_001/design_target.npz": "d33cd209a3a6414c58d6aa863799daf8a594185721e387a87821fca5dc8b8c51",
+    "part_001/final_surface.npz": "5e21293dcac98df92e7fe0f692ff98c8f40759f692b80e3c0277b96f5f9a05e8",
+    "part_001/input_info.json": "066e7a415e0bf29363e9bcffef64de7b535c499ecda9bef7494ee0cf024d7d02",
+    "part_001/input_target.npz": "1753d75fda4fab1366e2fc4ecab3ea0428fed02f3ceb0dd2c2b347c31196d5d6",
+    "part_001/metrics.json": "534afb01637cd3fdd3453cae732db4871b6ea5a4e1aab4a11083876a8762d65e",
+    "part_001/metrics_input_target.json": "ac08498b9584269db977ca5c95ae74d7a53b5f57b1b769e20158e22288035a21",
+    "part_001/pipeline_result.json": "9a14ceff61e2c71db5c7af4e84b4bd790a5c4a43f33f89a028b278b867063dcd",
+    "part_001/status.json": "20f628c5c44918de859b89ee94b18a436135618fed6687dcbaf71e8babac307d",
+    "source_manifest.json": "16e5c12b9eaa3f69ee994f82adbfbd98276e180a008e74eac70ba47584ecc854",
+    "summary.json": "0871709428f71298d1ddb55e20fdb856fd8d53e180c2886f223d0ef73dbc3654"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "16e5c12b9eaa3f69ee994f82adbfbd98276e180a008e74eac70ba47584ecc854"
+}

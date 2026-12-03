@@ -1,0 +1,25 @@
+{
+  "available": true,
+  "config_sha256": "62bc30e3298b15157b92366cca70a29df23b822913cb34d706a65a7ba39df47a",
+  "environment_fingerprint": "6e11ca016fc2848d4f48938ecf7cd0601080326d766d30be25e52600c3100dd5",
+  "files": {
+    "cut_metadata.json": "589d9a4e76f21e8ee23b3d13e08f26ad4e6933c1b579046acc0db47b07e3df4f",
+    "environment.json": "ac910c87b02bd4e30a0162bc5087e0768fb5a9fb4d460149b07a05dbb04e7c50",
+    "input_000.npz": "813de9dabd713dedbea4c86e9b0f44ab9e1084d53efe0cee409fec4c75dbeeee",
+    "input_001.npz": "57f0d5bc43b6e37120893d2327e9fb0a959ac953c1ad0e6bb606c5d150c63836",
+    "negative.msh": "10b790ad57ca10cde7775cf0c873b7dab2c5bcd2c1db683e56ebcdb93a10d827",
+    "original.msh": "76b7b4c24d37a28184eab1b6ffd65c275f5f38f07a5a5a817031f3bd229589f6",
+    "positive.msh": "de44edf50add905f7998e03c53544221aa8cb9c3474246e732c2162bd00f9bae"
+  },
+  "parts": [
+    {
+      "file": "input_000.npz",
+      "part_id": "positive"
+    },
+    {
+      "file": "input_001.npz",
+      "part_id": "negative"
+    }
+  ],
+  "schema_version": 1
+}

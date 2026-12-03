@@ -1,0 +1,35 @@
+{
+  "candidate_id": "cut_1eb2e17e669a5528d0aa",
+  "derived_visualization_bundle": true,
+  "evaluation_spec": {
+    "policy": "paired_S_input_mid_surface_bidirectional_area_rms_v1",
+    "sample_count": 10000,
+    "seed": 20261025,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "interpretation": "Copied saved geometry from selected immutable artifacts; no inverse design or equilibrium was run",
+  "schema_version": 1,
+  "sources": [
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": null,
+      "evaluation_key": null,
+      "files": {},
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "positive",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": null
+    },
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": null,
+      "evaluation_key": null,
+      "files": {},
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "negative",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": null
+    }
+  ]
+}

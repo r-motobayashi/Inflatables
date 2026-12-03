@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "layer": "cut",
+      "key": "a271a9467b3b6cbf5627b578fe0b900bb74d8cac43767cd7904d0125db55bb2c",
+      "path": "candidates/cut_1eb2e17e669a5528d0aa/cuts/attempt_000",
+      "manifest_sha256": "b81865f6348c202db0a34a18f51ffbadda72185b0d4f52458941409b4e99bb28"
+    },
+    {
+      "layer": "cut",
+      "key": "6ae4b854395c9c514940157da2c76ff9531ec998d21909d189505e4d5872cd21",
+      "path": "candidates/cut_3b534255d1ebc4bcf44f/cuts/attempt_000",
+      "manifest_sha256": "09e35750c979202d177eb170e04193afc8a40161126b9c8c662deade07c81215"
+    },
+    {
+      "layer": "cut",
+      "key": "645eafb40cc3291a20b8837e39242e14176012b27034033848a8a352414befab",
+      "path": "candidates/cut_4d52d721391e652fecf9/cuts/attempt_000",
+      "manifest_sha256": "6b3db5c55a4b644435a7fb4834b694f42e633693b5e447ce0e55bf736d83703b"
+    },
+    {
+      "layer": "cut",
+      "key": "7060e2fe88043e3600fd3a556e6935ba34fd5cd9b4ec78adcb0da3615ac41cb2",
+      "path": "candidates/cut_56930cad6358bbf16d04/cuts/attempt_000",
+      "manifest_sha256": "8925ce080de5c619cbb67b48dc02b72dbef85b6a5100b6223a4fd4ceb7839ff8"
+    },
+    {
+      "layer": "cut",
+      "key": "f926efc705ac7195255c54e8be832b87ee89b6a779bd8df19bbb75eec1fe1483",
+      "path": "candidates/cut_754ac0548f218bdc1dc2/cuts/attempt_000",
+      "manifest_sha256": "d579be3cccd731fd8dc4b71acb1803a4346765cccd8aaf4ab220339a593f1224"
+    },
+    {
+      "layer": "cut",
+      "key": "de17cc25a0f4379bf0eaa6019cea016d1c187677e10c9be30df9425df80251c6",
+      "path": "candidates/cut_79f8fe1a5f1d732f2f70/cuts/attempt_000",
+      "manifest_sha256": "c2913a3bdfa8fe23ea0a2ea85e14c8f5d29040a84b19011ca286cede9ef3f846"
+    },
+    {
+      "layer": "cut",
+      "key": "fc09e786c1538bda6103ea478610f46333fed7690a176debb1ed1d3ac5f817e5",
+      "path": "candidates/cut_9e194aa043ab5c12e655/cuts/attempt_000",
+      "manifest_sha256": "c8aa68f0db32d448001de37c04c47ba5c5f94108471fc4e3eb42ca8a2a22818c"
+    },
+    {
+      "layer": "cut",
+      "key": "7d7a7e2629879df577deb2e1ec93da8c063f893e7a00ba739fdd494815899106",
+      "path": "candidates/cut_baa270a282ea0befae6f/cuts/attempt_000",
+      "manifest_sha256": "673a943134e0b15ace67db35d6a5bd88c59f04e52ab477859f140d002962c870"
+    },
+    {
+      "layer": "cut",
+      "key": "deed919c9b480c1cad1895a580e96a19151354028fda0f3ceba2f61e0835d60c",
+      "path": "candidates/cut_f5da823403acdb0df962/cuts/attempt_000",
+      "manifest_sha256": "06691e88fe2712f85c82385932fcb2376084171b861c4e6b6050ed7ae4e794b8"
+    }
+  ]
+}

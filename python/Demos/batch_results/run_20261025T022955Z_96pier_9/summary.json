@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "run_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T022955Z_96pier_9",
+  "updated_at": "2026-10-25T02:29:55.285830+00:00",
+  "part_count": 1,
+  "finished_part_count": 0,
+  "results": [
+    {
+      "part_id": "positive",
+      "status": "pending",
+      "metrics": null,
+      "unit": "design_unit",
+      "surface_kind": "mid_surface",
+      "target_area": null,
+      "input_target_area": 94368.00117786427
+    }
+  ],
+  "aggregate": {
+    "valid": false,
+    "groups": [],
+    "part_ids": [
+      "positive"
+    ],
+    "missing_part_ids": [
+      "positive"
+    ],
+    "forward_rms": null,
+    "reverse_rms": null
+  }
+}

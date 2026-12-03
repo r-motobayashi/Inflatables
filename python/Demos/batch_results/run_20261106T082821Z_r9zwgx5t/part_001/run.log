@@ -1,0 +1,23 @@
+[2026-11-06T08:32:24.766899+00:00] dependencies
+[2026-11-06T08:32:25.153057+00:00] design_target
+[2026-11-06T08:32:25.164201+00:00] local_global
+[2026-11-06T08:32:25.241649+00:00] local_global
+[2026-11-06T08:32:25.283739+00:00] local_global
+[2026-11-06T08:32:25.326814+00:00] local_global
+[2026-11-06T08:32:25.368720+00:00] local_global
+[2026-11-06T08:32:25.410489+00:00] local_global
+[2026-11-06T08:32:25.438091+00:00] local_global
+[2026-11-06T08:32:25.446693+00:00] local_global
+[2026-11-06T08:32:25.471226+00:00] local_global
+[2026-11-06T08:32:25.496276+00:00] local_global
+[2026-11-06T08:32:25.520835+00:00] local_global
+[2026-11-06T08:32:25.564835+00:00] local_global
+Traceback (most recent call last):
+  File "/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch.py", line 271, in _run_one_part_in_process
+    pipeline_result = pipeline_runner(part, copy.deepcopy(config), part_dir, update_stage)
+  File "/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py", line 498, in run_pipeline
+    diagnostics["local_global_uv"] = _uv_diagnostics(target_vertices, target_faces, lg.uv())
+  File "/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py", line 148, in _uv_diagnostics
+    raise ValueError(f"Invalid UV parameterization (degenerate or inverted triangles): {result}")
+ValueError: Invalid UV parameterization (degenerate or inverted triangles): {'finite': True, 'positive_triangles': 5531, 'negative_triangles': 1, 'degenerate_triangles': 0, 'mixed_orientation': True, 'signed_double_area': {'minimum': -6.476404133106388e-05, 'maximum': 34.234152745615646, 'count': 5532, 'finite': True}, 'global_overlap_check': 'not_performed', 'self_intersection_check': 'not_performed'}
+

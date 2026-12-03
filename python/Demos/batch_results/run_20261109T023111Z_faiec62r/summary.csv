@@ -1,0 +1,3 @@
+part_id,status,completed,stage,convergence,evaluation_valid,fabrication,saved_state_verification,unit,forward_rms,forward_p95,forward_sample_max,reverse_rms,target_area,output_dir,error
+positive,completed,True,finished,unknown,True,completed,failed,design_unit,5.076822780993097,8.053725684720991,11.309712052191013,5.1626420390867045,38421.098909523746,/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261109T023111Z_faiec62r/part_000,
+negative,completed,True,finished,unknown,True,completed,failed,design_unit,3.5928241379047887,6.248042954798599,8.989005377911601,3.706254113988244,38425.4643448124,/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261109T023111Z_faiec62r/part_001,

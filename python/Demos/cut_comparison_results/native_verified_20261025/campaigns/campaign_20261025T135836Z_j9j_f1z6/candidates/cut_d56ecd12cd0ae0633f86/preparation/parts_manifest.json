@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "candidate_id": "cut_d56ecd12cd0ae0633f86",
+  "manifest_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/preparation/parts_manifest.json",
+  "candidate": {
+    "schema_version": 1,
+    "candidate_id": "cut_d56ecd12cd0ae0633f86",
+    "full_hash": "d56ecd12cd0ae0633f86a5a0edd8c6f11c1f1cfa7fb69887f21655bc9ed053e2",
+    "label": "x_plus6",
+    "kind": "plane",
+    "source": "explicit",
+    "canonical_plane": {
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset_over_L": 0.0529834202390305,
+      "float_serialization": "binary64.hex_negative_zero_normalized"
+    },
+    "canonical_plane_exact": {
+      "normal": [
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "offset_over_L": "0x1.b20a492505005p-5"
+    },
+    "plane": {
+      "point": [
+        6.0,
+        0.0,
+        2.448
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "normalized_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "input_point": [
+        6,
+        0,
+        0
+      ],
+      "input_normal": [
+        1,
+        0,
+        0
+      ]
+    },
+    "point": [
+      6.0,
+      0.0,
+      2.448
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "epsilon": 1.1324297247953182e-07,
+    "aliases": [
+      {
+        "label": "x_plus6",
+        "point": [
+          6,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "source": "explicit",
+        "candidate_id": "cut_d56ecd12cd0ae0633f86",
+        "input_point": [
+          6,
+          0,
+          0
+        ],
+        "input_normal": [
+          1,
+          0,
+          0
+        ],
+        "normalized_input_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "positive_maps_to": "positive",
+        "negative_maps_to": "negative"
+      }
+    ],
+    "position_fraction": null,
+    "normal_index": null,
+    "catalog_index": 1
+  },
+  "expected_ids": [
+    "positive",
+    "negative"
+  ],
+  "parts": [
+    {
+      "part_id": "positive",
+      "area_input": 2735.286016474117,
+      "area_design": 2735.286016474117,
+      "area_ratio": 0.4252406266758557,
+      "geometry_hash": "7c6e9b8d07215a8b15146b381b86089f3d2b6eebd6769274db358fe48bb63c07",
+      "provenance_hash": "66dc1b6d451592272b8bc214deb2acc815648b78e9e921e23550427bdb1d2752",
+      "npz_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/preparation/parts/part_000.npz",
+      "input_info_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/preparation/parts/part_000.json",
+      "npz_relative": "parts/part_000.npz",
+      "input_info_relative": "parts/part_000.json",
+      "npz_sha256": "c2569d4f89f5b55a62aebc6a8931f9d1c0eedc63512d449b9dec1fef92dd4464",
+      "input_info_sha256": "9123b0deadb1583605d0b38ad2d56c42bcd63d1060ca0ddcf8c1a999c35b8d38",
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "full geometric self-intersection detection is not implemented"
+        ],
+        "vertex_count": 53,
+        "face_count": 72,
+        "area": 2735.286016474117,
+        "self_intersection_checked": false,
+        "components": 1,
+        "min_twice_area_over_longest_edge_squared": 0.20611597619665076,
+        "boundary_edge_count": 32,
+        "boundary_loop_count": 1,
+        "euler_characteristic": 1,
+        "manifold": true,
+        "orientation_consistent": true
+      },
+      "side": "positive",
+      "component_index": 0,
+      "quality": {
+        "minimum_angle_degrees": 21.715723573829127,
+        "minimum_edge_length_design": 4.000317507398631,
+        "minimum_twice_area_over_longest_edge_squared": 0.20611597619665076
+      },
+      "precheck": {
+        "status": "accepted",
+        "reasons": []
+      }
+    },
+    {
+      "part_id": "negative",
+      "area_input": 3697.0392245455228,
+      "area_design": 3697.0392245455228,
+      "area_ratio": 0.5747593733241441,
+      "geometry_hash": "f242c5c3fcb91c20f4a61e01b4888402db961fe99d0c7bec81d5c957aae11e62",
+      "provenance_hash": "3f7a707e687bccc6d7e03ee5ab6b1d9c329e3b8d37e5d64e82cf0f285b9c5bd2",
+      "npz_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/preparation/parts/part_001.npz",
+      "input_info_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/preparation/parts/part_001.json",
+      "npz_relative": "parts/part_001.npz",
+      "input_info_relative": "parts/part_001.json",
+      "npz_sha256": "1753d75fda4fab1366e2fc4ecab3ea0428fed02f3ceb0dd2c2b347c31196d5d6",
+      "input_info_sha256": "72384d90929062272a4aa5f94e17e9e87813d916e58e00d501949780effe8283",
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "full geometric self-intersection detection is not implemented"
+        ],
+        "vertex_count": 62,
+        "face_count": 88,
+        "area": 3697.0392245455228,
+        "self_intersection_checked": false,
+        "components": 1,
+        "min_twice_area_over_longest_edge_squared": 0.17591637534651886,
+        "boundary_edge_count": 34,
+        "boundary_loop_count": 1,
+        "euler_characteristic": 1,
+        "manifold": true,
+        "orientation_consistent": true
+      },
+      "side": "negative",
+      "component_index": 0,
+      "quality": {
+        "minimum_angle_degrees": 14.002384369804503,
+        "minimum_edge_length_design": 4.000317507398631,
+        "minimum_twice_area_over_longest_edge_squared": 0.17591637534651886
+      },
+      "precheck": {
+        "status": "accepted",
+        "reasons": []
+      }
+    }
+  ],
+  "cut": {
+    "status": "valid",
+    "process": {
+      "schema_version": 1,
+      "argv": [
+        "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+        "--input",
+        "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/curved_patch.msh",
+        "--point",
+        "6.0",
+        "0.0",
+        "2.448",
+        "--normal",
+        "1.0",
+        "0.0",
+        "0.0",
+        "--output-dir",
+        "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000/cut",
+        "--epsilon",
+        "1.1324297247953182e-07"
+      ],
+      "cwd": "/Users/ryosukemotobayashi/Inflatables",
+      "started_at": "2026-10-25T13:58:36.587104+00:00",
+      "returncode": 0,
+      "signal": null,
+      "timed_out": false,
+      "interrupted": false,
+      "pid": 67922,
+      "process_group": 67922,
+      "log_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000/cutter.log",
+      "stdout_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000/cutter.log",
+      "stderr_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000/cutter.log",
+      "combined_output": true,
+      "timeout_seconds": 120,
+      "environment": {
+        "MESHFEM_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": null,
+        "VECLIB_MAXIMUM_THREADS": null,
+        "NUMEXPR_NUM_THREADS": null,
+        "PYTHONPATH": "python:3rdparty/MeshFEM/python",
+        "DYLD_LIBRARY_PATH": null,
+        "DYLD_FALLBACK_LIBRARY_PATH": null,
+        "LD_LIBRARY_PATH": null
+      },
+      "cleanup": {
+        "group_stopped": true,
+        "terminated_pids": []
+      },
+      "finished_at": "2026-10-25T13:58:36.607395+00:00",
+      "elapsed_seconds": 0.020335666020400822,
+      "seconds": 0.020335666020400822,
+      "execution": "returned",
+      "request": {
+        "schema_version": 1,
+        "argv": [
+          "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+          "--input",
+          "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/curved_patch.msh",
+          "--point",
+          "6.0",
+          "0.0",
+          "2.448",
+          "--normal",
+          "1.0",
+          "0.0",
+          "0.0",
+          "--output-dir",
+          "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000/cut",
+          "--epsilon",
+          "1.1324297247953182e-07"
+        ],
+        "shell": false,
+        "cwd": "/Users/ryosukemotobayashi/Inflatables",
+        "environment": {
+          "MESHFEM_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "timeout_seconds": 120,
+        "identity": {
+          "executable": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+          "sha256": "03cce8942c4a7cf6d0db1b5eb9ce88cebc73a8c4fa1637ef4d47815fec5f7edd",
+          "source_hashes": {
+            "mesh_plane_cut/src/MSH22Reader.cc": "ee77af87ffa442402073d91dd5053c0a7c6e7b8882a11ba579be185807f56705",
+            "mesh_plane_cut/src/MSH22Writer.cc": "80ec6058987edda0e36a2297a927e8dbd899ac4d0f03e40af2c28265cdf34bd0",
+            "mesh_plane_cut/src/Metadata.cc": "afbb453f3de553ffab45a9736a0691214a7923739f6258529355e0bc19095def",
+            "mesh_plane_cut/src/PlaneCutter.cc": "25babba6675fbe821f0a117095543a248104de7294aa12b5879ab3a7db032565",
+            "mesh_plane_cut/src/Reindexer.cc": "0b8b6b118e84a63f63028611b033b153576d62460a0f79f88eeea35f48172f36",
+            "mesh_plane_cut/src/Validation.cc": "2e68aa6f7583b88a0fa38344c3c94722d027f7dd2bb12495ac4b89fa034e04a6",
+            "mesh_plane_cut/src/main.cc": "112257c78d45e82a4ecab133a235eded3dc585248998c852a990680eab5481bd",
+            "mesh_plane_cut/include/mesh_plane_cut/mesh_plane_cut.hh": "3b224605cfc61347ffb8f6ba5ba65d2d42e144d314b2a56f3c8883c3e4481931"
+          },
+          "source_build_match": "not_verified",
+          "build_info": {
+            "executable_size": 126192
+          }
+        }
+      }
+    },
+    "artifact_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000",
+    "cut_directory": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000/cut",
+    "key": "6daee2389978bc0eb4dd290cca3d3b64d548d2952c6873e49cae5c8125388072"
+  },
+  "precheck": {
+    "status": "accepted",
+    "reasons": [],
+    "topology_policy": "disk_required",
+    "self_intersection": "not_performed",
+    "global_uv_overlap": "not_performed"
+  },
+  "coverage": {
+    "verified": true,
+    "relative_area_residual": 0.0,
+    "max_source_face_relative_area_residual": 1.420742574056976e-16,
+    "per_source_face_area_checked": true,
+    "source_face_nonoverlap_checked": true,
+    "provenance_verified": true,
+    "A_input": 6432.325241019641,
+    "A_parts_input": 6432.325241019641,
+    "limitations": "Floating point geometric checks, no complete self-intersection test"
+  },
+  "common_transform": {
+    "mode": "input",
+    "scale": 1.0,
+    "translation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "formula": "x_design_input = scale * x_file + translation",
+    "input_unit": "test_unit",
+    "distance_unit": "test_unit",
+    "normalization_source": null
+  },
+  "original_mesh_sha256": "1b355a9061760704eace138230a7f70bd72026cd86697b84d268eea2aee80e73",
+  "reuse": {
+    "cut": "computed"
+  },
+  "cut_key": "6daee2389978bc0eb4dd290cca3d3b64d548d2952c6873e49cae5c8125388072",
+  "cut_metadata_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000/cut/cut_metadata.json",
+  "cut_length_input": 80.13316322641856,
+  "cut_length_design": 80.13316322641856,
+  "side_areas_input": {
+    "positive": 2735.286016474118,
+    "negative": 3697.039224545523
+  },
+  "cut_boundary_edge_count": 16,
+  "output_hashes": {
+    "cut_metadata.json": "47ddf6be40f6bf5cff5075ab6f43415f3216e83e29ba22bd3b78b417d18895fe",
+    "positive.msh": "34fccc423b4b35164c1bee0e3243c77d92802f56cccb344491eb9b09de39b331",
+    "negative.msh": "e60c424517200305b7df91aa412038fb50e5c135b257c7bc3a95a1813d1f1a82"
+  },
+  "part_count": 2,
+  "min_part_area_ratio": 0.4252406266758557,
+  "side_areas_design": {
+    "positive": 2735.286016474118,
+    "negative": 3697.039224545523
+  },
+  "preparation_seconds": 0.05212250002659857
+}

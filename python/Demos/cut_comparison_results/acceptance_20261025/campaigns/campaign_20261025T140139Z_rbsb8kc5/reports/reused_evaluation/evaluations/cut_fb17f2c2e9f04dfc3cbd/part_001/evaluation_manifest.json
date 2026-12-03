@@ -1,0 +1,27 @@
+{
+  "content_key": "0b4724b9e2ae3dab99060c2829a32ea1cbeabcf84e45c368488f924b1fc7e2f5",
+  "display_max_distance": 2.2605082957769853,
+  "key": "739eeb03c4c9151a7967e55cf6ba0d5b4a0ea20af493e82b6a2e4fea5984609e",
+  "metric_code_hash": "bf372e1663f22e905ab17669a87d41241c456431cb07046713ced52c7e182c0a",
+  "metrics_file_sha256": "015812cd5199d515196104f4bcfc289d98aa78bd79ed6aaf9a800f3bccc0d7f6",
+  "part_id": "negative",
+  "reused_from": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/acceptance_20261025/campaigns/campaign_20261025T140139Z_rbsb8kc5/reports/base/evaluations/cut_fb17f2c2e9f04dfc3cbd/part_001",
+  "schema_version": 1,
+  "shape_hash": "288da0322448b9d7202e9a7ea430fbb48514ae6b53489a2db9a574f800dfb34a",
+  "source_hashes": {
+    "design_target": "5bf44ba275cd6d9daed9983d572c99c8f8187ee8dc478a9cd6b8a3fba94e9cd1",
+    "final_surface": "d531b08d9c5756fb440e8acf034fce132fe0ab69e5f7e7abf24278a0e43e36b5",
+    "input_info": "7a4bf92ab549f3dc3ffe53e50db92b7f02002c68288b1ebe54f9a27ceafa4be8",
+    "input_target": "6ad2075e1f82542359c3c3c4412f5f1b0f9fb147813fb24bffe644cc68c42413",
+    "pipeline_result": "8bcb60534b62353868d99a72abd9b2597f7cebc8e5249ab30e87001ec4212558",
+    "status": "ddfda1741ea87f22d49b534a635e4cd5a4a64f62e5c3662f3e89477e57793313"
+  },
+  "spec": {
+    "policy": "paired_S_input_mid_surface_bidirectional_area_rms_v1",
+    "sample_count": 100,
+    "seed": 20261025,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "target_hash": "7c3d6cab9154cc6e415ef398c5ab8ce4ec03d14f62e9ad838d7510c39b487572"
+}

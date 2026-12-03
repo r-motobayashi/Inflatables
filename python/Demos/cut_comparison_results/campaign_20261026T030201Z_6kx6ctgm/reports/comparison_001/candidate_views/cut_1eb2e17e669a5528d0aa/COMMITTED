@@ -1,0 +1,13 @@
+{
+  "files": {
+    "config.json": "442fca6efce2612b389949d7580a60a9db1d588dcd34b87be06c05c04967da67",
+    "part_000/input_info.json": "d7c9e9ef6ba18514dcf2c0a7e90b05e0fda1609dc5b6558e552ae980f59d828b",
+    "part_000/status.json": "45fc74078f0f0f86bb870bb815f8ede1658782ec8cbeeb6e0a35b365afbf190a",
+    "part_001/input_info.json": "c67138dbb29847a0bfca519dd1676cb9671bc994302ef73a4fd83edcddb2c0a0",
+    "part_001/status.json": "a09755bd84ae5756b464c63f0d445a04e34388698041483c8ab58e6da5a7cb4f",
+    "source_manifest.json": "73aea5288c6dac03a92e466001bd1908997833b764342536132882776266afc4",
+    "summary.json": "92cf9e375d41ad1a47d3b5d019e80e458334d7ee9ed393f7ec8332cdf15b241a"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "73aea5288c6dac03a92e466001bd1908997833b764342536132882776266afc4"
+}

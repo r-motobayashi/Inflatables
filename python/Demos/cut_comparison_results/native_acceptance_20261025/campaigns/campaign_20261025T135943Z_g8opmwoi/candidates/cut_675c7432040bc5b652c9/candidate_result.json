@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "candidate_id": "cut_675c7432040bc5b652c9",
+  "label": "outside",
+  "aliases": [
+    {
+      "label": "outside",
+      "point": [
+        50,
+        0,
+        0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "source": "explicit",
+      "candidate_id": "cut_675c7432040bc5b652c9",
+      "input_point": [
+        50,
+        0,
+        0
+      ],
+      "input_normal": [
+        1,
+        0,
+        0
+      ],
+      "normalized_input_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    }
+  ],
+  "candidate_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/campaigns/campaign_20261025T135943Z_g8opmwoi/candidates/cut_675c7432040bc5b652c9",
+  "parts_manifest_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/campaigns/campaign_20261025T135943Z_g8opmwoi/candidates/cut_675c7432040bc5b652c9/preparation/parts_manifest.json",
+  "expected_part_ids": [
+    "negative"
+  ],
+  "selected_parts": {},
+  "attempts": [],
+  "failures": {},
+  "cut": {
+    "status": "no_effective_split",
+    "process": {
+      "schema_version": 1,
+      "argv": [
+        "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+        "--input",
+        "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/curved_patch.msh",
+        "--point",
+        "50.0",
+        "0.0",
+        "2.448",
+        "--normal",
+        "1.0",
+        "0.0",
+        "0.0",
+        "--output-dir",
+        "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/campaigns/campaign_20261025T135943Z_g8opmwoi/candidates/cut_675c7432040bc5b652c9/cuts/attempt_000/cut",
+        "--epsilon",
+        "1.1324297247953182e-07"
+      ],
+      "cwd": "/Users/ryosukemotobayashi/Inflatables",
+      "started_at": "2026-10-25T13:59:44.076400+00:00",
+      "returncode": 0,
+      "signal": null,
+      "timed_out": false,
+      "interrupted": false,
+      "pid": 69924,
+      "process_group": 69924,
+      "log_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/campaigns/campaign_20261025T135943Z_g8opmwoi/candidates/cut_675c7432040bc5b652c9/cuts/attempt_000/cutter.log",
+      "stdout_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/campaigns/campaign_20261025T135943Z_g8opmwoi/candidates/cut_675c7432040bc5b652c9/cuts/attempt_000/cutter.log",
+      "stderr_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/campaigns/campaign_20261025T135943Z_g8opmwoi/candidates/cut_675c7432040bc5b652c9/cuts/attempt_000/cutter.log",
+      "combined_output": true,
+      "timeout_seconds": 120,
+      "environment": {
+        "MESHFEM_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": null,
+        "VECLIB_MAXIMUM_THREADS": null,
+        "NUMEXPR_NUM_THREADS": null,
+        "PYTHONPATH": "python:3rdparty/MeshFEM/python",
+        "DYLD_LIBRARY_PATH": null,
+        "DYLD_FALLBACK_LIBRARY_PATH": null,
+        "LD_LIBRARY_PATH": null
+      },
+      "cleanup": {
+        "group_stopped": true,
+        "terminated_pids": []
+      },
+      "finished_at": "2026-10-25T13:59:44.095225+00:00",
+      "elapsed_seconds": 0.018873958033509552,
+      "seconds": 0.018873958033509552,
+      "execution": "returned",
+      "request": {
+        "schema_version": 1,
+        "argv": [
+          "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+          "--input",
+          "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/curved_patch.msh",
+          "--point",
+          "50.0",
+          "0.0",
+          "2.448",
+          "--normal",
+          "1.0",
+          "0.0",
+          "0.0",
+          "--output-dir",
+          "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/campaigns/campaign_20261025T135943Z_g8opmwoi/candidates/cut_675c7432040bc5b652c9/cuts/attempt_000/cut",
+          "--epsilon",
+          "1.1324297247953182e-07"
+        ],
+        "shell": false,
+        "cwd": "/Users/ryosukemotobayashi/Inflatables",
+        "environment": {
+          "MESHFEM_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "timeout_seconds": 120,
+        "identity": {
+          "executable": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+          "sha256": "03cce8942c4a7cf6d0db1b5eb9ce88cebc73a8c4fa1637ef4d47815fec5f7edd",
+          "source_hashes": {
+            "mesh_plane_cut/src/MSH22Reader.cc": "ee77af87ffa442402073d91dd5053c0a7c6e7b8882a11ba579be185807f56705",
+            "mesh_plane_cut/src/MSH22Writer.cc": "80ec6058987edda0e36a2297a927e8dbd899ac4d0f03e40af2c28265cdf34bd0",
+            "mesh_plane_cut/src/Metadata.cc": "afbb453f3de553ffab45a9736a0691214a7923739f6258529355e0bc19095def",
+            "mesh_plane_cut/src/PlaneCutter.cc": "25babba6675fbe821f0a117095543a248104de7294aa12b5879ab3a7db032565",
+            "mesh_plane_cut/src/Reindexer.cc": "0b8b6b118e84a63f63028611b033b153576d62460a0f79f88eeea35f48172f36",
+            "mesh_plane_cut/src/Validation.cc": "2e68aa6f7583b88a0fa38344c3c94722d027f7dd2bb12495ac4b89fa034e04a6",
+            "mesh_plane_cut/src/main.cc": "112257c78d45e82a4ecab133a235eded3dc585248998c852a990680eab5481bd",
+            "mesh_plane_cut/include/mesh_plane_cut/mesh_plane_cut.hh": "3b224605cfc61347ffb8f6ba5ba65d2d42e144d314b2a56f3c8883c3e4481931"
+          },
+          "source_build_match": "not_verified",
+          "build_info": {
+            "executable_size": 126192
+          }
+        }
+      }
+    },
+    "artifact_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/campaigns/campaign_20261025T135943Z_g8opmwoi/candidates/cut_675c7432040bc5b652c9/cuts/attempt_000",
+    "cut_directory": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_acceptance_20261025/campaigns/campaign_20261025T135943Z_g8opmwoi/candidates/cut_675c7432040bc5b652c9/cuts/attempt_000/cut",
+    "key": "6aa84fddb97daaec129aa5a49309ce94505fc3d740e41b5cfb65cbb261e22ede"
+  },
+  "precheck": {
+    "status": "rejected",
+    "reasons": [
+      {
+        "code": "no_effective_split"
+      }
+    ],
+    "topology_policy": "disk_required",
+    "self_intersection": "not_performed",
+    "global_uv_overlap": "not_performed"
+  },
+  "execution": {
+    "status": "not_run"
+  },
+  "scheduling": "finished",
+  "cut_key": "6aa84fddb97daaec129aa5a49309ce94505fc3d740e41b5cfb65cbb261e22ede",
+  "profile_key": "9bd8fdea93a992216871a343dd00334ccc67dc7f66df305243e5d3d58ee7b0fb",
+  "environment_key": "768a3c0d7621930ce24480ad3fb18f4e9345e1664f68c223e67aa080328ca3a2",
+  "comparison_signature": {
+    "schema_version": 1,
+    "mesh_sha256": "1b355a9061760704eace138230a7f70bd72026cd86697b84d268eea2aee80e73",
+    "common_transform": {
+      "mode": "input",
+      "scale": 1.0,
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "formula": "x_design_input = scale * x_file + translation",
+      "input_unit": "test_unit",
+      "distance_unit": "test_unit",
+      "normalization_source": null
+    },
+    "numerical_profile": {
+      "coordinates": {
+        "mode": "input",
+        "input_unit": "test_unit",
+        "distance_unit": "test_unit",
+        "object_scale": 240.0,
+        "place_atop_floor": true
+      },
+      "fail_fast": false,
+      "execution": {
+        "isolate_parts": true,
+        "part_timeout_seconds": null
+      },
+      "pipeline": {
+        "loop_subdivisions": 0,
+        "local_global_iterations": 100,
+        "local_global_alpha_min": 1.4,
+        "local_global_alpha_max": 1.5707963267948966,
+        "rparam_niter": 30,
+        "rparam_schedule": [
+          [
+            100,
+            10,
+            500
+          ],
+          [
+            10,
+            1,
+            250
+          ],
+          [
+            1,
+            0.1,
+            125
+          ],
+          [
+            0.1,
+            0.01,
+            62.5
+          ],
+          [
+            0.1,
+            0.01,
+            31.25
+          ]
+        ],
+        "upsample_subdivisions": 1,
+        "stripe_frequency": 0.08,
+        "target_edge_spacing": 4.0,
+        "min_contour_length": 5,
+        "tri_area": 30,
+        "pressure": 0.025,
+        "inflation_niter": 100,
+        "inflation_iterations_per_output": 10,
+        "attraction_weight": 1e-05,
+        "final_attraction_weight": 1e-08,
+        "design_max_iterations": 2,
+        "design_passes": 2,
+        "interior_weight": 0.05,
+        "compression_penalty_weight": 1e-06,
+        "diagnostic_channel_triangulation": false
+      }
+    },
+    "environment_fingerprint": "768a3c0d7621930ce24480ad3fb18f4e9345e1664f68c223e67aa080328ca3a2",
+    "execution_profile": {
+      "fabrication": {
+        "enabled": false,
+        "scale_factor": 1.15,
+        "num_tabs": 80,
+        "inlet_offset": 0.742,
+        "tab_offset": 0.0075,
+        "channel_margin": 6.9565217391304355,
+        "tab_margin": 1.7391304347826089,
+        "tab_width": 5,
+        "tab_height": 8,
+        "fuse_seam_width": 0.3,
+        "inlet_scale": 1.5,
+        "overlap": 0.0,
+        "smart_outer_channel": false,
+        "line_color": "#ff0000",
+        "tab_air_channel": false
+      },
+      "verify_saved_state": false,
+      "candidate_timeout_seconds": 240,
+      "part_timeout_seconds": null
+    },
+    "quality_policy": {
+      "last_regularized_parameterization_success": true,
+      "all_design_passes_explicit_convergence": true,
+      "final_equilibrium_success": true
+    },
+    "constraints": {
+      "require_both_sides": true,
+      "require_cut_boundary": true,
+      "topology_policy": "disk_required",
+      "min_part_area_ratio": 0.01,
+      "max_parts": 8,
+      "max_faces_per_part": null,
+      "min_triangle_quality": null,
+      "min_angle_degrees": null,
+      "min_edge_length_design": null,
+      "area_relative_tolerance": 1e-10
+    },
+    "part_count": 1
+  },
+  "parts_manifest_sha256": "d56c2e2717770783cdda9620c314cb7fa629e592add332cb0786744b05c32e5e",
+  "candidate_sha256": "e0f57a2d9b4f4961b3266b09f0a887e7db2048d078d9483c5a7fa843d07fd2db",
+  "original_compute_seconds": null,
+  "lookup_validation_seconds": 0.0,
+  "wall_seconds": 0.0,
+  "reused_part_count": 0
+}

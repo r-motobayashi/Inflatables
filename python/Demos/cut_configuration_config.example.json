@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "original_mesh": "../../mesh_plane_cut/examples/full_sphere.msh2",
+  "batch_template": "inverse_design_batch_config.example.json",
+  "python_executable": "../../.venv/bin/python",
+  "cutter": {
+    "executable": "../../mesh_plane_cut/build/mesh_plane_cut",
+    "epsilon_relative_to_input_bbox_diagonal": 1e-09,
+    "timeout_seconds": 120
+  },
+  "candidate_sources": {
+    "explicit": [
+      {
+        "label": "z_manual",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "grid": {
+      "normals": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "position_fractions": [
+        0.35,
+        0.5,
+        0.65
+      ]
+    },
+    "include_uncut_baseline": false
+  },
+  "constraints": {
+    "require_both_sides": true,
+    "require_cut_boundary": true,
+    "topology_policy": "disk_required",
+    "min_part_area_ratio": 0.01,
+    "max_parts": 8
+  },
+  "batch_overrides": {
+    "execution": {
+      "isolate_parts": true,
+      "part_timeout_seconds": null
+    },
+    "pipeline": {
+      "display": false,
+      "verify_saved_state": false
+    },
+    "fabrication": {
+      "enabled": false
+    },
+    "evaluation": {
+      "sample_count": 10000,
+      "seed": 20261025,
+      "evaluate_input_target": true,
+      "save_plot": false
+    }
+  },
+  "execution": {
+    "max_candidates": 20,
+    "max_total_parts": 80,
+    "candidate_timeout_seconds": null,
+    "fail_fast": false,
+    "threads": 1
+  },
+  "comparison": {
+    "target_kind": "S_input",
+    "surface_kind": "mid_surface",
+    "rank_metric": "symmetric_rms_over_original_bbox_diagonal",
+    "separate_part_count_groups": true,
+    "allow_unknown_or_nonconverged_in_observed_rank": true
+  },
+  "reuse": {
+    "enabled": true,
+    "search_campaigns": [],
+    "legacy_runs": [],
+    "allow_unknown_or_nonconverged_geometry": true,
+    "retry_failed": false
+  },
+  "output_root": "cut_comparison_results"
+}

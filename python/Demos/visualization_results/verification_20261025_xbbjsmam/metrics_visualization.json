@@ -1,0 +1,156 @@
+{
+  "aggregate": {
+    "valid": true,
+    "groups": [
+      {
+        "definition": "area_uniform_triangle_surface_distance_v1",
+        "unit": "design_unit",
+        "surface_kind": "mid_surface",
+        "part_ids": [
+          "positive",
+          "negative"
+        ],
+        "missing_part_ids": [],
+        "compatible_part_ids": [
+          "positive",
+          "negative"
+        ],
+        "forward": {
+          "valid": true,
+          "rms": 6.11670825936322,
+          "source_area": 175866.59207898512,
+          "sample_count": 20000,
+          "part_ids": [
+            "positive",
+            "negative"
+          ],
+          "missing_part_ids": []
+        },
+        "reverse": {
+          "valid": true,
+          "rms": 6.3655741484427235,
+          "source_area": 180844.73764700087,
+          "sample_count": 20000,
+          "part_ids": [
+            "positive",
+            "negative"
+          ],
+          "missing_part_ids": []
+        },
+        "evaluated_target_area": 180844.73764700087,
+        "expected_target_area": 180844.73764700087,
+        "target_area_coverage": 1.0,
+        "unknown_target_area_part_ids": []
+      }
+    ],
+    "part_ids": [
+      "positive",
+      "negative"
+    ],
+    "missing_part_ids": [],
+    "forward_rms": 6.11670825936322,
+    "reverse_rms": 6.3655741484427235
+  },
+  "parts": [
+    {
+      "part_id": "positive",
+      "metrics_source": "saved_validated",
+      "metrics": {
+        "valid": true,
+        "definition": "area_uniform_triangle_surface_distance_v1",
+        "unit": "design_unit",
+        "surface_kind": "mid_surface",
+        "seed": 20261022,
+        "sample_count": 10000,
+        "sampling": "uniform_surface_area",
+        "closest_point_method": "meshfem_field_sampler_triangle_surface",
+        "sample_max_is_hausdorff": false,
+        "source_area": 96258.52151121623,
+        "target_area": 94338.572213014,
+        "forward": {
+          "valid": true,
+          "rms": 2.6019738713928136,
+          "p95": 5.4114395912728925,
+          "sample_max": 7.6455216251272065,
+          "sample_count": 10000,
+          "seed": 20261022,
+          "sampling_stream": "forward",
+          "source_area": 96258.52151121623,
+          "target_area": 94338.572213014,
+          "closest_point_method": "meshfem_field_sampler_triangle_surface"
+        },
+        "reverse": {
+          "valid": true,
+          "rms": 2.6036691972941886,
+          "p95": 5.353876582055691,
+          "sample_max": 7.661837104809619,
+          "sample_count": 10000,
+          "seed": 20261022,
+          "sampling_stream": "reverse",
+          "source_area": 94338.572213014,
+          "target_area": 96258.52151121623,
+          "closest_point_method": "meshfem_field_sampler_triangle_surface"
+        },
+        "target_kind": "S_design",
+        "evaluation_context": {
+          "fitting_weight": 1e-08,
+          "hold_closest_points_fixed_in_solver": true,
+          "evaluation_recomputes_closest_points": true,
+          "boundary_conditions": "boundaries.getBoundaryVars: sheet 0, all boundary vertices, xyz",
+          "alignment": "none; shared input transform only",
+          "middle_surface_construction": "corresponding sheet vertices via varIdx; sheet mesh triangles"
+        }
+      }
+    },
+    {
+      "part_id": "negative",
+      "metrics_source": "saved_validated",
+      "metrics": {
+        "valid": true,
+        "definition": "area_uniform_triangle_surface_distance_v1",
+        "unit": "design_unit",
+        "surface_kind": "mid_surface",
+        "seed": 20261022,
+        "sample_count": 10000,
+        "sampling": "uniform_surface_area",
+        "closest_point_method": "meshfem_field_sampler_triangle_surface",
+        "sample_max_is_hausdorff": false,
+        "source_area": 79608.0705677689,
+        "target_area": 86506.16543398688,
+        "forward": {
+          "valid": true,
+          "rms": 8.62944356719293,
+          "p95": 13.860724506242807,
+          "sample_max": 16.3779002312886,
+          "sample_count": 10000,
+          "seed": 20261022,
+          "sampling_stream": "forward",
+          "source_area": 79608.0705677689,
+          "target_area": 86506.16543398688,
+          "closest_point_method": "meshfem_field_sampler_triangle_surface"
+        },
+        "reverse": {
+          "valid": true,
+          "rms": 8.793007409212525,
+          "p95": 13.862262179914959,
+          "sample_max": 16.382112899248465,
+          "sample_count": 10000,
+          "seed": 20261022,
+          "sampling_stream": "reverse",
+          "source_area": 86506.16543398688,
+          "target_area": 79608.0705677689,
+          "closest_point_method": "meshfem_field_sampler_triangle_surface"
+        },
+        "target_kind": "S_design",
+        "evaluation_context": {
+          "fitting_weight": 1e-08,
+          "hold_closest_points_fixed_in_solver": true,
+          "evaluation_recomputes_closest_points": true,
+          "boundary_conditions": "boundaries.getBoundaryVars: sheet 0, all boundary vertices, xyz",
+          "alignment": "none; shared input transform only",
+          "middle_surface_construction": "corresponding sheet vertices via varIdx; sheet mesh triangles"
+        }
+      }
+    }
+  ]
+}

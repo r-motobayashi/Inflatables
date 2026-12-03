@@ -1,0 +1,425 @@
+[2026-10-25T14:01:53.076476+00:00] dependencies
+[2026-10-25T14:01:53.500541+00:00] design_target
+[2026-10-25T14:01:53.501764+00:00] local_global
+[2026-10-25T14:01:53.503154+00:00] local_global
+[2026-10-25T14:01:53.503886+00:00] regularized_parameterization
+0	117.468	29.4458	29.4458	1	1
+1	96.3992	17.7368	17.7368	0.25	1
+2	88.487	36.2148	36.2148	1	1
+3	71.5889	14.1669	14.1669	1	1
+4	67.9869	11.6611	11.6611	1	1
+5	66.1184	12.7233	12.7233	1	1
+6	64.9186	13.9779	13.9779	1	1
+7	61.9191	11.8031	11.8031	1	1
+8	59.2445	9.83079	9.83079	1	1
+9	54.945	8.75352	8.75352	1	1
+10	49.2006	7.66888	7.66888	1	1
+11	43.5522	4.94571	4.94571	1	1
+12	37.9481	3.48396	3.48396	1	1
+13	33.0874	2.25374	2.25374	1	1
+14	29.4987	1.41452	1.41452	1	1
+15	26.2761	1.03805	1.03805	1	1
+16	21.945	1.29893	1.29893	0.25	0
+17	16.4027	7.86163	7.86163	1	1
+18	8.13312	3.42827	3.42827	0.5	0
+19	5.48345	2.19875	2.19875	1	0
+20	3.90156	1.39228	1.39228	1	0
+21	2.18615	0.138896	0.138896	0.125	0
+22	2.15733	0.122568	0.122568	0.015625	0
+23	2.15427	0.12067	0.12067	0.00390625	0
+24	2.15356	0.123902	0.123902	1	0
+25	2.13408	0.162075	0.162075	0.0625	0
+26	2.12546	0.147425	0.147425	0.015625	0
+27	2.12404	0.145437	0.145437	1	0
+28	2.09139	0.00324548	0.00324548	1	0
+29	2.0904	0.0115229	0.0115229	1	0
+30	2.09018	0.00113189	0.00113189	1	0
+[2026-10-25T14:01:53.511815+00:00] regularized_parameterization_result
+[2026-10-25T14:01:53.512214+00:00] regularized_parameterization
+0	1.04499	0.00510043	0.00510043	1	0
+1	1.04493	0.000327781	0.000327781	1	0
+2	1.04493	0.000457175	0.000457175	1	0
+3	1.04493	0.000248003	0.000248003	1	0
+4	1.04493	0.000228521	0.000228521	1	0
+5	1.04493	1.33809e-05	1.33809e-05	1	0
+6	1.04493	2.91066e-09	2.91066e-09	1	0
+[2026-10-25T14:01:53.514143+00:00] regularized_parameterization_result
+[2026-10-25T14:01:53.514630+00:00] regularized_parameterization
+0	0.522441	0.00146602	0.00146602	1	0
+1	0.522431	0.000117528	0.000117528	1	0
+2	0.522431	1.84989e-07	1.84989e-07	1	0
+3	0.522431	2.37564e-10	2.37564e-10	1	0
+[2026-10-25T14:01:53.515928+00:00] regularized_parameterization_result
+[2026-10-25T14:01:53.516442+00:00] regularized_parameterization
+0	0.261211	0.000213501	0.000213501	1	0
+1	0.261209	6.21075e-05	6.21075e-05	1	0
+2	0.261209	3.85256e-08	3.85256e-08	1	0
+3	0.261209	7.11606e-11	7.11606e-11	1	0
+[2026-10-25T14:01:53.517641+00:00] regularized_parameterization_result
+[2026-10-25T14:01:53.518162+00:00] regularized_parameterization
+0	0.130606	2.95087e-05	2.95087e-05	1	0
+1	0.130606	1.0198e-05	1.0198e-05	1	0
+2	0.130606	1.19397e-08	1.19397e-08	1	0
+[2026-10-25T14:01:53.519160+00:00] regularized_parameterization_result
+[2026-10-25T14:01:53.521052+00:00] parameterization_diagnostics
+[2026-10-25T14:01:53.522010+00:00] stripe_field
+Computing stripe pattern...
+analyze: 0.000103s
+factorize: 8.1e-05s
+[2026-10-25T14:01:53.525657+00:00] contours
+[eig] time: 0.000329s
+[eig] max residual: 2.64977e-15
+[eig] energy: 4.51954e-06
+Extracted 366 contour points
+Extracted 6 distinct contour/boundary polylines
+[2026-10-25T14:01:53.527940+00:00] sheet_meshing
+Constructing Delaunay triangulation by incremental method.
+Delaunay milliseconds:  0
+Recovering segments in Delaunay triangulation.
+Segment milliseconds:  0
+Removing unwanted triangles.
+Hole milliseconds:  0
+Adding Steiner points to enforce quality.
+Quality milliseconds:  0
+
+Writing vertices.
+Writing triangles.
+Writing segments.
+Writing edges.
+Writing neighbors.
+
+Output milliseconds:  0
+Total running milliseconds:  0
+
+Statistics:
+
+  Input vertices: 102
+  Input segments: 104
+  Input holes: 0
+
+  Mesh vertices: 102
+  Mesh triangles: 138
+  Mesh edges: 239
+  Mesh exterior boundary edges: 64
+  Mesh interior boundary edges: 40
+  Mesh subsegments (constrained edges): 104
+
+Outputting 102 point markers
+Constructing Delaunay triangulation by divide-and-conquer method.
+Delaunay milliseconds:  0
+Recovering segments in Delaunay triangulation.
+Segment milliseconds:  0
+Removing unwanted triangles.
+Hole milliseconds:  0
+Adding Steiner points to enforce quality.
+Quality milliseconds:  0
+
+Writing vertices.
+Writing triangles.
+Writing segments.
+Writing edges.
+
+Output milliseconds:  0
+Total running milliseconds:  0
+
+Statistics:
+
+  Input vertices: 102
+  Input segments: 104
+  Input holes: 1
+
+  Mesh vertices: 242
+  Mesh triangles: 306
+  Mesh edges: 546
+  Mesh exterior boundary edges: 174
+  Mesh interior boundary edges: 0
+  Mesh subsegments (constrained edges): 174
+
+Outputting 242 point markers
+Constructing Delaunay triangulation by incremental method.
+Delaunay milliseconds:  0
+Recovering segments in Delaunay triangulation.
+Segment milliseconds:  0
+Removing unwanted triangles.
+Hole milliseconds:  0
+Adding Steiner points to enforce quality.
+Quality milliseconds:  0
+
+Writing vertices.
+Writing triangles.
+Writing segments.
+Writing edges.
+Writing neighbors.
+
+Output milliseconds:  0
+Total running milliseconds:  0
+
+Statistics:
+
+  Input vertices: 176
+  Input segments: 178
+  Input holes: 2
+
+  Mesh vertices: 78
+  Mesh triangles: 76
+  Mesh edges: 153
+  Mesh exterior boundary edges: 78
+  Mesh interior boundary edges: 0
+  Mesh subsegments (constrained edges): 78
+
+Outputting 78 point markers
+[2026-10-25T14:01:53.534173+00:00] unattracted_inflation
+0	0.000765284	7.62801	7.62801	1	1
+1	-93.1744	14.8962	14.8962	1	1
+2	-227.409	74.0027	74.0027	0.5	1
+3	-348.057	44.9822	44.9822	0.5	1
+4	-471.121	49.7907	49.7907	0.25	1
+5	-520.888	39.9226	39.9226	0.25	1
+6	-535.844	40.96	40.96	1	1
+7	-577.746	25.7343	25.7343	1	1
+8	-586.246	16.6604	16.6604	0.25	0
+9	-587.131	12.3204	12.3204	1	0
+10	-588.198	5.24085	5.24085	1	0
+[2026-10-25T14:01:53.545166+00:00] unattracted_inflation
+0	-588.198	5.24085	5.24085	0.125	0
+1	-588.223	4.93544	4.93544	1	0
+2	-588.321	1.37498	1.37498	1	0
+3	-588.329	0.732171	0.732171	1	0
+4	-588.33	0.783763	0.783763	0.5	0
+5	-588.33	0.339833	0.339833	0.5	0
+6	-588.331	0.221765	0.221765	1	0
+7	-588.331	0.0475206	0.0475206	1	0
+8	-588.331	0.0353993	0.0353993	1	0
+9	-588.331	0.0268901	0.0268901	1	0
+10	-588.331	0.0208707	0.0208707	1	0
+[2026-10-25T14:01:53.552453+00:00] unattracted_inflation
+0	-588.331	0.0208707	0.0208707	1	0
+1	-588.332	0.0167093	0.0167093	1	0
+2	-588.332	0.00985829	0.00985829	1	0
+3	-588.332	0.0136745	0.0136745	1	0
+4	-588.332	0.00617722	0.00617722	1	0
+5	-588.332	0.082156	0.082156	1	0
+6	-588.332	0.00289651	0.00289651	1	0
+7	-588.332	0.00102715	0.00102715	1	0
+8	-588.332	2.35533e-05	2.35533e-05	1	0
+9	-588.332	3.09646e-07	3.09646e-07	1	0
+10	-588.332	4.3967e-11	4.3967e-11	1	0
+[2026-10-25T14:01:53.559256+00:00] unattracted_inflation
+0	-588.332	4.3967e-11	4.3967e-11	0	0
+[2026-10-25T14:01:53.560550+00:00] unattracted_inflation
+[2026-10-25T14:01:53.563057+00:00] attracted_inflation
+0	2.59105e-06	3.28498	3.28498	1	1
+1	-0.315464	6.415	6.415	1	1
+2	-0.769947	31.8688	31.8688	0.5	1
+3	-1.17843	19.3715	19.3715	0.5	1
+4	-1.59509	21.4422	21.4422	0.0625	0
+5	-1.67534	22.6586	22.6586	0.25	0
+6	-1.69968	26.6281	26.6281	1	0
+7	-1.94107	14.3445	14.3445	1	0
+8	-1.98252	6.19096	6.19096	1	0
+9	-1.98927	5.64597	5.64597	1	0
+10	-1.9919	0.433057	0.433057	1	0
+[2026-10-25T14:01:53.572477+00:00] attracted_inflation
+0	-1.9919	0.433057	0.433057	1	0
+1	-1.99192	0.532981	0.532981	1	0
+2	-1.99193	0.110419	0.110419	1	0
+3	-1.99193	0.0211942	0.0211942	1	0
+4	-1.99193	0.0140814	0.0140814	1	0
+5	-1.99193	0.00916368	0.00916368	1	0
+6	-1.99194	0.00592586	0.00592586	1	0
+7	-1.99194	0.00445761	0.00445761	1	0
+8	-1.99194	0.00247261	0.00247261	1	0
+9	-1.99194	0.0135643	0.0135643	1	0
+10	-1.99194	0.000903375	0.000903375	1	0
+[2026-10-25T14:01:53.579010+00:00] attracted_inflation
+0	-1.99194	0.000903375	0.000903375	1	0
+1	-1.99194	0.000524335	0.000524335	1	0
+2	-1.99194	0.00100218	0.00100218	1	0
+3	-1.99194	2.96605e-05	2.96605e-05	1	0
+4	-1.99194	2.04516e-07	2.04516e-07	1	0
+5	-1.99194	2.18675e-11	2.18675e-11	1	0
+[2026-10-25T14:01:53.583359+00:00] attracted_inflation
+[2026-10-25T14:01:53.584531+00:00] design_optimizer_initialization
+0	-1.99194	2.2047e-11	2.2047e-11	0	0
+Committed design with energies:
+ {'Full': 0.03114480596244046, 'Fitting': 0.03114480596244046, 'CollapseBarrier': 0.0, 'Smoothing': 3.671980483854904e-27, 'CompressionPenalty': 0.0}
+	gradient norm: 0.07148786636218069
+[2026-10-25T14:01:53.587563+00:00] design_optimization
+Energy eval called at dist: 0.0
+	Evaluated energy 0.03114482050776376; (bail = False)
+Gradient eval called at dist: 0.0
+Energy eval called at dist: 1.0
+	Evaluated energy inf; (bail = True)
+Returning energy 0.06228964101552752
+Gradient eval called at dist: 1.0
+Energy eval called at dist: 0.2529934814370652
+	Evaluated energy 377.92184869398005; (bail = True)
+Returning energy 0.06228964101552752
+Gradient eval called at dist: 0.2529934814370652
+Energy eval called at dist: 0.02213773637491527
+ used first order prediction, energy reduction 0.0016362
+0	-1.99378	0.39985	0.39985	1	0
+1	-1.9938	0.0209503	0.0209503	1	0
+2	-1.9938	0.0613855	0.0613855	1	0
+3	-1.9938	0.0279818	0.0279818	1	0
+4	-1.9938	0.0076808	0.0076808	1	0
+5	-1.9938	0.00146208	0.00146208	1	0
+6	-1.9938	0.00344079	0.00344079	1	0
+7	-1.9938	0.00145649	0.00145649	1	0
+8	-1.9938	0.000531771	0.000531771	1	0
+9	-1.9938	7.90995e-05	7.90995e-05	1	0
+10	-1.9938	1.41697e-06	1.41697e-06	1	0
+11	-1.9938	4.42728e-10	4.42728e-10	1	0
+	Evaluated energy 0.06049638700822431; (bail = False)
+Gradient eval called at dist: 0.02213773637491527
+Energy eval called at dist: 0.0005683084731237372
+ used first order prediction, energy reduction 1.04702e-06
+0	-1.99199	0.000287024	0.000287024	1	0
+1	-1.99199	4.00311e-07	4.00311e-07	1	0
+	Evaluated energy 0.031123688113748223; (bail = False)
+Gradient eval called at dist: 0.0005683084731237372
+Committed design with energies:
+ {'Full': 0.031123688113748223, 'Fitting': 0.031104157565000408, 'CollapseBarrier': 0.0, 'Smoothing': 1.951600902317184e-05, 'CompressionPenalty': 1.4539724644625992e-08}
+	gradient norm: 0.41867400100633073
+Energy eval called at dist: 0.0006071595640034402
+ used first order prediction, energy reduction 1.19929e-06
+0	-1.99206	0.000155049	0.000155049	1	0
+1	-1.99206	3.34967e-07	3.34967e-07	1	0
+	Evaluated energy 0.03109185604148139; (bail = False)
+Gradient eval called at dist: 0.0006071595640034402
+Committed design with energies:
+ {'Full': 0.03109185604148139, 'Fitting': 0.0310611986433626, 'CollapseBarrier': 0.0, 'Smoothing': 3.0642864106470746e-05, 'CompressionPenalty': 1.4534012315529997e-08}
+	gradient norm: 0.317165460720088
+Optimizer terminated with message: STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+First order prediction	0.000596285	5
+    CHOLMOD Backsub	3.31402e-05	9
+    InflatableSheet energy	6.91414e-06	3
+    InflatableSheet setVars	0.000209332	9
+    apply_d2E_dxdX	0.000225782	3
+InflatableSheet energy	1.40667e-05	5
+InflatableSheet setVars	0.000357628	15
+Newton iterations	0.00618219	3
+    InflatableSheet energy	7.15256e-06	3
+    Newton iterate	0.00615501	16
+        Backtracking	0.000360966	13
+            InflatableSheet energy	3.29018e-05	13
+            InflatableSheet setVars	0.000304699	13
+        Compute descent direction	0.00552917	13
+            newton_step	0.00551844	13
+                Newton solve	0.00247407	13
+                    CHOLMOD Numeric Factorize	0.0022943	13
+                    Solve	0.000146866	13
+                        CHOLMOD Backsub	0.00011301	13
+                hessEval	0.00303078	13
+        Preamble	0.000220776	16
+            Callback	2.86102e-06	16
+            InflatableSheet energy	4.07696e-05	16
+            InflatableSheet gradient	0.000115633	16
+apply_d2E_dXdx	0.0012002	16
+newton_step	0.00117683	3
+    Newton solve	0.000543833	3
+        CHOLMOD Numeric Factorize	0.000504971	3
+        Solve	3.09944e-05	3
+            CHOLMOD Backsub	2.52724e-05	3
+    hessEval	0.000629902	3
+CHOLMOD Backsub	0.000105619	40
+Full time	0.0114229
+[2026-10-25T14:01:53.652287+00:00] design_optimization_result
+[2026-10-25T14:01:53.653459+00:00] design_optimization
+Energy eval called at dist: 0.0
+	Evaluated energy 0.03109185604148139; (bail = False)
+Gradient eval called at dist: 0.0
+Energy eval called at dist: 1.0
+	Evaluated energy inf; (bail = True)
+Returning energy 0.06218371208296279
+Gradient eval called at dist: 1.0
+Energy eval called at dist: 0.42800169900494334
+	Evaluated energy inf; (bail = True)
+Returning energy 0.06218371208296279
+Gradient eval called at dist: 0.42800169900494334
+Energy eval called at dist: 0.14756414942464677
+	Evaluated energy inf; (bail = True)
+Returning energy 0.06218371208296279
+Gradient eval called at dist: 0.14756414942464677
+Energy eval called at dist: 0.028254077866415504
+	Evaluated energy 3.4857103516321595; (bail = True)
+Returning energy 0.06218371208296279
+Gradient eval called at dist: 0.028254077866415504
+Energy eval called at dist: 0.0012921740217710774
+First order prediction failed
+0	-1.99209	0.0418264	0.0418264	0.5	0
+1	-1.99209	0.0225947	0.0225947	0.25	0
+2	-1.99209	0.0167035	0.0167035	1	0
+3	-1.99209	0.00143204	0.00143204	1	0
+4	-1.99209	0.000315933	0.000315933	1	0
+5	-1.99209	9.54293e-05	9.54293e-05	1	0
+6	-1.99209	8.38366e-06	8.38366e-06	1	0
+7	-1.99209	5.27082e-08	5.27082e-08	1	0
+	Evaluated energy 0.03434958417526319; (bail = False)
+Perturbed configuration energy -1.9920554671704553 vs committed equilibrium energy -1.9920581775043753
+Gradient eval called at dist: 0.0012921740217710774
+Energy eval called at dist: 7.230166377430891e-05
+ used first order prediction, energy reduction 6.24221e-09
+0	-1.99206	0.000124347	0.000124347	1	0
+1	-1.99206	1.64055e-06	1.64055e-06	1	0
+2	-1.99206	1.13079e-10	1.13079e-10	1	0
+	Evaluated energy 0.03108040318815719; (bail = False)
+Gradient eval called at dist: 7.230166377430891e-05
+Committed design with energies:
+ {'Full': 0.03108040318815719, 'Fitting': 0.031061304402691163, 'CollapseBarrier': 0.0, 'Smoothing': 1.9084251458273683e-05, 'CompressionPenalty': 1.453400775321746e-08}
+	gradient norm: 0.12554677368137548
+Energy eval called at dist: 2.6694909097886433e-05
+ used first order prediction, energy reduction 4.78809e-10
+0	-1.99206	1.03228e-05	1.03228e-05	1	0
+1	-1.99206	1.57259e-09	1.57259e-09	1	0
+	Evaluated energy 0.03107790255710555; (bail = False)
+Gradient eval called at dist: 2.6694909097886433e-05
+Committed design with energies:
+ {'Full': 0.03107790255710555, 'Fitting': 0.031060752723780744, 'CollapseBarrier': 0.0, 'Smoothing': 1.713529940483858e-05, 'CompressionPenalty': 1.4533919966816398e-08}
+	gradient norm: 0.09258120929880957
+Optimizer terminated with message: STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+First order prediction	0.00061512	8
+    CHOLMOD Backsub	3.19481e-05	9
+    InflatableSheet energy	6.91414e-06	3
+    InflatableSheet setVars	0.000231743	10
+    apply_d2E_dxdX	0.000226259	3
+InflatableSheet energy	3.02792e-05	11
+InflatableSheet setVars	0.000564814	24
+Newton iterations	0.00492215	3
+    InflatableSheet energy	7.39098e-06	3
+    Newton iterate	0.00489402	13
+        Backtracking	0.000357151	10
+            InflatableSheet energy	3.48091e-05	13
+            InflatableSheet setVars	0.000303268	13
+        Compute descent direction	0.00430965	10
+            newton_step	0.00430751	10
+                Newton solve	0.00189757	10
+                    CHOLMOD Numeric Factorize	0.00177002	10
+                    Solve	0.000104904	10
+                        CHOLMOD Backsub	8.60691e-05	10
+                hessEval	0.0023973	10
+        Preamble	0.000182152	13
+            Callback	1.90735e-06	13
+            InflatableSheet energy	3.14713e-05	13
+            InflatableSheet gradient	9.5129e-05	13
+apply_d2E_dXdx	0.00152302	20
+newton_step	0.00118971	3
+    Newton solve	0.000555754	3
+        CHOLMOD Numeric Factorize	0.00051713	3
+        Solve	3.09944e-05	3
+            CHOLMOD Backsub	2.71797e-05	3
+    hessEval	0.00063014	3
+CHOLMOD Backsub	0.000165701	60
+Full time	0.0114141
+[2026-10-25T14:01:53.666253+00:00] design_optimization_result
+[2026-10-25T14:01:53.667907+00:00] final_reequilibration
+0	-1.99206	7.51619e-06	7.51619e-06	1	0
+1	-1.99206	4.56725e-09	4.56725e-09	1	0
+[2026-10-25T14:01:53.670510+00:00] final_reequilibration_result
+[2026-10-25T14:01:53.675178+00:00] final_diagnostics
+[2026-10-25T14:01:53.676524+00:00] save_optimizer
+[2026-10-25T14:01:53.690332+00:00] reload_optimizer_result
+[2026-10-25T14:01:53.693144+00:00] fabrication
+[2026-10-25T14:01:53.695531+00:00] pipeline_finished
+[2026-10-25T14:01:53.697606+00:00] shape_evaluation
+[2026-10-25T14:01:53.702156+00:00] finished

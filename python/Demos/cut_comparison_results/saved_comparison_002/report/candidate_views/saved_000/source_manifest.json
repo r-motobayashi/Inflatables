@@ -1,0 +1,93 @@
+{
+  "candidate_id": "saved_000",
+  "derived_visualization_bundle": true,
+  "evaluation_spec": {
+    "policy": "paired_S_input_mid_surface_bidirectional_area_rms_v1",
+    "sample_count": 10000,
+    "seed": 20261022,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "interpretation": "Copied saved geometry from selected immutable artifacts; no inverse design or equilibrium was run",
+  "schema_version": 1,
+  "sources": [
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/report/evaluations/saved_000/part_000",
+      "evaluation_key": "42be19cb40db92d383f8e6de9671783d972867b1bdc0565cbbfe7aedc04c6e22",
+      "files": {
+        "design_target.npz": {
+          "sha256": "1939511024fc51f9e85109987cb638ae6dd76b974f72e92d117b1ff720d38606",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_000/design_target.npz"
+        },
+        "final_surface.npz": {
+          "sha256": "fbbfc87342ae6a73c644e507f45ae299e9b339a6b8f16bc395bc34e95adcefb0",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_000/final_surface.npz"
+        },
+        "input_info.json": {
+          "sha256": "e11ca52dab8227f3cac592f3c600179a8f151b621d625bf352c116fc03299272",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_000/input_info.json"
+        },
+        "input_target.npz": {
+          "sha256": "309c0786996d6b89fa59227c645d296ebb8cb864aa881dc81c4dba9f1bcfad3f",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/preparation/part_000.npz"
+        },
+        "pipeline_result.json": {
+          "sha256": "90609b6beaaab2ca01ab6be1154c0b31c5a7d8fbfb9e6f941041dfa8180a2709",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_000/pipeline_result.json"
+        },
+        "solver_input_target.npz": {
+          "sha256": "813de9dabd713dedbea4c86e9b0f44ab9e1084d53efe0cee409fec4c75dbeeee",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_000/input_target.npz"
+        },
+        "status.json": {
+          "sha256": "8c9355d4172c91ed334521cfd2a84d3ec9abb08fcc40860af7366f250c0dd783",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_000/status.json"
+        }
+      },
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "positive",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_000"
+    },
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/report/evaluations/saved_000/part_001",
+      "evaluation_key": "fbc3fe8a1f52bfa3e78446d3a05a9fceb0e673ddc7a29bad5e7396d67e0aa107",
+      "files": {
+        "design_target.npz": {
+          "sha256": "cca5fc4c281324340658790431cabdf8b348a7a25254d63d9335d665f02aec24",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_001/design_target.npz"
+        },
+        "final_surface.npz": {
+          "sha256": "a35dbaae973c11a3962033be364830ae191043c16b5cb70c06bec18e46ed71aa",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_001/final_surface.npz"
+        },
+        "input_info.json": {
+          "sha256": "f23f24dd0c8346d5bb7abe7b81b1013c52d28fa2e87e2879f9e6b56ef5f25781",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_001/input_info.json"
+        },
+        "input_target.npz": {
+          "sha256": "a32a569b01f5690c917f42974a0783b105ce8c1536ee8adb84b1e0a04177c97c",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/preparation/part_001.npz"
+        },
+        "pipeline_result.json": {
+          "sha256": "6e0382784343ec160b6243bc6d002d8128f418990a49f63e6c06961eb6f34244",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_001/pipeline_result.json"
+        },
+        "solver_input_target.npz": {
+          "sha256": "57f0d5bc43b6e37120893d2327e9fb0a959ac953c1ad0e6bb606c5d150c63836",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_001/input_target.npz"
+        },
+        "status.json": {
+          "sha256": "912a31602c8a7bf10b2567eee96d9ff92e0c3194083e3f7fcfdfbb8f5de919e3",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_001/status.json"
+        }
+      },
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "negative",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_001"
+    }
+  ]
+}

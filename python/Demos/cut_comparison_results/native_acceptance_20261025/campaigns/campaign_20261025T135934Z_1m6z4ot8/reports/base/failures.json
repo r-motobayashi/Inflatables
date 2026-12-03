@@ -1,0 +1,24 @@
+{
+  "failures": [
+    {
+      "candidate_id": "cut_675c7432040bc5b652c9",
+      "parts": [
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "negative",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "cut_no_effective_split",
+        "missing_or_ineligible_expected_parts",
+        "precheck_rejected"
+      ]
+    }
+  ],
+  "schema_version": 1
+}

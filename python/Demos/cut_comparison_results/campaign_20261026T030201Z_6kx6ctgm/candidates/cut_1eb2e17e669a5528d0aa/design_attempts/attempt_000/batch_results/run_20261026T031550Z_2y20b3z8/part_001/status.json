@@ -1,0 +1,485 @@
+{
+  "part_id": "negative",
+  "output_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/campaign_20261026T030201Z_6kx6ctgm/candidates/cut_1eb2e17e669a5528d0aa/design_attempts/attempt_000/batch_results/run_20261026T031550Z_2y20b3z8/part_001",
+  "completed": false,
+  "status": "failed",
+  "stage": "regularized_parameterization_result",
+  "started_at": "2026-10-26T03:16:12.442852+00:00",
+  "convergence": {
+    "status": "unknown"
+  },
+  "evaluation_valid": false,
+  "fabrication": {
+    "status": "not_run"
+  },
+  "metrics": null,
+  "target_area": 117554.44758920035,
+  "input_target_area": 117590.77784058655,
+  "unit": "design_unit",
+  "surface_kind": "mid_surface",
+  "stages": [
+    {
+      "stage": "dependencies",
+      "at": "2026-10-26T03:16:12.845092+00:00",
+      "settings": {
+        "loop_subdivisions": 1,
+        "local_global_iterations": 1001,
+        "local_global_alpha_min": 1.4,
+        "local_global_alpha_max": 1.5707963267948966,
+        "rparam_niter": 2000,
+        "rparam_schedule": [
+          [
+            100,
+            10,
+            500
+          ],
+          [
+            10,
+            1,
+            250
+          ],
+          [
+            1,
+            0.1,
+            125
+          ],
+          [
+            0.1,
+            0.01,
+            62.5
+          ],
+          [
+            0.1,
+            0.01,
+            31.25
+          ]
+        ],
+        "upsample_subdivisions": 1,
+        "stripe_frequency": 0.15,
+        "target_edge_spacing": 4.0,
+        "min_contour_length": 10.0,
+        "tri_area": 8.0,
+        "pressure": 0.025,
+        "inflation_niter": 2000,
+        "inflation_iterations_per_output": 10,
+        "attraction_weight": 1e-05,
+        "final_attraction_weight": 1e-08,
+        "design_max_iterations": 1000,
+        "design_passes": 2,
+        "interior_weight": 0.05,
+        "compression_penalty_weight": 1e-06,
+        "display": false,
+        "verify_saved_state": false,
+        "reload_timeout_seconds": 300,
+        "diagnostic_channel_triangulation": false
+      }
+    },
+    {
+      "stage": "design_target",
+      "at": "2026-10-26T03:16:13.334197+00:00"
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:13.408227+00:00"
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:14.154581+00:00",
+      "iteration": 100,
+      "energy": 1128.0927309946069
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:14.656327+00:00",
+      "iteration": 200,
+      "energy": 1112.558871786543
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:15.149777+00:00",
+      "iteration": 300,
+      "energy": 1109.1165124691986
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:15.649159+00:00",
+      "iteration": 400,
+      "energy": 1107.7746900241616
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:16.154140+00:00",
+      "iteration": 500,
+      "energy": 1107.1192069383258
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:16.653562+00:00",
+      "iteration": 600,
+      "energy": 1106.803725004114
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:17.145796+00:00",
+      "iteration": 700,
+      "energy": 1106.628055503439
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:17.648718+00:00",
+      "iteration": 800,
+      "energy": 1106.4849305995292
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:18.144784+00:00",
+      "iteration": 900,
+      "energy": 1106.4021977306606
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T03:16:18.646971+00:00",
+      "iteration": 1000,
+      "energy": 1106.3173726923465
+    },
+    {
+      "stage": "regularized_parameterization",
+      "at": "2026-10-26T03:16:18.906046+00:00",
+      "pass_index": 1
+    },
+    {
+      "stage": "regularized_parameterization_result",
+      "at": "2026-10-26T03:16:28.860413+00:00",
+      "pass_index": 1,
+      "weights": [
+        100,
+        10,
+        500
+      ],
+      "solver": {
+        "success": false,
+        "iterations": 43,
+        "energy": [
+          8168.840511055664,
+          8160.046198058913,
+          8142.917601179272,
+          8140.9392881389285,
+          8140.788927269488,
+          8140.768830524861,
+          8140.735579892895,
+          8140.669143250747,
+          8140.536367414692,
+          8140.270958187969,
+          8139.740511223671,
+          8138.681014939143,
+          8136.567486466701,
+          8132.361601816499,
+          8124.030816597698,
+          8107.673173412279,
+          8076.05829447241,
+          8041.593773589634,
+          7976.907580931341,
+          7860.368417664535,
+          7409.822241346639,
+          6437.782747524824,
+          6393.119416082156,
+          6388.0847287273,
+          6378.548835623955,
+          6361.207865045815,
+          6331.376780717574,
+          6282.81613456038,
+          6205.22864671056,
+          6078.180019527519,
+          5902.554450749844,
+          5707.1613302986125,
+          5706.737792912995,
+          5706.472846726074,
+          5706.360366857407,
+          5706.199321094027,
+          5705.882306843532,
+          5705.253316955817,
+          5704.01488927159,
+          5701.6119465733655,
+          5697.073177738081,
+          5688.890663528384,
+          5675.160413408322,
+          5663.766862670206
+        ],
+        "gradientNorm": [
+          374.39869906683936,
+          368.16239538510536,
+          446.1247614487694,
+          4960.852201641672,
+          1187.156569294548,
+          360.0299945250948,
+          359.54601003737076,
+          359.37774647183886,
+          359.25717755282886,
+          359.1632577951369,
+          359.0236260817553,
+          358.7544134473207,
+          358.2279276121478,
+          357.2085944142533,
+          355.2580520462703,
+          351.5851655518711,
+          344.88937973608387,
+          337.9568039428263,
+          326.2035814486727,
+          308.49425122054845,
+          258.43486092288043,
+          268.692970701688,
+          228.9853559713196,
+          222.3022585820998,
+          215.19022172794774,
+          204.02766743491196,
+          187.73685944296176,
+          168.13748700591367,
+          150.42463958366153,
+          134.29388147598573,
+          119.2018456910249,
+          213.7388468584854,
+          982.6755089754947,
+          496.98208131972376,
+          204.38260755581328,
+          158.42023097290888,
+          158.05440126284088,
+          157.33737775844259,
+          155.94061820115843,
+          153.2779944396856,
+          148.38316824999941,
+          139.92940157400955,
+          127.0168983090597,
+          241.86378653007145
+        ],
+        "freeGradientNorm": [
+          374.39869906683936,
+          368.16239538510536,
+          446.1247614487694,
+          4960.852201641672,
+          1187.156569294548,
+          360.0299945250948,
+          359.54601003737076,
+          359.37774647183886,
+          359.25717755282886,
+          359.1632577951369,
+          359.0236260817553,
+          358.7544134473207,
+          358.2279276121478,
+          357.2085944142533,
+          355.2580520462703,
+          351.5851655518711,
+          344.88937973608387,
+          337.9568039428263,
+          326.2035814486727,
+          308.49425122054845,
+          258.43486092288043,
+          268.692970701688,
+          228.9853559713196,
+          222.3022585820998,
+          215.19022172794774,
+          204.02766743491196,
+          187.73685944296176,
+          168.13748700591367,
+          150.42463958366153,
+          134.29388147598573,
+          119.2018456910249,
+          213.7388468584854,
+          982.6755089754947,
+          496.98208131972376,
+          204.38260755581328,
+          158.42023097290888,
+          158.05440126284088,
+          157.33737775844259,
+          155.94061820115843,
+          153.2779944396856,
+          148.38316824999941,
+          139.92940157400955,
+          127.0168983090597,
+          241.86378653007145
+        ],
+        "stepLength": [
+          1.0,
+          1.0,
+          1.0,
+          0.25,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.125,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "stage": "regularized_parameterization",
+      "at": "2026-10-26T03:16:28.861423+00:00",
+      "pass_index": 2
+    },
+    {
+      "stage": "regularized_parameterization_result",
+      "at": "2026-10-26T03:16:29.689396+00:00",
+      "pass_index": 2,
+      "weights": [
+        10,
+        1,
+        250
+      ],
+      "solver": {
+        "success": false,
+        "iterations": 0,
+        "energy": [
+          2584.642666306135
+        ],
+        "gradientNorm": [
+          24.397236111039657
+        ],
+        "freeGradientNorm": [
+          24.397236111039657
+        ],
+        "stepLength": [
+          0.0
+        ]
+      }
+    },
+    {
+      "stage": "regularized_parameterization",
+      "at": "2026-10-26T03:16:29.690203+00:00",
+      "pass_index": 3
+    },
+    {
+      "stage": "regularized_parameterization_result",
+      "at": "2026-10-26T03:16:30.543377+00:00",
+      "pass_index": 3,
+      "weights": [
+        1,
+        0.1,
+        125
+      ],
+      "solver": {
+        "success": false,
+        "iterations": 0,
+        "energy": [
+          2072.9438468617363
+        ],
+        "gradientNorm": [
+          6.307985185780344
+        ],
+        "freeGradientNorm": [
+          6.307985185780344
+        ],
+        "stepLength": [
+          0.0
+        ]
+      }
+    },
+    {
+      "stage": "regularized_parameterization",
+      "at": "2026-10-26T03:16:30.544180+00:00",
+      "pass_index": 4
+    },
+    {
+      "stage": "regularized_parameterization_result",
+      "at": "2026-10-26T03:16:31.393574+00:00",
+      "pass_index": 4,
+      "weights": [
+        0.1,
+        0.01,
+        62.5
+      ],
+      "solver": {
+        "success": false,
+        "iterations": 0,
+        "energy": [
+          1919.8807650133
+        ],
+        "gradientNorm": [
+          6.0496189984726145
+        ],
+        "freeGradientNorm": [
+          6.0496189984726145
+        ],
+        "stepLength": [
+          0.0
+        ]
+      }
+    },
+    {
+      "stage": "regularized_parameterization",
+      "at": "2026-10-26T03:16:31.394413+00:00",
+      "pass_index": 5
+    },
+    {
+      "stage": "regularized_parameterization_result",
+      "at": "2026-10-26T03:16:32.245852+00:00",
+      "pass_index": 5,
+      "weights": [
+        0.1,
+        0.01,
+        31.25
+      ],
+      "solver": {
+        "success": false,
+        "iterations": 0,
+        "energy": [
+          1856.1975150733026
+        ],
+        "gradientNorm": [
+          6.049624393992904
+        ],
+        "freeGradientNorm": [
+          6.049624393992904
+        ],
+        "stepLength": [
+          0.0
+        ]
+      }
+    }
+  ],
+  "exception": {
+    "type": "ValueError",
+    "message": "Invalid UV parameterization (degenerate or inverted triangles): {'finite': True, 'positive_triangles': 54870, 'negative_triangles': 2, 'degenerate_triangles': 0, 'mixed_orientation': True, 'signed_double_area': {'minimum': -0.0024576981322779468, 'maximum': 11.721626123760098, 'count': 54872, 'finite': True}, 'global_overlap_check': 'not_performed', 'self_intersection_check': 'not_performed'}",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch.py\", line 269, in _run_one_part_in_process\n    pipeline_result = pipeline_runner(part, copy.deepcopy(config), part_dir, update_stage)\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py\", line 468, in run_pipeline\n    diagnostics[\"parameterization_uv\"] = _uv_diagnostics(target_vertices, target_faces, uv)\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py\", line 143, in _uv_diagnostics\n    raise ValueError(f\"Invalid UV parameterization (degenerate or inverted triangles): {result}\")\nValueError: Invalid UV parameterization (degenerate or inverted triangles): {'finite': True, 'positive_triangles': 54870, 'negative_triangles': 2, 'degenerate_triangles': 0, 'mixed_orientation': True, 'signed_double_area': {'minimum': -0.0024576981322779468, 'maximum': 11.721626123760098, 'count': 54872, 'finite': True}, 'global_overlap_check': 'not_performed', 'self_intersection_check': 'not_performed'}\n"
+  },
+  "finished_at": "2026-10-26T03:16:32.334450+00:00",
+  "execution": {
+    "returncode": 0,
+    "signal": null,
+    "log_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/campaign_20261026T030201Z_6kx6ctgm/candidates/cut_1eb2e17e669a5528d0aa/design_attempts/attempt_000/batch_results/run_20261026T031550Z_2y20b3z8/part_001/worker.log",
+    "isolation": "subprocess"
+  }
+}

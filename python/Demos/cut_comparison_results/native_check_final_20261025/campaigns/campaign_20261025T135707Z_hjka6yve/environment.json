@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "collected_at": "2026-10-25T13:57:07.593856+00:00",
+  "repository": {
+    "root": "/Users/ryosukemotobayashi/Inflatables",
+    "revision": {
+      "returncode": 0,
+      "stdout": "1ec162244a85352cb1544e534bfc282a9541e9d4",
+      "stderr": ""
+    },
+    "dirty_status": {
+      "returncode": 0,
+      "stdout": "M CMakeLists.txt\n D build-py310/.cmake/api/v1/reply/cache-v2-5cb96a4fad0bb562862a.json\n D build-py310/.cmake/api/v1/reply/cmakeFiles-v1-fc16762a50e399c32425.json\n D build-py310/.cmake/api/v1/reply/codemodel-v2-4f2b15d2f4d43dccdd54.json\n D build-py310/.cmake/api/v1/reply/directory-3rdparty.MeshFEM.tbb-Release-83ede1e74ed35db8d56d.json\n D build-py310/.cmake/api/v1/reply/index-2026-07-23T09-17-52-0097.json\n M build-py310/CMakeCache.txt\n M build-py310/CMakeFiles/CMakeConfigureLog.yaml\n M build-py310/CMakeFiles/InstallScripts.json\n M build-py310/CMakeFiles/TargetDirectories.txt\n M build-py310/CMakeFiles/rules.ninja\n M build-py310/CTestTestfile.cmake\n M build-py310/Testing/20260622-0941/Test.xml\n M build-py310/Testing/Temporary/LastTest_20260622-0941.log\n M build-py310/build.ninja\n M build-py310/cmake_install.cmake\n M build-py310/compile_commands.json\n M python/Demos/InverseDesign.ipynb\n M python/Demos/fabrication_data/sphere/fixed_bdry/part_sphere_f=0.15_1inlet.opt.wall_boundaries.svg\n M python/Demos/sheet_opt.pkl.gz\n?? build-py310/.cmake/api/v1/reply/cache-v2-e20a3886311e48dc6b5e.json\n?? build-py310/.cmake/api/v1/reply/cmakeFiles-v1-6bdd568a6bf766c44160.json\n?? build-py310/.cmake/api/v1/reply/codemodel-v2-402682d5065c72df22d3.json\n?? build-py310/.cmake/api/v1/reply/directory-3rdparty.MeshFEM.tbb-Release-470469e24c602f14de53.json\n?? build-py310/.cmake/api/v1/reply/directory-mesh_plane_cut-Release-d8cabfc432eba7ffa444.json\n?? build-py310/.cmake/api/v1/reply/index-2026-10-13T03-48-32-0608.json\n?? build-py310/.cmake/api/v1/reply/target-Python3__Interpreter-Release-d6aa09d33e4f661ed82f.json\n?? build-py310/.cmake/api/v1/reply/target-Python3__InterpreterMultiConfig-Release-543c307063a4f92b5639.json\n?? build-py310/.cmake/api/v1/reply/target-mesh_plane_cut-Release-85d5ebcd041cceb5e836.json\n?? build-py310/.cmake/api/v1/reply/target-mesh_plane_cut_lib-Release-4e75f970dedef1da5ffd.json\n?? build-py310/.cmake/api/v1/reply/target-mesh_plane_cut_tests-Release-c79904949dd41e052a00.json\n?? build-py310/mesh_plane_cut/\n?? examples/negative.msh\n?? examples/positive.msh\n?? mesh_plane_cut/\n?? python/Demos/CutConfigurationComparison.ipynb\n?? python/Demos/CutConfigurationComparison.md\n?? python/Demos/InverseDesignBatch.ipynb\n?? python/Demos/InverseDesignBatch.md\n?? python/Demos/batch_results/\n?? python/Demos/cut_comparison_results/\n?? python/Demos/cut_configuration_config.example.json\n?? python/Demos/fabrication_data/sphere/fixed_bdry/positive_f=0.15_1inlet.opt.wall_boundaries.svg\n?? python/Demos/inverse_design_batch_config.example.json\n?? python/Demos/visualization_results/\n?? python/cut_configuration_batch.py\n?? python/cut_configuration_cache.py\n?? python/cut_configuration_candidates.py\n?? python/cut_configuration_comparison.py\n?? python/inverse_design_batch.py\n?? python/inverse_design_batch_inputs.py\n?? python/inverse_design_batch_metrics.py\n?? python/inverse_design_batch_pipeline.py\n?? python/inverse_design_batch_visualization.py\n?? python/inverse_design_batch_visualization_data.py\n?? python/inverse_design_batch_visualization_viewer.py\n?? pythreejs/\n?? tests/cut_configuration_native_check.py\n?? tests/inverse_design_batch_native_smoke.py\n?? tests/inverse_design_batch_reference_check.py\n?? tests/test_cut_configuration_batch.py\n?? tests/test_cut_configuration_cache.py\n?? tests/test_cut_configuration_candidates.py\n?? tests/test_cut_configuration_comparison.py\n?? tests/test_inverse_design_batch.py\n?? tests/test_inverse_design_batch_inputs.py\n?? tests/test_inverse_design_batch_metrics.py\n?? tests/test_inverse_design_batch_visualization.py",
+      "stderr": ""
+    },
+    "submodules": {
+      "returncode": 0,
+      "stdout": "d390df72bfa3dca2fcfdf2b6c7cefa9317dc379f 3rdparty/MeshFEM (heads/main)\n 0f760b58e272300b07e29965231cc256da963893 3rdparty/MeshFEM/3rdparty/OffscreenRenderer (heads/main)\n 100c92de50d18d4ec15815aeab79631dce1d7c0b 3rdparty/libigl (heads/main2)",
+      "stderr": ""
+    }
+  },
+  "python_executable": "/Users/ryosukemotobayashi/Inflatables/.venv/bin/python",
+  "python": {
+    "version": "3.10.20 (main, May 10 2026, 19:20:50) [Clang 22.1.3 ]",
+    "version_info": [
+      3,
+      10,
+      20
+    ],
+    "implementation": "CPython",
+    "prefix": "/Users/ryosukemotobayashi/Inflatables/.venv",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "shapely": "2.1.2",
+      "matplotlib": "3.10.9",
+      "ipywidgets": "7.7.2",
+      "pythreejs": "2.3.0",
+      "jupyterlab": "3.3.4"
+    }
+  },
+  "source_hashes": {
+    "3rdparty/MeshFEM/src/python_bindings/newton_optimizer.cc": "2042297a985b8eae49e379aa20675abbe245d00a8a30337acc6efd804c10b59c",
+    "BendingEnergy.hh": "f65b23f08125c4894d915c2cef0beb930091c4fd865fab981d062b51be01e0bb",
+    "CollapseBarrier.hh": "6241a4996fc0781c8f8cadaabbbc5635c0c72615b0013fb3df54e13e43142ea8",
+    "CollapsePreventionEnergy.hh": "2b6c8d1ebbfd93eef41a29db74cecfb7fdc63b38e504b730ff374c52a2842da2",
+    "CompressionPenalty.hh": "8d0b06e88d4bc328ba6114be5333fa8d4b9c580856cd3d357221a6f1bcf0f295",
+    "DualLaplacianStencil.cc": "fcb693023dca16b0f6643b263246245a6b4004f3f2c01dad856fd4a5414ac562",
+    "DualLaplacianStencil.hh": "847efe90de2a8636c161ce585422eb012477f0309b8cd8408b31008bf8fdf856",
+    "DualMesh.hh": "5d1ee1b992ea7a00c71984f3bcb51273248a3da2d6b05d52b5e5b728266a530a",
+    "EigSensitivity.hh": "ab776a2e82385ea064716038e91e3a5d859cdb7d1fbc4752d8824011d650e47a",
+    "FusingCurveSmoothness.hh": "34ea8c34dfcb8a18ccb20137e4dd5372478e461e2a954aa3e059783e02eb444f",
+    "IncompressibleBalloonEnergy.hh": "437db655537cb8ef850fa57305698eda1e88fee182107a3639829f8972444cfb",
+    "IncompressibleBalloonEnergyWithHessProjection.hh": "e703373449a1fb9368bc0a552925ae699c25f21f647eca8b2003d23b6b86126e",
+    "InflatableSheet.cc": "5735290ebbd56ef03e19bbd5920ff1d9026b4675edf83c2e05eb89dace05f542",
+    "InflatableSheet.hh": "9af424d56e7e1a3d248f98741a3a846bd24f0ea47599505a69d780798895a322",
+    "InflatedSurfaceAnalysis.cc": "1a62c5a2bf60d95062ce17ad984b6bee56ab22882437aaff8c145ccbd863f349",
+    "InflatedSurfaceAnalysis.hh": "919886ac455765fe2140762692ecd4854b6fcdb55a09a735be6dc9a4681a5763",
+    "MetricFitter.cc": "ef9fd06a867e8813728270ef6d973c006c3124cdae62407437d027dc69342ee9",
+    "MetricFitter.hh": "1805bf1acef7337c48eda034ab79e680636ca698672b55c0098c077761c810e8",
+    "MetricFittingEnergy.hh": "c2df31de53842af8b61cbc49235a08a0eccaf111abd888e83646392bace08259",
+    "Nondimensionalization.hh": "6e31b6498de02c2e3fe176220e68f078cea9f0b42103b1eef8f66620693d110d",
+    "ReducedSheetOptimizer.hh": "904c87c38db570d1152e6e326195d6540bf843a86fd13d595bd0dd477ced0750",
+    "SVDSensitivity.hh": "15017da51c0ff6c28d65ea44916964310b5a206c802b312a72d80c45e98bcb59",
+    "SheetOptimizer.cc": "3c3ccee798256f923c7435faf26b9858cabf357caf6ee59b28c31d85c769c5f9",
+    "SheetOptimizer.hh": "088ebba0fad2984793f832ebb434f5d1d4b43b0dc7fbe20d5a22dc8f9af43020",
+    "SurfaceSampler.cc": "55ac5f7f6883ae230c03fe6f66a0fc64248174c086d7eb0dc53467fa2da57798",
+    "SurfaceSampler.hh": "8c131b9eec32a7b2c2a48f966c82501d1a1481fbf99ef023289964b33e333086",
+    "TargetAttractedInflation.cc": "40ffd865b53fcd8b1fe240142a596fc3c56c4cf5b855a45443de125a878957ae",
+    "TargetAttractedInflation.hh": "bf36e12e54338abb551e0af0bc3b0fd5a2ed8a08fb47a72261ee1991908c71a5",
+    "TargetSurfaceFitter.cc": "051eb77f15f49d54b636a835e37444b0f45480c21ffb2d6707c55af843dbb3f2",
+    "TargetSurfaceFitter.hh": "4c54d363ff5f6a5648702b3dbd8145fe7cd1c899440cfb8fcc4e178dfeea0dbf",
+    "TensionFieldEnergy.hh": "4edd62826a06d5a6ac3b94c93f9ded3eb9528a7cea5683c61bc74e8f42f9a947",
+    "TubeRemesh.hh": "2792ef25e8adee216f387890c497777795d52088d7360a560edf5c838e6a9572",
+    "WallPositionInterpolator.hh": "d6603608a9419b4b9186aaf4d2945a252684cc86807253c522205c89e8c08e3f",
+    "circular_mean.hh": "2c1bb23c06c4ab80eb1d0011520ad7f8840c995b7cc3721dd2846806ff2b7ac4",
+    "curvature.cc": "4e23a55c9439252d68e15b345830d0eca1d7af024ffcb3a3282864cc736f1d10",
+    "curvature.hh": "81dc9f12558179e7b80800e2458c92c3c6f6483363b3ac6d244bf7b3286bf3ea",
+    "fit_metric_newton.cc": "6ddb48e9cbd4da9157653606672844fcb6dd675e86a3544cead92723a2c8ac43",
+    "fit_metric_newton.hh": "fb0298c63b11a8ed2d611ba8ad015afab2137ec279b2a27f255ffaa05b76091a",
+    "inflation_newton.cc": "b8693f09f9708f591870ed4f9c428f59168b067189bce200f78b045a3e3d1102",
+    "inflation_newton.hh": "2d8636ad35ae6467348b6ff786d9ab615521de5bf08d1c613c68838da0ec703f",
+    "mesh_plane_cut/include/mesh_plane_cut/mesh_plane_cut.hh": "3b224605cfc61347ffb8f6ba5ba65d2d42e144d314b2a56f3c8883c3e4481931",
+    "mesh_plane_cut/src/MSH22Reader.cc": "ee77af87ffa442402073d91dd5053c0a7c6e7b8882a11ba579be185807f56705",
+    "mesh_plane_cut/src/MSH22Writer.cc": "80ec6058987edda0e36a2297a927e8dbd899ac4d0f03e40af2c28265cdf34bd0",
+    "mesh_plane_cut/src/Metadata.cc": "afbb453f3de553ffab45a9736a0691214a7923739f6258529355e0bc19095def",
+    "mesh_plane_cut/src/PlaneCutter.cc": "25babba6675fbe821f0a117095543a248104de7294aa12b5879ab3a7db032565",
+    "mesh_plane_cut/src/Reindexer.cc": "0b8b6b118e84a63f63028611b033b153576d62460a0f79f88eeea35f48172f36",
+    "mesh_plane_cut/src/Validation.cc": "2e68aa6f7583b88a0fa38344c3c94722d027f7dd2bb12495ac4b89fa034e04a6",
+    "mesh_plane_cut/src/main.cc": "112257c78d45e82a4ecab133a235eded3dc585248998c852a990680eab5481bd",
+    "parametrization.cc": "c901500c9ecdf1f68dd7a4d94747c03396b1567e5e05837d68a0a2ec752a4934",
+    "parametrization.hh": "1e355e1ee72bf88c5247d7a1330ac07967eb76980be699c210dc4a116b0a54c6",
+    "parametrization_newton.cc": "efc0f3b9037caaeee207a337f8471ac601fdfc1b9c2ee813dc4c075778aa5256",
+    "parametrization_newton.hh": "893b075eeddaaa03564b72e703134a08551aaa8d6c1b7fe8849fb89047fd6edb",
+    "python/boundaries.py": "4f7f8ebe19bc292ba3d638cf21ad7626adf7704b32600a82f3d33a6769efdca1",
+    "python/cut_configuration_batch.py": "77961ad903766aedad7ebd746c21500ef62370629038a1a15e019ac16de111e7",
+    "python/cut_configuration_cache.py": "ba68983e8ed5bc5dbb3100345caba10c95c38fbe08f72cc96295ae47b5fe7e76",
+    "python/cut_configuration_candidates.py": "13db4abbf551811983803082009957b581534e049c0b9834594b0d5738889207",
+    "python/cut_configuration_comparison.py": "5c549401a10e551dfab64363292e3436662f1691237bef707966b302badcdcdc",
+    "python/fabrication.py": "f7b31ee8c79e93f337c7a52f21b726c96e957bb03711cde02d84197869a2f7ed",
+    "python/inverse_design_batch.py": "28a94222d5a842c73aaee2aaa72350610d0757f361b5b464ed57621581fe632b",
+    "python/inverse_design_batch_inputs.py": "7625ad2e6fa3146c1258ddc1608084182e5c90fd0924f98d7f23533be29aab26",
+    "python/inverse_design_batch_metrics.py": "bf372e1663f22e905ab17669a87d41241c456431cb07046713ced52c7e182c0a",
+    "python/inverse_design_batch_pipeline.py": "9ec3f66ce6eb3e21bc60251d1a821b621827d34754e2d7cec0e450d697dad044",
+    "python/inverse_design_batch_visualization.py": "be1db27d2b2b066d54df0379b6d33b93c358dffa0e194a8199a9f16968c4dfa7",
+    "python/inverse_design_batch_visualization_data.py": "074c58f8bc74f3e00cc28ffe390c6fe9ee1ce533e783436fbcc116543e55fac9",
+    "python/inverse_design_batch_visualization_viewer.py": "df09b8afae5dfc9c0b8044af76d34b2fb8015b90e95d54db13baca83314eff2c",
+    "python/opt_config.py": "d08c30593cb2b3388a0eaf05fc5f8188183d65e45c914ad766a32f39bf6de0ae",
+    "python/sheet_meshing.py": "c199056d4e144d17c813b6af3f9c163c93cc163dbb1806792a4453dbe74b7fa4",
+    "python/sheet_optimizer.py": "ced63910bffc4f198ffd1ed214518dc8e62acf6b122df752ecec78884186925a",
+    "python/utils.py": "dc5e63070923c79be8d9b5d7913e5eeb29525b41680a6b0505f2f95b96c5620a",
+    "python/wall_width_formulas.py": "8c7d14c593c924cc74f0bb1869c0d4a88df86203d1d98d13c23c1287f1799acf",
+    "python_bindings/inflation.cc": "160f8629d4e515d9bd2d554a9b897096cb94d60a0ea2c27f6d077b2b8bf115a3",
+    "python_bindings/mesh_utilities.cc": "a29664cb874414fff16805fa2117bbccfab494a8e0891ce9b91f2028f6b9e0e3",
+    "python_bindings/metric_fit.cc": "e3fe16079f9484ca088f662c1d9997e1805e866a191781af709aee998c6ba4ce",
+    "python_bindings/parametrization.cc": "4ab77919242e30e8a9df4ab878dc57682469cce29b1a434b3f610cf801fa3929",
+    "python_bindings/wall_generation.cc": "74a680484bba6816c6962a5f86e90d844df58f4ffd9c7129152bea1f7bc06e59",
+    "subdivide_triangle.hh": "0abc499c39697341705248482071277d07bd2d079d240aa0022b2916aea42128"
+  },
+  "native_libraries": [
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/_benchmark.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/_benchmark.cpython-310-darwin.so",
+      "sha256": "2a9d56f50892563002f15c2255e91a5a0250eabdbad3e341cc8eb00d766a1c29",
+      "bytes": 166144,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/_parallelism.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/_parallelism.cpython-310-darwin.so",
+      "sha256": "7377f84e913368cf414bf17b5afd0a6ea92da61c7cbbdf162d50c93ceddbc771",
+      "bytes": 129376,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/curvature.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/curvature.cpython-310-darwin.so",
+      "sha256": "f7ba624420266c3cca003e36c50f4faf4d69bb7f092dbffbfeeccde3dc5848a7",
+      "bytes": 213952,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/differential_operators.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/differential_operators.cpython-310-darwin.so",
+      "sha256": "8b56f91b038d1f99329ab447a177b69f7f1d82be533d397ccd1e7d109340721b",
+      "bytes": 314832,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/field_sampler.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/field_sampler.cpython-310-darwin.so",
+      "sha256": "03721b93dcbaf4c352681994d21dbe2f92333cc9f6301b3dac9d173c6146feef",
+      "bytes": 267136,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/filters.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/filters.cpython-310-darwin.so",
+      "sha256": "c37b9591b2ae18bdc6371947a765e92f79ae3ddb6a34b93f1f9b9f83113214cd",
+      "bytes": 246816,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/mesh.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/mesh.cpython-310-darwin.so",
+      "sha256": "e60d9c58ffa4edb31752e5da68b39feb8b00d8794d8d72695c0bd2c7f496f015",
+      "bytes": 1189944,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/parametrization.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/parametrization.cpython-310-darwin.so",
+      "sha256": "a45cdcdcd1d1a725f72817c75d32958ec4fb72d1503de5c57cad7ff15e076151",
+      "bytes": 233592,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/periodic_homogenization.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/periodic_homogenization.cpython-310-darwin.so",
+      "sha256": "bdf9e2dac270fa9b9a38c181d79230f734375e2335a10858daba57a87d4670ed",
+      "bytes": 535952,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/py_newton_optimizer.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/py_newton_optimizer.cpython-310-darwin.so",
+      "sha256": "c2b7f0109f05ef94d4fd0653e19a9e096164cffd07706711178bfa02f81ecbdc",
+      "bytes": 340792,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/sparse_matrices.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/sparse_matrices.cpython-310-darwin.so",
+      "sha256": "b197c0898f2fc66fdeb9a266c9cef61d5603953520e7a429725dd9403543fc4d",
+      "bytes": 354104,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/tensors.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/tensors.cpython-310-darwin.so",
+      "sha256": "bf23d9ca8038d66dc8b3328aeb7aaba44c915f693c541eee54d9bc9a507bd153",
+      "bytes": 316304,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/3rdparty/MeshFEM/python/triangulation.cpython-310-darwin.so",
+      "relative_path": "3rdparty/MeshFEM/python/triangulation.cpython-310-darwin.so",
+      "sha256": "20d6e4ad3ef791e4501d21bd6d25f88353de86d8332d65eb6b827f955c1d9c8c",
+      "bytes": 282304,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/python/inflatables_parametrization.cpython-310-darwin.so",
+      "relative_path": "python/inflatables_parametrization.cpython-310-darwin.so",
+      "sha256": "eedb6733c85294127c0a4597ccb72060f486f00d132c8b0943e5420357c28c41",
+      "bytes": 790240,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/python/inflation.cpython-310-darwin.so",
+      "relative_path": "python/inflation.cpython-310-darwin.so",
+      "sha256": "30ff68822d65dee4c4b65e926b46a725d7c10971208561d1fe3b4243de61f224",
+      "bytes": 1357872,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/python/mesh_utilities.cpython-310-darwin.so",
+      "relative_path": "python/mesh_utilities.cpython-310-darwin.so",
+      "sha256": "ed64913db072a37103d3db9f64f7d0c170e007bccdb04a521838236ab8eaaaa3",
+      "bytes": 502008,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/python/metric_fit.cpython-310-darwin.so",
+      "relative_path": "python/metric_fit.cpython-310-darwin.so",
+      "sha256": "478091f46bc52266745ff2cce1880fb83e984d1eb1decd295d951b63326fae9a",
+      "bytes": 439728,
+      "source_build_match": "not_verified"
+    },
+    {
+      "path": "/Users/ryosukemotobayashi/Inflatables/python/wall_generation.cpython-310-darwin.so",
+      "relative_path": "python/wall_generation.cpython-310-darwin.so",
+      "sha256": "ace22c41d76fbbda6e78b69e04bb4016d89079e63c9f26f7ac5559ceda56d573",
+      "bytes": 490104,
+      "source_build_match": "not_verified"
+    }
+  ],
+  "linked_dependencies": {
+    "@rpath/libMeshFEM.dylib": {
+      "load_command": "@rpath/libMeshFEM.dylib (compatibility version 0.0.0, current version 0.0.0)",
+      "sha256": null
+    },
+    "/opt/homebrew/opt/suite-sparse/lib/libumfpack.6.dylib": {
+      "load_command": "/opt/homebrew/opt/suite-sparse/lib/libumfpack.6.dylib (compatibility version 6.0.0, current version 6.3.7)",
+      "sha256": "3f36d9203a7b2cf542b6eaf6a141d880eac181eaab5dad2e8714c48eae98eac9"
+    },
+    "/opt/homebrew/opt/suite-sparse/lib/libcholmod.5.dylib": {
+      "load_command": "/opt/homebrew/opt/suite-sparse/lib/libcholmod.5.dylib (compatibility version 5.0.0, current version 5.3.4)",
+      "sha256": "e663fa8c8bfab1427dc80135552fd187ea20b04241c44619c453200fe24d81e3"
+    },
+    "/opt/homebrew/opt/suite-sparse/lib/libcolamd.3.dylib": {
+      "load_command": "/opt/homebrew/opt/suite-sparse/lib/libcolamd.3.dylib (compatibility version 3.0.0, current version 3.3.5)",
+      "sha256": "7b392db66aaca699a2f8e1f4b17bb38cec6ae5aabdbaa71d4ac7dd43868057a1"
+    },
+    "/opt/homebrew/opt/suite-sparse/lib/libamd.3.dylib": {
+      "load_command": "/opt/homebrew/opt/suite-sparse/lib/libamd.3.dylib (compatibility version 3.0.0, current version 3.3.4)",
+      "sha256": "320a2338ef3e4409b2690b12c55ca577263951514a317060e710d1615fcf7848"
+    },
+    "/opt/homebrew/opt/suite-sparse/lib/libcamd.3.dylib": {
+      "load_command": "/opt/homebrew/opt/suite-sparse/lib/libcamd.3.dylib (compatibility version 3.0.0, current version 3.3.5)",
+      "sha256": "264053ec0e6a9d27fc2b7f10e88a8fd5c9d84de903eedc0739cc53236e770e3a"
+    },
+    "/opt/homebrew/opt/suite-sparse/lib/libccolamd.3.dylib": {
+      "load_command": "/opt/homebrew/opt/suite-sparse/lib/libccolamd.3.dylib (compatibility version 3.0.0, current version 3.3.5)",
+      "sha256": "105f6ee5eeb4e9fca26fd01acc3ecb12e7c1fb0b13ad8b06e7040d9086b3caaa"
+    },
+    "/opt/homebrew/opt/boost/lib/libboost_filesystem.dylib": {
+      "load_command": "/opt/homebrew/opt/boost/lib/libboost_filesystem.dylib (compatibility version 0.0.0, current version 0.0.0)",
+      "sha256": "8b84e58d6bf5d392dda7f1a0aa82897f1e9dfa8ecd4cc1ee28d8c902f8beb1f8"
+    },
+    "/opt/homebrew/opt/boost/lib/libboost_atomic.dylib": {
+      "load_command": "/opt/homebrew/opt/boost/lib/libboost_atomic.dylib (compatibility version 0.0.0, current version 0.0.0)",
+      "sha256": "cfebd538cf150cd809a5778f0e716b60288b439970e2f23f58e2b71d7c85c22a"
+    },
+    "/opt/homebrew/opt/boost/lib/libboost_program_options.dylib": {
+      "load_command": "/opt/homebrew/opt/boost/lib/libboost_program_options.dylib (compatibility version 0.0.0, current version 0.0.0)",
+      "sha256": "c2f98e5965a1a3bcc92520de1679c8ab495fd1cd360195f9a75a84ff9d5493ff"
+    },
+    "/opt/homebrew/opt/boost/lib/libboost_container.dylib": {
+      "load_command": "/opt/homebrew/opt/boost/lib/libboost_container.dylib (compatibility version 0.0.0, current version 0.0.0)",
+      "sha256": "2cd3d6fb76c505ab73aca4942b926dce6cc7b6c1b4deb152c0c7a81d59a066d5"
+    },
+    "@rpath/libtbbmalloc.dylib": {
+      "load_command": "@rpath/libtbbmalloc.dylib (compatibility version 0.0.0, current version 0.0.0)",
+      "sha256": null
+    },
+    "@rpath/libtbb.dylib": {
+      "load_command": "@rpath/libtbb.dylib (compatibility version 0.0.0, current version 0.0.0)",
+      "sha256": null
+    },
+    "/usr/lib/libc++.1.dylib": {
+      "load_command": "/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)",
+      "sha256": null
+    },
+    "/usr/lib/libSystem.B.dylib": {
+      "load_command": "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)",
+      "sha256": null
+    }
+  },
+  "dependency_versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "shapely": "2.1.2",
+    "matplotlib": "3.10.9",
+    "ipywidgets": "7.7.2",
+    "pythreejs": "2.3.0",
+    "jupyterlab": "3.3.4"
+  },
+  "thread_settings": {
+    "MESHFEM_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": null,
+    "PYTHONPATH": "python:3rdparty/MeshFEM/python",
+    "DYLD_LIBRARY_PATH": null,
+    "DYLD_FALLBACK_LIBRARY_PATH": null,
+    "LD_LIBRARY_PATH": null
+  },
+  "cutter": {
+    "path": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+    "sha256": "03cce8942c4a7cf6d0db1b5eb9ce88cebc73a8c4fa1637ef4d47815fec5f7edd",
+    "source_build_match": "not_verified"
+  },
+  "rng_control": {
+    "evaluation": "explicit sampling seed",
+    "design": "not controlled by evaluation.seed; no inherited-worker seeding is claimed"
+  },
+  "identity": {
+    "source_hashes": {
+      "3rdparty/MeshFEM/src/python_bindings/newton_optimizer.cc": "2042297a985b8eae49e379aa20675abbe245d00a8a30337acc6efd804c10b59c",
+      "BendingEnergy.hh": "f65b23f08125c4894d915c2cef0beb930091c4fd865fab981d062b51be01e0bb",
+      "CollapseBarrier.hh": "6241a4996fc0781c8f8cadaabbbc5635c0c72615b0013fb3df54e13e43142ea8",
+      "CollapsePreventionEnergy.hh": "2b6c8d1ebbfd93eef41a29db74cecfb7fdc63b38e504b730ff374c52a2842da2",
+      "CompressionPenalty.hh": "8d0b06e88d4bc328ba6114be5333fa8d4b9c580856cd3d357221a6f1bcf0f295",
+      "DualLaplacianStencil.cc": "fcb693023dca16b0f6643b263246245a6b4004f3f2c01dad856fd4a5414ac562",
+      "DualLaplacianStencil.hh": "847efe90de2a8636c161ce585422eb012477f0309b8cd8408b31008bf8fdf856",
+      "DualMesh.hh": "5d1ee1b992ea7a00c71984f3bcb51273248a3da2d6b05d52b5e5b728266a530a",
+      "EigSensitivity.hh": "ab776a2e82385ea064716038e91e3a5d859cdb7d1fbc4752d8824011d650e47a",
+      "FusingCurveSmoothness.hh": "34ea8c34dfcb8a18ccb20137e4dd5372478e461e2a954aa3e059783e02eb444f",
+      "IncompressibleBalloonEnergy.hh": "437db655537cb8ef850fa57305698eda1e88fee182107a3639829f8972444cfb",
+      "IncompressibleBalloonEnergyWithHessProjection.hh": "e703373449a1fb9368bc0a552925ae699c25f21f647eca8b2003d23b6b86126e",
+      "InflatableSheet.cc": "5735290ebbd56ef03e19bbd5920ff1d9026b4675edf83c2e05eb89dace05f542",
+      "InflatableSheet.hh": "9af424d56e7e1a3d248f98741a3a846bd24f0ea47599505a69d780798895a322",
+      "InflatedSurfaceAnalysis.cc": "1a62c5a2bf60d95062ce17ad984b6bee56ab22882437aaff8c145ccbd863f349",
+      "InflatedSurfaceAnalysis.hh": "919886ac455765fe2140762692ecd4854b6fcdb55a09a735be6dc9a4681a5763",
+      "MetricFitter.cc": "ef9fd06a867e8813728270ef6d973c006c3124cdae62407437d027dc69342ee9",
+      "MetricFitter.hh": "1805bf1acef7337c48eda034ab79e680636ca698672b55c0098c077761c810e8",
+      "MetricFittingEnergy.hh": "c2df31de53842af8b61cbc49235a08a0eccaf111abd888e83646392bace08259",
+      "Nondimensionalization.hh": "6e31b6498de02c2e3fe176220e68f078cea9f0b42103b1eef8f66620693d110d",
+      "ReducedSheetOptimizer.hh": "904c87c38db570d1152e6e326195d6540bf843a86fd13d595bd0dd477ced0750",
+      "SVDSensitivity.hh": "15017da51c0ff6c28d65ea44916964310b5a206c802b312a72d80c45e98bcb59",
+      "SheetOptimizer.cc": "3c3ccee798256f923c7435faf26b9858cabf357caf6ee59b28c31d85c769c5f9",
+      "SheetOptimizer.hh": "088ebba0fad2984793f832ebb434f5d1d4b43b0dc7fbe20d5a22dc8f9af43020",
+      "SurfaceSampler.cc": "55ac5f7f6883ae230c03fe6f66a0fc64248174c086d7eb0dc53467fa2da57798",
+      "SurfaceSampler.hh": "8c131b9eec32a7b2c2a48f966c82501d1a1481fbf99ef023289964b33e333086",
+      "TargetAttractedInflation.cc": "40ffd865b53fcd8b1fe240142a596fc3c56c4cf5b855a45443de125a878957ae",
+      "TargetAttractedInflation.hh": "bf36e12e54338abb551e0af0bc3b0fd5a2ed8a08fb47a72261ee1991908c71a5",
+      "TargetSurfaceFitter.cc": "051eb77f15f49d54b636a835e37444b0f45480c21ffb2d6707c55af843dbb3f2",
+      "TargetSurfaceFitter.hh": "4c54d363ff5f6a5648702b3dbd8145fe7cd1c899440cfb8fcc4e178dfeea0dbf",
+      "TensionFieldEnergy.hh": "4edd62826a06d5a6ac3b94c93f9ded3eb9528a7cea5683c61bc74e8f42f9a947",
+      "TubeRemesh.hh": "2792ef25e8adee216f387890c497777795d52088d7360a560edf5c838e6a9572",
+      "WallPositionInterpolator.hh": "d6603608a9419b4b9186aaf4d2945a252684cc86807253c522205c89e8c08e3f",
+      "circular_mean.hh": "2c1bb23c06c4ab80eb1d0011520ad7f8840c995b7cc3721dd2846806ff2b7ac4",
+      "curvature.cc": "4e23a55c9439252d68e15b345830d0eca1d7af024ffcb3a3282864cc736f1d10",
+      "curvature.hh": "81dc9f12558179e7b80800e2458c92c3c6f6483363b3ac6d244bf7b3286bf3ea",
+      "fit_metric_newton.cc": "6ddb48e9cbd4da9157653606672844fcb6dd675e86a3544cead92723a2c8ac43",
+      "fit_metric_newton.hh": "fb0298c63b11a8ed2d611ba8ad015afab2137ec279b2a27f255ffaa05b76091a",
+      "inflation_newton.cc": "b8693f09f9708f591870ed4f9c428f59168b067189bce200f78b045a3e3d1102",
+      "inflation_newton.hh": "2d8636ad35ae6467348b6ff786d9ab615521de5bf08d1c613c68838da0ec703f",
+      "mesh_plane_cut/include/mesh_plane_cut/mesh_plane_cut.hh": "3b224605cfc61347ffb8f6ba5ba65d2d42e144d314b2a56f3c8883c3e4481931",
+      "mesh_plane_cut/src/MSH22Reader.cc": "ee77af87ffa442402073d91dd5053c0a7c6e7b8882a11ba579be185807f56705",
+      "mesh_plane_cut/src/MSH22Writer.cc": "80ec6058987edda0e36a2297a927e8dbd899ac4d0f03e40af2c28265cdf34bd0",
+      "mesh_plane_cut/src/Metadata.cc": "afbb453f3de553ffab45a9736a0691214a7923739f6258529355e0bc19095def",
+      "mesh_plane_cut/src/PlaneCutter.cc": "25babba6675fbe821f0a117095543a248104de7294aa12b5879ab3a7db032565",
+      "mesh_plane_cut/src/Reindexer.cc": "0b8b6b118e84a63f63028611b033b153576d62460a0f79f88eeea35f48172f36",
+      "mesh_plane_cut/src/Validation.cc": "2e68aa6f7583b88a0fa38344c3c94722d027f7dd2bb12495ac4b89fa034e04a6",
+      "mesh_plane_cut/src/main.cc": "112257c78d45e82a4ecab133a235eded3dc585248998c852a990680eab5481bd",
+      "parametrization.cc": "c901500c9ecdf1f68dd7a4d94747c03396b1567e5e05837d68a0a2ec752a4934",
+      "parametrization.hh": "1e355e1ee72bf88c5247d7a1330ac07967eb76980be699c210dc4a116b0a54c6",
+      "parametrization_newton.cc": "efc0f3b9037caaeee207a337f8471ac601fdfc1b9c2ee813dc4c075778aa5256",
+      "parametrization_newton.hh": "893b075eeddaaa03564b72e703134a08551aaa8d6c1b7fe8849fb89047fd6edb",
+      "python/boundaries.py": "4f7f8ebe19bc292ba3d638cf21ad7626adf7704b32600a82f3d33a6769efdca1",
+      "python/cut_configuration_batch.py": "77961ad903766aedad7ebd746c21500ef62370629038a1a15e019ac16de111e7",
+      "python/cut_configuration_cache.py": "ba68983e8ed5bc5dbb3100345caba10c95c38fbe08f72cc96295ae47b5fe7e76",
+      "python/cut_configuration_candidates.py": "13db4abbf551811983803082009957b581534e049c0b9834594b0d5738889207",
+      "python/cut_configuration_comparison.py": "5c549401a10e551dfab64363292e3436662f1691237bef707966b302badcdcdc",
+      "python/fabrication.py": "f7b31ee8c79e93f337c7a52f21b726c96e957bb03711cde02d84197869a2f7ed",
+      "python/inverse_design_batch.py": "28a94222d5a842c73aaee2aaa72350610d0757f361b5b464ed57621581fe632b",
+      "python/inverse_design_batch_inputs.py": "7625ad2e6fa3146c1258ddc1608084182e5c90fd0924f98d7f23533be29aab26",
+      "python/inverse_design_batch_metrics.py": "bf372e1663f22e905ab17669a87d41241c456431cb07046713ced52c7e182c0a",
+      "python/inverse_design_batch_pipeline.py": "9ec3f66ce6eb3e21bc60251d1a821b621827d34754e2d7cec0e450d697dad044",
+      "python/inverse_design_batch_visualization.py": "be1db27d2b2b066d54df0379b6d33b93c358dffa0e194a8199a9f16968c4dfa7",
+      "python/inverse_design_batch_visualization_data.py": "074c58f8bc74f3e00cc28ffe390c6fe9ee1ce533e783436fbcc116543e55fac9",
+      "python/inverse_design_batch_visualization_viewer.py": "df09b8afae5dfc9c0b8044af76d34b2fb8015b90e95d54db13baca83314eff2c",
+      "python/opt_config.py": "d08c30593cb2b3388a0eaf05fc5f8188183d65e45c914ad766a32f39bf6de0ae",
+      "python/sheet_meshing.py": "c199056d4e144d17c813b6af3f9c163c93cc163dbb1806792a4453dbe74b7fa4",
+      "python/sheet_optimizer.py": "ced63910bffc4f198ffd1ed214518dc8e62acf6b122df752ecec78884186925a",
+      "python/utils.py": "dc5e63070923c79be8d9b5d7913e5eeb29525b41680a6b0505f2f95b96c5620a",
+      "python/wall_width_formulas.py": "8c7d14c593c924cc74f0bb1869c0d4a88df86203d1d98d13c23c1287f1799acf",
+      "python_bindings/inflation.cc": "160f8629d4e515d9bd2d554a9b897096cb94d60a0ea2c27f6d077b2b8bf115a3",
+      "python_bindings/mesh_utilities.cc": "a29664cb874414fff16805fa2117bbccfab494a8e0891ce9b91f2028f6b9e0e3",
+      "python_bindings/metric_fit.cc": "e3fe16079f9484ca088f662c1d9997e1805e866a191781af709aee998c6ba4ce",
+      "python_bindings/parametrization.cc": "4ab77919242e30e8a9df4ab878dc57682469cce29b1a434b3f610cf801fa3929",
+      "python_bindings/wall_generation.cc": "74a680484bba6816c6962a5f86e90d844df58f4ffd9c7129152bea1f7bc06e59",
+      "subdivide_triangle.hh": "0abc499c39697341705248482071277d07bd2d079d240aa0022b2916aea42128"
+    },
+    "native_libraries": {
+      "3rdparty/MeshFEM/python/_benchmark.cpython-310-darwin.so": "2a9d56f50892563002f15c2255e91a5a0250eabdbad3e341cc8eb00d766a1c29",
+      "3rdparty/MeshFEM/python/_parallelism.cpython-310-darwin.so": "7377f84e913368cf414bf17b5afd0a6ea92da61c7cbbdf162d50c93ceddbc771",
+      "3rdparty/MeshFEM/python/curvature.cpython-310-darwin.so": "f7ba624420266c3cca003e36c50f4faf4d69bb7f092dbffbfeeccde3dc5848a7",
+      "3rdparty/MeshFEM/python/differential_operators.cpython-310-darwin.so": "8b56f91b038d1f99329ab447a177b69f7f1d82be533d397ccd1e7d109340721b",
+      "3rdparty/MeshFEM/python/field_sampler.cpython-310-darwin.so": "03721b93dcbaf4c352681994d21dbe2f92333cc9f6301b3dac9d173c6146feef",
+      "3rdparty/MeshFEM/python/filters.cpython-310-darwin.so": "c37b9591b2ae18bdc6371947a765e92f79ae3ddb6a34b93f1f9b9f83113214cd",
+      "3rdparty/MeshFEM/python/mesh.cpython-310-darwin.so": "e60d9c58ffa4edb31752e5da68b39feb8b00d8794d8d72695c0bd2c7f496f015",
+      "3rdparty/MeshFEM/python/parametrization.cpython-310-darwin.so": "a45cdcdcd1d1a725f72817c75d32958ec4fb72d1503de5c57cad7ff15e076151",
+      "3rdparty/MeshFEM/python/periodic_homogenization.cpython-310-darwin.so": "bdf9e2dac270fa9b9a38c181d79230f734375e2335a10858daba57a87d4670ed",
+      "3rdparty/MeshFEM/python/py_newton_optimizer.cpython-310-darwin.so": "c2b7f0109f05ef94d4fd0653e19a9e096164cffd07706711178bfa02f81ecbdc",
+      "3rdparty/MeshFEM/python/sparse_matrices.cpython-310-darwin.so": "b197c0898f2fc66fdeb9a266c9cef61d5603953520e7a429725dd9403543fc4d",
+      "3rdparty/MeshFEM/python/tensors.cpython-310-darwin.so": "bf23d9ca8038d66dc8b3328aeb7aaba44c915f693c541eee54d9bc9a507bd153",
+      "3rdparty/MeshFEM/python/triangulation.cpython-310-darwin.so": "20d6e4ad3ef791e4501d21bd6d25f88353de86d8332d65eb6b827f955c1d9c8c",
+      "python/inflatables_parametrization.cpython-310-darwin.so": "eedb6733c85294127c0a4597ccb72060f486f00d132c8b0943e5420357c28c41",
+      "python/inflation.cpython-310-darwin.so": "30ff68822d65dee4c4b65e926b46a725d7c10971208561d1fe3b4243de61f224",
+      "python/mesh_utilities.cpython-310-darwin.so": "ed64913db072a37103d3db9f64f7d0c170e007bccdb04a521838236ab8eaaaa3",
+      "python/metric_fit.cpython-310-darwin.so": "478091f46bc52266745ff2cce1880fb83e984d1eb1decd295d951b63326fae9a",
+      "python/wall_generation.cpython-310-darwin.so": "ace22c41d76fbbda6e78b69e04bb4016d89079e63c9f26f7ac5559ceda56d573"
+    },
+    "python": {
+      "version": "3.10.20 (main, May 10 2026, 19:20:50) [Clang 22.1.3 ]",
+      "implementation": "CPython",
+      "executable_sha256": "53815ef772c33a6e786b9702089e7f89bfbc5d43e1759daef3aafeb798a185bd"
+    },
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "shapely": "2.1.2",
+      "matplotlib": "3.10.9",
+      "ipywidgets": "7.7.2",
+      "pythreejs": "2.3.0",
+      "jupyterlab": "3.3.4"
+    },
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "thread_settings": {
+      "MESHFEM_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": null,
+      "PYTHONPATH": "python:3rdparty/MeshFEM/python",
+      "DYLD_LIBRARY_PATH": null,
+      "DYLD_FALLBACK_LIBRARY_PATH": null,
+      "LD_LIBRARY_PATH": null
+    },
+    "linked_dependencies": {
+      "@rpath/libMeshFEM.dylib": {
+        "load_command": "@rpath/libMeshFEM.dylib (compatibility version 0.0.0, current version 0.0.0)",
+        "sha256": null
+      },
+      "/opt/homebrew/opt/suite-sparse/lib/libumfpack.6.dylib": {
+        "load_command": "/opt/homebrew/opt/suite-sparse/lib/libumfpack.6.dylib (compatibility version 6.0.0, current version 6.3.7)",
+        "sha256": "3f36d9203a7b2cf542b6eaf6a141d880eac181eaab5dad2e8714c48eae98eac9"
+      },
+      "/opt/homebrew/opt/suite-sparse/lib/libcholmod.5.dylib": {
+        "load_command": "/opt/homebrew/opt/suite-sparse/lib/libcholmod.5.dylib (compatibility version 5.0.0, current version 5.3.4)",
+        "sha256": "e663fa8c8bfab1427dc80135552fd187ea20b04241c44619c453200fe24d81e3"
+      },
+      "/opt/homebrew/opt/suite-sparse/lib/libcolamd.3.dylib": {
+        "load_command": "/opt/homebrew/opt/suite-sparse/lib/libcolamd.3.dylib (compatibility version 3.0.0, current version 3.3.5)",
+        "sha256": "7b392db66aaca699a2f8e1f4b17bb38cec6ae5aabdbaa71d4ac7dd43868057a1"
+      },
+      "/opt/homebrew/opt/suite-sparse/lib/libamd.3.dylib": {
+        "load_command": "/opt/homebrew/opt/suite-sparse/lib/libamd.3.dylib (compatibility version 3.0.0, current version 3.3.4)",
+        "sha256": "320a2338ef3e4409b2690b12c55ca577263951514a317060e710d1615fcf7848"
+      },
+      "/opt/homebrew/opt/suite-sparse/lib/libcamd.3.dylib": {
+        "load_command": "/opt/homebrew/opt/suite-sparse/lib/libcamd.3.dylib (compatibility version 3.0.0, current version 3.3.5)",
+        "sha256": "264053ec0e6a9d27fc2b7f10e88a8fd5c9d84de903eedc0739cc53236e770e3a"
+      },
+      "/opt/homebrew/opt/suite-sparse/lib/libccolamd.3.dylib": {
+        "load_command": "/opt/homebrew/opt/suite-sparse/lib/libccolamd.3.dylib (compatibility version 3.0.0, current version 3.3.5)",
+        "sha256": "105f6ee5eeb4e9fca26fd01acc3ecb12e7c1fb0b13ad8b06e7040d9086b3caaa"
+      },
+      "/opt/homebrew/opt/boost/lib/libboost_filesystem.dylib": {
+        "load_command": "/opt/homebrew/opt/boost/lib/libboost_filesystem.dylib (compatibility version 0.0.0, current version 0.0.0)",
+        "sha256": "8b84e58d6bf5d392dda7f1a0aa82897f1e9dfa8ecd4cc1ee28d8c902f8beb1f8"
+      },
+      "/opt/homebrew/opt/boost/lib/libboost_atomic.dylib": {
+        "load_command": "/opt/homebrew/opt/boost/lib/libboost_atomic.dylib (compatibility version 0.0.0, current version 0.0.0)",
+        "sha256": "cfebd538cf150cd809a5778f0e716b60288b439970e2f23f58e2b71d7c85c22a"
+      },
+      "/opt/homebrew/opt/boost/lib/libboost_program_options.dylib": {
+        "load_command": "/opt/homebrew/opt/boost/lib/libboost_program_options.dylib (compatibility version 0.0.0, current version 0.0.0)",
+        "sha256": "c2f98e5965a1a3bcc92520de1679c8ab495fd1cd360195f9a75a84ff9d5493ff"
+      },
+      "/opt/homebrew/opt/boost/lib/libboost_container.dylib": {
+        "load_command": "/opt/homebrew/opt/boost/lib/libboost_container.dylib (compatibility version 0.0.0, current version 0.0.0)",
+        "sha256": "2cd3d6fb76c505ab73aca4942b926dce6cc7b6c1b4deb152c0c7a81d59a066d5"
+      },
+      "@rpath/libtbbmalloc.dylib": {
+        "load_command": "@rpath/libtbbmalloc.dylib (compatibility version 0.0.0, current version 0.0.0)",
+        "sha256": null
+      },
+      "@rpath/libtbb.dylib": {
+        "load_command": "@rpath/libtbb.dylib (compatibility version 0.0.0, current version 0.0.0)",
+        "sha256": null
+      },
+      "/usr/lib/libc++.1.dylib": {
+        "load_command": "/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)",
+        "sha256": null
+      },
+      "/usr/lib/libSystem.B.dylib": {
+        "load_command": "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)",
+        "sha256": null
+      }
+    }
+  },
+  "fingerprint": "2ec03e46e9b16bdd7713cdd0ecc09fe8f93440a4c2f379645858d656ad5dee7f"
+}

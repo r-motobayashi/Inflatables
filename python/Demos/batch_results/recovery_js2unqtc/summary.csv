@@ -1,0 +1,2 @@
+part_id,status,completed,stage,convergence,evaluation_valid,fabrication,saved_state_verification,unit,forward_rms,forward_p95,forward_sample_max,reverse_rms,target_area,output_dir,error
+positive,interrupted,False,fabrication,unknown,True,failed,failed,design_unit,2.6353224394262456,5.486029296104923,7.665691971410456,2.6125020997530464,94338.572213014,/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/recovery_js2unqtc/part_000,

@@ -1,0 +1,1376 @@
+{
+  "schema_version": 1,
+  "version": "plane_catalog_binary64_v1",
+  "candidates": [
+    {
+      "schema_version": 1,
+      "candidate_id": "cut_1eb2e17e669a5528d0aa",
+      "full_hash": "1eb2e17e669a5528d0aa9c12ce778ad3a69511e811090da32afcdd8af051039e",
+      "label": "grid_n001_r002",
+      "kind": "plane",
+      "source": "grid",
+      "canonical_plane": {
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset_over_L": 0.08660254037844388,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x0.0p+0"
+        ],
+        "offset_over_L": "0x1.62b9586ad0a23p-4"
+      },
+      "plane": {
+        "point": [
+          0.0,
+          0.30000000000000004,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "normalized_normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "input_point": [
+          0.0,
+          0.30000000000000004,
+          0.0
+        ],
+        "input_normal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "point": [
+        0.0,
+        0.30000000000000004,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "grid_n001_r002",
+          "point": [
+            0.0,
+            0.30000000000000004,
+            0.0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "source": "grid",
+          "normal_index": 1,
+          "fraction_index": 2,
+          "position_fraction": 0.65,
+          "candidate_id": "cut_1eb2e17e669a5528d0aa",
+          "input_point": [
+            0.0,
+            0.30000000000000004,
+            0.0
+          ],
+          "input_normal": [
+            0,
+            1,
+            0
+          ],
+          "normalized_input_normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": 0.65,
+      "normal_index": 1,
+      "catalog_index": 0
+    },
+    {
+      "schema_version": 1,
+      "candidate_id": "cut_3b534255d1ebc4bcf44f",
+      "full_hash": "3b534255d1ebc4bcf44fc4322927e9cee20f33d8575453b03bc87e20b0edfc1a",
+      "label": "grid_n000_r001",
+      "kind": "plane",
+      "source": "grid",
+      "canonical_plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset_over_L": 0.0,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "offset_over_L": "0x0.0p+0"
+      },
+      "plane": {
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "normalized_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "input_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "input_normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      "point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "grid_n000_r001",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "source": "grid",
+          "normal_index": 0,
+          "fraction_index": 1,
+          "position_fraction": 0.5,
+          "candidate_id": "cut_3b534255d1ebc4bcf44f",
+          "input_point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "input_normal": [
+            1,
+            0,
+            0
+          ],
+          "normalized_input_normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": 0.5,
+      "normal_index": 0,
+      "catalog_index": 1
+    },
+    {
+      "schema_version": 1,
+      "candidate_id": "cut_4d52d721391e652fecf9",
+      "full_hash": "4d52d721391e652fecf98e26b0897362ec96e0123beb5ab6ccef9ac56a449abf",
+      "label": "grid_n001_r000",
+      "kind": "plane",
+      "source": "grid",
+      "canonical_plane": {
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset_over_L": -0.08660254037844388,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x0.0p+0"
+        ],
+        "offset_over_L": "-0x1.62b9586ad0a23p-4"
+      },
+      "plane": {
+        "point": [
+          0.0,
+          -0.30000000000000004,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "normalized_normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "input_point": [
+          0.0,
+          -0.30000000000000004,
+          0.0
+        ],
+        "input_normal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "point": [
+        0.0,
+        -0.30000000000000004,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "grid_n001_r000",
+          "point": [
+            0.0,
+            -0.30000000000000004,
+            0.0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "source": "grid",
+          "normal_index": 1,
+          "fraction_index": 0,
+          "position_fraction": 0.35,
+          "candidate_id": "cut_4d52d721391e652fecf9",
+          "input_point": [
+            0.0,
+            -0.30000000000000004,
+            0.0
+          ],
+          "input_normal": [
+            0,
+            1,
+            0
+          ],
+          "normalized_input_normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": 0.35,
+      "normal_index": 1,
+      "catalog_index": 2
+    },
+    {
+      "schema_version": 1,
+      "candidate_id": "cut_56930cad6358bbf16d04",
+      "full_hash": "56930cad6358bbf16d0499e38902f387a221d00d80c3612638ffa80e7d1f1e7c",
+      "label": "z_manual",
+      "kind": "plane",
+      "source": "explicit",
+      "canonical_plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset_over_L": 0.0,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "offset_over_L": "0x0.0p+0"
+      },
+      "plane": {
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normalized_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "input_point": [
+          0,
+          0,
+          0
+        ],
+        "input_normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "z_manual",
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "source": "explicit",
+          "candidate_id": "cut_56930cad6358bbf16d04",
+          "input_point": [
+            0,
+            0,
+            0
+          ],
+          "input_normal": [
+            0,
+            0,
+            1
+          ],
+          "normalized_input_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        },
+        {
+          "label": "grid_n002_r001",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "source": "grid",
+          "normal_index": 2,
+          "fraction_index": 1,
+          "position_fraction": 0.5,
+          "candidate_id": "cut_56930cad6358bbf16d04",
+          "input_point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "input_normal": [
+            0,
+            0,
+            1
+          ],
+          "normalized_input_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": null,
+      "normal_index": null,
+      "catalog_index": 3
+    },
+    {
+      "schema_version": 1,
+      "candidate_id": "cut_754ac0548f218bdc1dc2",
+      "full_hash": "754ac0548f218bdc1dc2b9c04959c70b0073f7f2bd06384b884d018e4fe5e29b",
+      "label": "grid_n002_r000",
+      "kind": "plane",
+      "source": "grid",
+      "canonical_plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset_over_L": -0.08660254037844388,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "offset_over_L": "-0x1.62b9586ad0a23p-4"
+      },
+      "plane": {
+        "point": [
+          0.0,
+          0.0,
+          -0.30000000000000004
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normalized_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "input_point": [
+          0.0,
+          0.0,
+          -0.30000000000000004
+        ],
+        "input_normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "point": [
+        0.0,
+        0.0,
+        -0.30000000000000004
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "grid_n002_r000",
+          "point": [
+            0.0,
+            0.0,
+            -0.30000000000000004
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "source": "grid",
+          "normal_index": 2,
+          "fraction_index": 0,
+          "position_fraction": 0.35,
+          "candidate_id": "cut_754ac0548f218bdc1dc2",
+          "input_point": [
+            0.0,
+            0.0,
+            -0.30000000000000004
+          ],
+          "input_normal": [
+            0,
+            0,
+            1
+          ],
+          "normalized_input_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": 0.35,
+      "normal_index": 2,
+      "catalog_index": 4
+    },
+    {
+      "schema_version": 1,
+      "candidate_id": "cut_79f8fe1a5f1d732f2f70",
+      "full_hash": "79f8fe1a5f1d732f2f704640e9440bf77478c2cac9f9f3ca7b677ae060cf15c6",
+      "label": "grid_n001_r001",
+      "kind": "plane",
+      "source": "grid",
+      "canonical_plane": {
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset_over_L": 0.0,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0",
+          "0x0.0p+0"
+        ],
+        "offset_over_L": "0x0.0p+0"
+      },
+      "plane": {
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "normalized_normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "input_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "input_normal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "grid_n001_r001",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "source": "grid",
+          "normal_index": 1,
+          "fraction_index": 1,
+          "position_fraction": 0.5,
+          "candidate_id": "cut_79f8fe1a5f1d732f2f70",
+          "input_point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "input_normal": [
+            0,
+            1,
+            0
+          ],
+          "normalized_input_normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": 0.5,
+      "normal_index": 1,
+      "catalog_index": 5
+    },
+    {
+      "schema_version": 1,
+      "candidate_id": "cut_9e194aa043ab5c12e655",
+      "full_hash": "9e194aa043ab5c12e6553da02dfbd3d87ed87e9216c2de743d9842581f2f4e35",
+      "label": "grid_n000_r000",
+      "kind": "plane",
+      "source": "grid",
+      "canonical_plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset_over_L": -0.08660254037844388,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "offset_over_L": "-0x1.62b9586ad0a23p-4"
+      },
+      "plane": {
+        "point": [
+          -0.30000000000000004,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "normalized_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "input_point": [
+          -0.30000000000000004,
+          0.0,
+          0.0
+        ],
+        "input_normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      "point": [
+        -0.30000000000000004,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "grid_n000_r000",
+          "point": [
+            -0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "source": "grid",
+          "normal_index": 0,
+          "fraction_index": 0,
+          "position_fraction": 0.35,
+          "candidate_id": "cut_9e194aa043ab5c12e655",
+          "input_point": [
+            -0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "input_normal": [
+            1,
+            0,
+            0
+          ],
+          "normalized_input_normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": 0.35,
+      "normal_index": 0,
+      "catalog_index": 6
+    },
+    {
+      "schema_version": 1,
+      "candidate_id": "cut_baa270a282ea0befae6f",
+      "full_hash": "baa270a282ea0befae6f38af9f799cf61bb4063ce6f8c2765f41fb28d77e9598",
+      "label": "grid_n000_r002",
+      "kind": "plane",
+      "source": "grid",
+      "canonical_plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset_over_L": 0.08660254037844388,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "offset_over_L": "0x1.62b9586ad0a23p-4"
+      },
+      "plane": {
+        "point": [
+          0.30000000000000004,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "normalized_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "input_point": [
+          0.30000000000000004,
+          0.0,
+          0.0
+        ],
+        "input_normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      "point": [
+        0.30000000000000004,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "grid_n000_r002",
+          "point": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "source": "grid",
+          "normal_index": 0,
+          "fraction_index": 2,
+          "position_fraction": 0.65,
+          "candidate_id": "cut_baa270a282ea0befae6f",
+          "input_point": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "input_normal": [
+            1,
+            0,
+            0
+          ],
+          "normalized_input_normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": 0.65,
+      "normal_index": 0,
+      "catalog_index": 7
+    },
+    {
+      "schema_version": 1,
+      "candidate_id": "cut_f5da823403acdb0df962",
+      "full_hash": "f5da823403acdb0df9629e6426d70c5b5d65b12f176702a1482d6b72d758b11d",
+      "label": "grid_n002_r002",
+      "kind": "plane",
+      "source": "grid",
+      "canonical_plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset_over_L": 0.08660254037844388,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        "offset_over_L": "0x1.62b9586ad0a23p-4"
+      },
+      "plane": {
+        "point": [
+          0.0,
+          0.0,
+          0.30000000000000004
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normalized_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "input_point": [
+          0.0,
+          0.0,
+          0.30000000000000004
+        ],
+        "input_normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "point": [
+        0.0,
+        0.0,
+        0.30000000000000004
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "grid_n002_r002",
+          "point": [
+            0.0,
+            0.0,
+            0.30000000000000004
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "source": "grid",
+          "normal_index": 2,
+          "fraction_index": 2,
+          "position_fraction": 0.65,
+          "candidate_id": "cut_f5da823403acdb0df962",
+          "input_point": [
+            0.0,
+            0.0,
+            0.30000000000000004
+          ],
+          "input_normal": [
+            0,
+            0,
+            1
+          ],
+          "normalized_input_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": 0.65,
+      "normal_index": 2,
+      "catalog_index": 8
+    }
+  ],
+  "aliases": [
+    {
+      "label": "z_manual",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "explicit",
+      "candidate_id": "cut_56930cad6358bbf16d04",
+      "input_point": [
+        0,
+        0,
+        0
+      ],
+      "input_normal": [
+        0,
+        0,
+        1
+      ],
+      "normalized_input_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "grid_n000_r000",
+      "point": [
+        -0.30000000000000004,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "source": "grid",
+      "normal_index": 0,
+      "fraction_index": 0,
+      "position_fraction": 0.35,
+      "candidate_id": "cut_9e194aa043ab5c12e655",
+      "input_point": [
+        -0.30000000000000004,
+        0.0,
+        0.0
+      ],
+      "input_normal": [
+        1,
+        0,
+        0
+      ],
+      "normalized_input_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "grid_n000_r001",
+      "point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "source": "grid",
+      "normal_index": 0,
+      "fraction_index": 1,
+      "position_fraction": 0.5,
+      "candidate_id": "cut_3b534255d1ebc4bcf44f",
+      "input_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input_normal": [
+        1,
+        0,
+        0
+      ],
+      "normalized_input_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "grid_n000_r002",
+      "point": [
+        0.30000000000000004,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "source": "grid",
+      "normal_index": 0,
+      "fraction_index": 2,
+      "position_fraction": 0.65,
+      "candidate_id": "cut_baa270a282ea0befae6f",
+      "input_point": [
+        0.30000000000000004,
+        0.0,
+        0.0
+      ],
+      "input_normal": [
+        1,
+        0,
+        0
+      ],
+      "normalized_input_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "grid_n001_r000",
+      "point": [
+        0.0,
+        -0.30000000000000004,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "source": "grid",
+      "normal_index": 1,
+      "fraction_index": 0,
+      "position_fraction": 0.35,
+      "candidate_id": "cut_4d52d721391e652fecf9",
+      "input_point": [
+        0.0,
+        -0.30000000000000004,
+        0.0
+      ],
+      "input_normal": [
+        0,
+        1,
+        0
+      ],
+      "normalized_input_normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "grid_n001_r001",
+      "point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "source": "grid",
+      "normal_index": 1,
+      "fraction_index": 1,
+      "position_fraction": 0.5,
+      "candidate_id": "cut_79f8fe1a5f1d732f2f70",
+      "input_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input_normal": [
+        0,
+        1,
+        0
+      ],
+      "normalized_input_normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "grid_n001_r002",
+      "point": [
+        0.0,
+        0.30000000000000004,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "source": "grid",
+      "normal_index": 1,
+      "fraction_index": 2,
+      "position_fraction": 0.65,
+      "candidate_id": "cut_1eb2e17e669a5528d0aa",
+      "input_point": [
+        0.0,
+        0.30000000000000004,
+        0.0
+      ],
+      "input_normal": [
+        0,
+        1,
+        0
+      ],
+      "normalized_input_normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "grid_n002_r000",
+      "point": [
+        0.0,
+        0.0,
+        -0.30000000000000004
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "grid",
+      "normal_index": 2,
+      "fraction_index": 0,
+      "position_fraction": 0.35,
+      "candidate_id": "cut_754ac0548f218bdc1dc2",
+      "input_point": [
+        0.0,
+        0.0,
+        -0.30000000000000004
+      ],
+      "input_normal": [
+        0,
+        0,
+        1
+      ],
+      "normalized_input_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "grid_n002_r001",
+      "point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "grid",
+      "normal_index": 2,
+      "fraction_index": 1,
+      "position_fraction": 0.5,
+      "candidate_id": "cut_56930cad6358bbf16d04",
+      "input_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input_normal": [
+        0,
+        0,
+        1
+      ],
+      "normalized_input_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "grid_n002_r002",
+      "point": [
+        0.0,
+        0.0,
+        0.30000000000000004
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "grid",
+      "normal_index": 2,
+      "fraction_index": 2,
+      "position_fraction": 0.65,
+      "candidate_id": "cut_f5da823403acdb0df962",
+      "input_point": [
+        0.0,
+        0.0,
+        0.30000000000000004
+      ],
+      "input_normal": [
+        0,
+        0,
+        1
+      ],
+      "normalized_input_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    }
+  ],
+  "diagnostics": [],
+  "input_manifest": {
+    "schema_version": 1,
+    "original_mesh": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/examples/full_sphere.msh2",
+    "mesh_sha256": "ac1d72bdbaea69e6e315f863f418ebbe09a2897f109c6f3f5226976bd698c066",
+    "geometry_hash": "3019d34dd1f4cacce72d865f6dbce90bf36a6749ed571654a8a91277b0a4714b",
+    "referenced_geometry_hash": "3019d34dd1f4cacce72d865f6dbce90bf36a6749ed571654a8a91277b0a4714b",
+    "vertex_count": 10242,
+    "face_count": 20480,
+    "referenced_vertex_count": 10242,
+    "unused_vertex_count": 0,
+    "bbox_min": [
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "bbox_max": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bbox_policy": "A and L use referenced vertices/faces; prototype normalization retains existing all-vertex bbox rule",
+    "A_input": 12.562590942297032,
+    "A_design": 180901.30956907728,
+    "L_input": 3.4641016151377544,
+    "L_design": 415.6921938165305,
+    "input_unit": "unspecified",
+    "distance_unit": "design_unit",
+    "common_transform": {
+      "mode": "prototype",
+      "scale": 120.0,
+      "translation": [
+        -0.0,
+        -0.0,
+        120.0
+      ],
+      "formula": "x_design_input = scale * x_file + translation",
+      "input_unit": "unspecified",
+      "distance_unit": "design_unit",
+      "normalization_source": {
+        "path": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/examples/full_sphere.msh2",
+        "sha256": "ac1d72bdbaea69e6e315f863f418ebbe09a2897f109c6f3f5226976bd698c066",
+        "object_scale": 240.0,
+        "place_atop_floor": true
+      }
+    },
+    "epsilon": 3.4641016151377544e-09,
+    "validation": {
+      "manifold": true,
+      "orientation_consistent": true,
+      "boundary_edge_count": 0,
+      "self_intersection": "not_performed",
+      "global_uv_overlap": "not_performed"
+    }
+  },
+  "unique_candidate_count": 9,
+  "specified_plane_count": 10
+}

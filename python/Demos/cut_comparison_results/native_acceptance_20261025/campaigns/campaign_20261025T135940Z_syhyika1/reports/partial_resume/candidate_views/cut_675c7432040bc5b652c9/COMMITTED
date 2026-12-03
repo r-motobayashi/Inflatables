@@ -1,0 +1,11 @@
+{
+  "files": {
+    "config.json": "8fe974f0a7f324b0242b0b1e019dc7062e3baa28ab02eb39fbe6c29721e3e3ae",
+    "part_000/input_info.json": "9b337724a54a52746ee6f5dcbb9e3dc4f49308da9e9674b10372ebefecff3838",
+    "part_000/status.json": "a09755bd84ae5756b464c63f0d445a04e34388698041483c8ab58e6da5a7cb4f",
+    "source_manifest.json": "0157c6ad1b1a70844bac7e78eedc4cb006dcf08056e8368e7a2a44a6a1dd03f4",
+    "summary.json": "aca7a745b2af3bf88cf5476b1f6cf0b3bcab811d3bee77dc2dd93c2c17c17122"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "0157c6ad1b1a70844bac7e78eedc4cb006dcf08056e8368e7a2a44a6a1dd03f4"
+}

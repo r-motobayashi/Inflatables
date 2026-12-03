@@ -1,0 +1,478 @@
+{
+  "candidate_states": {
+    "saved_000": {
+      "candidate_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000",
+      "candidate_id": "saved_000",
+      "comparison_signature": {
+        "conditions_evidence": "captured_at_run_start",
+        "environment": "6e11ca016fc2848d4f48938ecf7cd0601080326d766d30be25e52600c3100dd5",
+        "numerical_profile": {
+          "coordinates": {
+            "distance_unit": "design_unit",
+            "input_unit": "unspecified",
+            "scale": 60.0,
+            "translation": [
+              -0.00020091211548445287,
+              -0.02090481733083127,
+              120.0
+            ]
+          },
+          "execution": {
+            "isolate_parts": true,
+            "part_timeout_seconds": null
+          },
+          "fail_fast": true,
+          "pipeline": {
+            "attraction_weight": 1e-05,
+            "compression_penalty_weight": 1e-06,
+            "design_max_iterations": 1000,
+            "design_passes": 2,
+            "diagnostic_channel_triangulation": false,
+            "final_attraction_weight": 1e-08,
+            "inflation_iterations_per_output": 10,
+            "inflation_niter": 2000,
+            "interior_weight": 0.05,
+            "local_global_alpha_max": 1.5707963267948966,
+            "local_global_alpha_min": 1.4,
+            "local_global_iterations": 1001,
+            "loop_subdivisions": 1,
+            "min_contour_length": 10.0,
+            "pressure": 0.025,
+            "rparam_niter": 2000,
+            "rparam_schedule": [
+              [
+                100,
+                10,
+                500
+              ],
+              [
+                10,
+                1,
+                250
+              ],
+              [
+                1,
+                0.1,
+                125
+              ],
+              [
+                0.1,
+                0.01,
+                62.5
+              ],
+              [
+                0.1,
+                0.01,
+                31.25
+              ]
+            ],
+            "stripe_frequency": 0.15,
+            "target_edge_spacing": 4.0,
+            "tri_area": 8.0,
+            "upsample_subdivisions": 1
+          }
+        },
+        "scope": "external_saved_runs_v1"
+      },
+      "conditions_evidence": "captured_at_run_start",
+      "cut": {
+        "status": "valid"
+      },
+      "epsilon": 4.897102457898172e-09,
+      "execution": {
+        "status": "saved_only"
+      },
+      "expected_part_ids": [
+        "positive",
+        "negative"
+      ],
+      "kind": "plane",
+      "label": "ellipsoide_cut_low",
+      "parts_manifest_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/preparation/parts_manifest.json",
+      "parts_manifest_sha256": "5158a7f167fc8497bbb8ef718873962d4f9a0daaa7bdfcc4b8af7d5cd4502053",
+      "plane": {
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "point": [
+          3.3485352580742145e-06,
+          0.0003484136221805212,
+          0
+        ]
+      },
+      "precheck": {
+        "status": "accepted"
+      },
+      "resolved_batch_config": {
+        "_base_dir": "/Users/ryosukemotobayashi/Inflatables/examples/ellipsoide_negative_remeshed",
+        "coordinates": {
+          "distance_unit": "design_unit",
+          "input_unit": "unspecified",
+          "mode": "prototype",
+          "object_scale": 240.0,
+          "place_atop_floor": true
+        },
+        "evaluation": {
+          "evaluate_input_target": true,
+          "sample_count": 10000,
+          "save_plot": true,
+          "seed": 20261022
+        },
+        "execution": {
+          "isolate_parts": true,
+          "part_timeout_seconds": null
+        },
+        "fabrication": {
+          "channel_margin": 6.9565217391304355,
+          "enabled": true,
+          "fuse_seam_width": 0.3,
+          "inlet_offset": 0.742,
+          "inlet_scale": 1.5,
+          "line_color": "#ff0000",
+          "num_tabs": 80,
+          "overlap": 0.0,
+          "scale_factor": 1.15,
+          "smart_outer_channel": false,
+          "tab_air_channel": false,
+          "tab_height": 8,
+          "tab_margin": 1.7391304347826089,
+          "tab_offset": 0.0075,
+          "tab_width": 5
+        },
+        "fail_fast": true,
+        "metadata_path": "/Users/ryosukemotobayashi/Inflatables/examples/ellipsoide_cut 2/cut_metadata.json",
+        "original_mesh": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261109T023111Z_faiec62r/comparison_inputs/original.msh",
+        "output_root": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results",
+        "parts": [],
+        "pipeline": {
+          "attraction_weight": 1e-05,
+          "compression_penalty_weight": 1e-06,
+          "design_max_iterations": 1000,
+          "design_passes": 2,
+          "diagnostic_channel_triangulation": false,
+          "display": false,
+          "final_attraction_weight": 1e-08,
+          "inflation_iterations_per_output": 10,
+          "inflation_niter": 2000,
+          "interior_weight": 0.05,
+          "local_global_alpha_max": 1.5707963267948966,
+          "local_global_alpha_min": 1.4,
+          "local_global_iterations": 1001,
+          "loop_subdivisions": 1,
+          "min_contour_length": 10.0,
+          "pressure": 0.025,
+          "reload_timeout_seconds": 300,
+          "rparam_niter": 2000,
+          "rparam_schedule": [
+            [
+              100,
+              10,
+              500
+            ],
+            [
+              10,
+              1,
+              250
+            ],
+            [
+              1,
+              0.1,
+              125
+            ],
+            [
+              0.1,
+              0.01,
+              62.5
+            ],
+            [
+              0.1,
+              0.01,
+              31.25
+            ]
+          ],
+          "stripe_frequency": 0.15,
+          "target_edge_spacing": 4.0,
+          "tri_area": 8.0,
+          "upsample_subdivisions": 1,
+          "verify_saved_state": true
+        }
+      },
+      "scheduling": "imported",
+      "selected_parts": {
+        "negative": {
+          "part_id": "negative",
+          "record": {},
+          "reuse": "external_saved_run",
+          "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_001",
+          "source_hashes": {
+            "design_target.npz": "cca5fc4c281324340658790431cabdf8b348a7a25254d63d9335d665f02aec24",
+            "final_surface.npz": "a35dbaae973c11a3962033be364830ae191043c16b5cb70c06bec18e46ed71aa",
+            "input_info.json": "f23f24dd0c8346d5bb7abe7b81b1013c52d28fa2e87e2879f9e6b56ef5f25781",
+            "input_target.npz": "57f0d5bc43b6e37120893d2327e9fb0a959ac953c1ad0e6bb606c5d150c63836",
+            "pipeline_result.json": "6e0382784343ec160b6243bc6d002d8128f418990a49f63e6c06961eb6f34244",
+            "status.json": "912a31602c8a7bf10b2567eee96d9ff92e0c3194083e3f7fcfdfbb8f5de919e3"
+          }
+        },
+        "positive": {
+          "part_id": "positive",
+          "record": {},
+          "reuse": "external_saved_run",
+          "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/saved_parts/part_000",
+          "source_hashes": {
+            "design_target.npz": "1939511024fc51f9e85109987cb638ae6dd76b974f72e92d117b1ff720d38606",
+            "final_surface.npz": "fbbfc87342ae6a73c644e507f45ae299e9b339a6b8f16bc395bc34e95adcefb0",
+            "input_info.json": "e11ca52dab8227f3cac592f3c600179a8f151b621d625bf352c116fc03299272",
+            "input_target.npz": "813de9dabd713dedbea4c86e9b0f44ab9e1084d53efe0cee409fec4c75dbeeee",
+            "pipeline_result.json": "90609b6beaaab2ca01ab6be1154c0b31c5a7d8fbfb9e6f941041dfa8180a2709",
+            "status.json": "8c9355d4172c91ed334521cfd2a84d3ec9abb08fcc40860af7366f250c0dd783"
+          }
+        }
+      },
+      "source_run": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261109T023111Z_faiec62r",
+      "verified_conditions": true
+    },
+    "saved_001": {
+      "candidate_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_001",
+      "candidate_id": "saved_001",
+      "comparison_signature": {
+        "conditions_evidence": "captured_at_run_start",
+        "environment": "05fb0b7822b8a26d81f102c8bea716979e38ab076dba7334074fadd56769e379",
+        "numerical_profile": {
+          "coordinates": {
+            "distance_unit": "design_unit",
+            "input_unit": "unspecified",
+            "scale": 60.0,
+            "translation": [
+              -0.00020091211548445287,
+              -0.02090481733083127,
+              120.0
+            ]
+          },
+          "execution": {
+            "isolate_parts": true,
+            "part_timeout_seconds": null
+          },
+          "fail_fast": true,
+          "pipeline": {
+            "attraction_weight": 1e-05,
+            "compression_penalty_weight": 1e-06,
+            "design_max_iterations": 1000,
+            "design_passes": 2,
+            "diagnostic_channel_triangulation": false,
+            "final_attraction_weight": 1e-08,
+            "inflation_iterations_per_output": 10,
+            "inflation_niter": 2000,
+            "interior_weight": 0.05,
+            "local_global_alpha_max": 1.5707963267948966,
+            "local_global_alpha_min": 1.4,
+            "local_global_iterations": 1001,
+            "loop_subdivisions": 1,
+            "min_contour_length": 10.0,
+            "pressure": 0.025,
+            "rparam_niter": 2000,
+            "rparam_schedule": [
+              [
+                100,
+                10,
+                500
+              ],
+              [
+                10,
+                1,
+                250
+              ],
+              [
+                1,
+                0.1,
+                125
+              ],
+              [
+                0.1,
+                0.01,
+                62.5
+              ],
+              [
+                0.1,
+                0.01,
+                31.25
+              ]
+            ],
+            "stripe_frequency": 0.15,
+            "target_edge_spacing": 4.0,
+            "tri_area": 8.0,
+            "upsample_subdivisions": 1
+          }
+        },
+        "scope": "external_saved_runs_v1"
+      },
+      "conditions_evidence": "captured_at_run_start",
+      "cut": {
+        "status": "valid"
+      },
+      "epsilon": 4.897102457898172e-09,
+      "execution": {
+        "status": "saved_only"
+      },
+      "expected_part_ids": [
+        "positive",
+        "negative"
+      ],
+      "kind": "plane",
+      "label": "ellipsoide_cut_high",
+      "parts_manifest_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_001/preparation/parts_manifest.json",
+      "parts_manifest_sha256": "05ca71d7f3810b513946bc534035b2b0d96f8b42b8d4ce5dd67a748ea49c42ce",
+      "plane": {
+        "normal": [
+          6.123233995736766e-17,
+          0,
+          1
+        ],
+        "point": [
+          3.3485352580742145e-06,
+          0.0003484136221805212,
+          0
+        ]
+      },
+      "precheck": {
+        "status": "accepted"
+      },
+      "resolved_batch_config": {
+        "_base_dir": "/Users/ryosukemotobayashi/Inflatables/examples/ellipsoide_negative_remeshed",
+        "coordinates": {
+          "distance_unit": "design_unit",
+          "input_unit": "unspecified",
+          "mode": "prototype",
+          "object_scale": 240.0,
+          "place_atop_floor": true
+        },
+        "evaluation": {
+          "evaluate_input_target": true,
+          "sample_count": 10000,
+          "save_plot": true,
+          "seed": 20261022
+        },
+        "execution": {
+          "isolate_parts": true,
+          "part_timeout_seconds": null
+        },
+        "fabrication": {
+          "channel_margin": 6.9565217391304355,
+          "enabled": true,
+          "fuse_seam_width": 0.3,
+          "inlet_offset": 0.742,
+          "inlet_scale": 1.5,
+          "line_color": "#ff0000",
+          "num_tabs": 80,
+          "overlap": 0.0,
+          "scale_factor": 1.15,
+          "smart_outer_channel": false,
+          "tab_air_channel": false,
+          "tab_height": 8,
+          "tab_margin": 1.7391304347826089,
+          "tab_offset": 0.0075,
+          "tab_width": 5
+        },
+        "fail_fast": true,
+        "metadata_path": "/Users/ryosukemotobayashi/Inflatables/examples/ellipsoide_cut_high/cut_metadata.json",
+        "original_mesh": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261109T033454Z_0u65hg1q/comparison_inputs/original.msh",
+        "output_root": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results",
+        "parts": [],
+        "pipeline": {
+          "attraction_weight": 1e-05,
+          "compression_penalty_weight": 1e-06,
+          "design_max_iterations": 1000,
+          "design_passes": 2,
+          "diagnostic_channel_triangulation": false,
+          "display": false,
+          "final_attraction_weight": 1e-08,
+          "inflation_iterations_per_output": 10,
+          "inflation_niter": 2000,
+          "interior_weight": 0.05,
+          "local_global_alpha_max": 1.5707963267948966,
+          "local_global_alpha_min": 1.4,
+          "local_global_iterations": 1001,
+          "loop_subdivisions": 1,
+          "min_contour_length": 10.0,
+          "pressure": 0.025,
+          "reload_timeout_seconds": 300,
+          "rparam_niter": 2000,
+          "rparam_schedule": [
+            [
+              100,
+              10,
+              500
+            ],
+            [
+              10,
+              1,
+              250
+            ],
+            [
+              1,
+              0.1,
+              125
+            ],
+            [
+              0.1,
+              0.01,
+              62.5
+            ],
+            [
+              0.1,
+              0.01,
+              31.25
+            ]
+          ],
+          "stripe_frequency": 0.15,
+          "target_edge_spacing": 4.0,
+          "tri_area": 8.0,
+          "upsample_subdivisions": 1,
+          "verify_saved_state": true
+        }
+      },
+      "scheduling": "imported",
+      "selected_parts": {
+        "negative": {
+          "part_id": "negative",
+          "record": {},
+          "reuse": "external_saved_run",
+          "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_001/saved_parts/part_001",
+          "source_hashes": {
+            "design_target.npz": "713e1fea298393a396ee65a8d30e84e0db55db0d6720395bd6496f0ce63680e7",
+            "final_surface.npz": "80ce50b4f97b1841a3e770bb7b433ef11517811fae80bcca57ef1bde36d2426c",
+            "input_info.json": "d14ce7522d0dd83fb54ea0bef5a82299cffa33be8702e3dd84bdb73f309faf27",
+            "input_target.npz": "2164c41c791d6e4f75da5e68c124bd6c7f72225cfe89f2f8e8a95eefaa357ec1",
+            "pipeline_result.json": "571993df6bbde250ea84b679af05f437157b68dbc0a2f71189d6d4309b7d61db",
+            "status.json": "3b419a268c2079825bb52b8522b850a66b6422b024ccffdec35bf6e775bb9218"
+          }
+        },
+        "positive": {
+          "part_id": "positive",
+          "record": {},
+          "reuse": "external_saved_run",
+          "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_001/saved_parts/part_000",
+          "source_hashes": {
+            "design_target.npz": "c06039965e544da0b48bf0ddf23d3dc7cbc252e81b019ca6f5fda7e5600fa6f0",
+            "final_surface.npz": "bed9149366773dd258acb2861cee4b360b6865ea0c66684cc0d5fcb65afc952b",
+            "input_info.json": "9e57e533d5214920f434f0cf3396eb589308a252ea8673b47f47d3c985fa94e6",
+            "input_target.npz": "5e20bb9a25e2d9ca290d223b79bea0903d7e5ea8d2ad08d82358b86d7c43d27d",
+            "pipeline_result.json": "7c5029314116252e2b1f863aaa2a04f0dfd0877e6e9885790c509b58f5a8b4ec",
+            "status.json": "cfe55e8567c329f93f7b49ce9fe66272202c2c6ed4bb42a5d8100cf962d48489"
+          }
+        }
+      },
+      "source_run": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261109T033454Z_0u65hg1q",
+      "verified_conditions": true
+    }
+  },
+  "comparison_only": true,
+  "frozen_files": {
+    "campaign_config.json": "992b4b328ae9c3dc3f7fe2772719c8cf681caec1528366a133ad46dc72c41121",
+    "candidates.json": "680c89db5ec593e01337235d4b5362a5e5667b4e6ca96dfc7d5e4e9d6ee03bf9",
+    "environment.json": "d38a564059b491bc2582ef2ff440e75408341fac055f63847909b7f666a47252",
+    "input_manifest.json": "f9330c7fba4312ee62b235ca60590c9a1c3843e2a14023e2bfba8309734e1c73"
+  },
+  "schema_version": 1
+}

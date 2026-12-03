@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "run_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T033919Z_wwuj6w1z",
+  "updated_at": "2026-10-25T03:39:19.561120+00:00",
+  "part_count": 2,
+  "finished_part_count": 0,
+  "results": [
+    {
+      "part_id": "positive",
+      "status": "pending",
+      "metrics": null,
+      "unit": "design_unit",
+      "surface_kind": "mid_surface",
+      "target_area": null,
+      "input_target_area": 94368.00117786427
+    },
+    {
+      "part_id": "negative",
+      "status": "pending",
+      "metrics": null,
+      "unit": "design_unit",
+      "surface_kind": "mid_surface",
+      "target_area": null,
+      "input_target_area": 86533.30839121301
+    }
+  ],
+  "aggregate": {
+    "valid": false,
+    "groups": [],
+    "part_ids": [
+      "positive",
+      "negative"
+    ],
+    "missing_part_ids": [
+      "positive",
+      "negative"
+    ],
+    "forward_rms": null,
+    "reverse_rms": null
+  }
+}

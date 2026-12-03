@@ -1,0 +1,63 @@
+#!/bin/bash
+#PBS -N inflatables
+#PBS -q debug-c
+#PBS -l select=1
+#PBS -l walltime=00:10:00
+#PBS -j oe
+#PBS -S /bin/bash
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from the Inflatables directory}"
+job_id=${PBS_JOBID:?Submit with qsub}
+job_dir="$PWD/results-miyabi/jobs/$job_id"
+mkdir -p "$(dirname "$job_dir")"
+mkdir "$job_dir"
+printf 'Job log: %s/job.log\n' "$job_dir"
+exec > "$job_dir/job.log" 2>&1
+
+trap 'status=$?; printf "finished=%s exit_code=%s\n" "$(date -u +%FT%TZ)" "$status"' EXIT
+printf 'job=%s host=%s started=%s\n' "$job_id" "$(hostname)" "$(date -u +%FT%TZ)"
+
+python="$PWD/.venv/bin/python"
+if [[ ! -x $python ]]; then
+    printf 'Build the Miyabi environment first: %s\n' "$python" >&2
+    exit 2
+fi
+export PYTHONPATH="$PWD/python"
+export PYTHONUNBUFFERED=1 MPLBACKEND=Agg MPLCONFIGDIR="$job_dir/matplotlib"
+export MESHFEM_NUM_THREADS="${MIYABI_THREADS:-1}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir "$MPLCONFIGDIR"
+
+case "${MIYABI_TASK:-smoke}" in
+    smoke)
+        time "$python" tests/inverse_design_batch_native_smoke.py --output-root "$job_dir"
+        ;;
+    validate|batch)
+        config=${MIYABI_INPUT:?Set MIYABI_INPUT to an inverse design JSON file}
+        printf 'config=%s\n' "$config"
+        if [[ $MIYABI_TASK == validate ]]; then
+            "$python" python/inverse_design_batch.py "$config" --validate-only
+        else
+            time "$python" python/inverse_design_batch.py "$config"
+        fi
+        ;;
+    grid-plan|grid-prepare)
+        input=${MIYABI_INPUT:-experiments/plane_cut_grid_settings.example.json}
+        printf 'task=%s input=%s\n' "$MIYABI_TASK" "$input"
+        time "$python" hpc/miyabi/grid.py "${MIYABI_TASK#grid-}" "$input"
+        ;;
+    grid-run|grid-resume|grid-report)
+        input=${MIYABI_INPUT:?Set MIYABI_INPUT to the prepared experiment directory}
+        set -- "${MIYABI_TASK#grid-}" "$input"
+        if [[ $MIYABI_TASK != grid-report && -n ${MIYABI_STOP_AFTER:-} ]]; then
+            set -- "$@" --stop-after "$MIYABI_STOP_AFTER"
+        fi
+        printf 'task=%s input=%s\n' "$MIYABI_TASK" "$input"
+        time "$python" hpc/miyabi/grid.py "$@"
+        ;;
+    *)
+        printf 'Unknown task: %s\n' "$MIYABI_TASK" >&2
+        exit 2
+        ;;
+esac

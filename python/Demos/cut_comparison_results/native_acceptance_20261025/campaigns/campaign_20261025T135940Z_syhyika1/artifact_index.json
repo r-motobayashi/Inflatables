@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "layer": "cut",
+      "key": "6daee2389978bc0eb4dd290cca3d3b64d548d2952c6873e49cae5c8125388072",
+      "path": "candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000",
+      "manifest_sha256": "8895b0d7785d4f59869a355e4db26efb8caf48b85d9f11f41cd1a95e8ac6226d"
+    },
+    {
+      "layer": "cut",
+      "key": "af7730b0b5b745f4750fd68365dcc70de200cf0b5a394f449c8fcaaac17fbb37",
+      "path": "candidates/cut_fb17f2c2e9f04dfc3cbd/cuts/attempt_000",
+      "manifest_sha256": "dc64105306ec3a78031423970528ceb131e3d37a7890a1e80203656197306039"
+    },
+    {
+      "layer": "design",
+      "key": "f2c7936e657894a42119e5fbb17cd9f543a73ba6c7a1cbf7094eb00a234cfa5c",
+      "path": "candidates/cut_fb17f2c2e9f04dfc3cbd/design_artifacts/b4512a7c9f4a9b6f/artifact_7ak9kg7t",
+      "manifest_sha256": "690e46aee4e98c7644faf93f0fc05476ed3c964739ad12a17b2c707a59331dbc"
+    }
+  ]
+}

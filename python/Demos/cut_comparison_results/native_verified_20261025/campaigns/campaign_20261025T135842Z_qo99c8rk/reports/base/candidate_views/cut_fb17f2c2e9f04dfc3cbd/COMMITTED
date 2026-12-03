@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "13a1e7de784462e7788f56c7a46231b67ced3e763e31ba9e9274c6befc9ceeb7",
+    "part_000/design_target.npz": "4c205a7cca51f73d1a49c111e90940afeb30fd7dbd54b0c89286b4e96ed618c4",
+    "part_000/final_surface.npz": "6ad4c31a921b82e363c6a02eea9e6770c30476fa71483207c0ff7e939bedc87f",
+    "part_000/input_info.json": "888015a573ba2e848778ddd589cf28bc476926618531e1a1c13d500a9b86fb23",
+    "part_000/input_target.npz": "d50d66a5f2c6d1859d9d209c1e970af49fbbbf11593ae67b955c651172cef869",
+    "part_000/metrics.json": "7e295656ecd0b8e3e6e9100d3b701263a4f6849b32f76bf7ae8637028857b457",
+    "part_000/metrics_input_target.json": "808f71faa53af9de1587a502ed0ddcd1cfbc78289dabc3c8c2e78eda46877b7c",
+    "part_000/pipeline_result.json": "fcc7119a754041f72cd70cd10560ee9819109bd0a42e02886ee143fe6f5c3c40",
+    "part_000/status.json": "af218ce105abb8804e37075271ebdbc35962966054179c90bda2620a1f6f85b9",
+    "part_001/design_target.npz": "5bf44ba275cd6d9daed9983d572c99c8f8187ee8dc478a9cd6b8a3fba94e9cd1",
+    "part_001/final_surface.npz": "d531b08d9c5756fb440e8acf034fce132fe0ab69e5f7e7abf24278a0e43e36b5",
+    "part_001/input_info.json": "92b672f344eaa3884011204fdf727383b2a06866ea18a406eb08e85cbd503e7c",
+    "part_001/input_target.npz": "6ad2075e1f82542359c3c3c4412f5f1b0f9fb147813fb24bffe644cc68c42413",
+    "part_001/metrics.json": "1fd6cfccdd4e331c946b577b933777931a7ce48e842df395e91380b7ca820934",
+    "part_001/metrics_input_target.json": "6afecef8e005e3d09b32218f3564f13947c28287eac4eebabf7b9f2e7191c36b",
+    "part_001/pipeline_result.json": "d25af5b50517d21720be17297385ce095981cc37adc34da2ecf4731d115a7a66",
+    "part_001/status.json": "b5c25d9ab92c37c54e1c0559bd211e6a10bfa82b137a2c88b3f565573d36475c",
+    "source_manifest.json": "3f6557c44427d4d004fb78fd0a81c32dd8f78337b5c6735d7210cca93fc389a6",
+    "summary.json": "5d9c36e9b662b257483c5a4ff1a0207b34bfe077eaa35418bd42c1d40ba6fb17"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "3f6557c44427d4d004fb78fd0a81c32dd8f78337b5c6735d7210cca93fc389a6"
+}

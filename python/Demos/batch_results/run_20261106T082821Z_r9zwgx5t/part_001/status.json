@@ -1,0 +1,226 @@
+{
+  "part_id": "negative",
+  "output_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261106T082821Z_r9zwgx5t/part_001",
+  "completed": false,
+  "status": "failed",
+  "stage": "local_global",
+  "started_at": "2026-11-06T08:32:24.723853+00:00",
+  "convergence": {
+    "status": "unknown"
+  },
+  "evaluation_valid": false,
+  "fabrication": {
+    "status": "not_run"
+  },
+  "metrics": null,
+  "target_area": 38428.11800390788,
+  "input_target_area": 38551.11622217055,
+  "unit": "design_unit",
+  "surface_kind": "mid_surface",
+  "stages": [
+    {
+      "stage": "dependencies",
+      "at": "2026-11-06T08:32:24.766613+00:00",
+      "settings": {
+        "loop_subdivisions": 1,
+        "local_global_iterations": 1001,
+        "local_global_alpha_min": 1.4,
+        "local_global_alpha_max": 1.5707963267948966,
+        "rparam_niter": 2000,
+        "rparam_schedule": [
+          [
+            100,
+            10,
+            500
+          ],
+          [
+            10,
+            1,
+            250
+          ],
+          [
+            1,
+            0.1,
+            125
+          ],
+          [
+            0.1,
+            0.01,
+            62.5
+          ],
+          [
+            0.1,
+            0.01,
+            31.25
+          ]
+        ],
+        "upsample_subdivisions": 1,
+        "stripe_frequency": 0.15,
+        "target_edge_spacing": 4.0,
+        "min_contour_length": 10.0,
+        "tri_area": 8.0,
+        "pressure": 0.025,
+        "inflation_niter": 2000,
+        "inflation_iterations_per_output": 10,
+        "attraction_weight": 1e-05,
+        "final_attraction_weight": 1e-08,
+        "design_max_iterations": 1000,
+        "design_passes": 2,
+        "interior_weight": 0.05,
+        "compression_penalty_weight": 1e-06,
+        "display": false,
+        "verify_saved_state": true,
+        "reload_timeout_seconds": 300,
+        "diagnostic_channel_triangulation": false
+      }
+    },
+    {
+      "stage": "design_target",
+      "at": "2026-11-06T08:32:25.152631+00:00"
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.163848+00:00"
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.241167+00:00",
+      "iteration": 100,
+      "energy": 0.3471091396157657
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.283314+00:00",
+      "iteration": 200,
+      "energy": 0.22000697683442877
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.326357+00:00",
+      "iteration": 300,
+      "energy": 0.20108151857286596
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.368364+00:00",
+      "iteration": 400,
+      "energy": 0.1888320667163928
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.410105+00:00",
+      "iteration": 500,
+      "energy": 0.17794881047512007
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.437713+00:00",
+      "first_uv_flip": {
+        "phase": "local_global",
+        "iteration": 566,
+        "design_target_face_index": 5516,
+        "design_target_vertex_indices": [
+          615,
+          774,
+          2920
+        ],
+        "design_target_centroid_xyz": [
+          -2.5114014435097368e-05,
+          0.565397122155881,
+          239.90387288830837
+        ],
+        "triangle_uv": [
+          [
+            -0.4128656708283358,
+            -1.770996663387135
+          ],
+          [
+            -0.41285431950070495,
+            -1.7696387572949566
+          ],
+          [
+            -0.4012279997030601,
+            -0.38359808786375077
+          ]
+        ],
+        "signed_double_area_uv": -5.4048734427188994e-08,
+        "reference_orientation": 1,
+        "flipped_face_count": 1
+      }
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.446319+00:00",
+      "iteration": 600,
+      "energy": 0.17013645378731895
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.470870+00:00",
+      "iteration": 700,
+      "energy": 0.16360728944361064
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.495924+00:00",
+      "iteration": 800,
+      "energy": 0.1573699928514026
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.520463+00:00",
+      "iteration": 900,
+      "energy": 0.15049787175567605
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-11-06T08:32:25.564229+00:00",
+      "iteration": 1000,
+      "energy": 0.1427788973896308
+    }
+  ],
+  "first_uv_flip": {
+    "phase": "local_global",
+    "iteration": 566,
+    "design_target_face_index": 5516,
+    "design_target_vertex_indices": [
+      615,
+      774,
+      2920
+    ],
+    "design_target_centroid_xyz": [
+      -2.5114014435097368e-05,
+      0.565397122155881,
+      239.90387288830837
+    ],
+    "triangle_uv": [
+      [
+        -0.4128656708283358,
+        -1.770996663387135
+      ],
+      [
+        -0.41285431950070495,
+        -1.7696387572949566
+      ],
+      [
+        -0.4012279997030601,
+        -0.38359808786375077
+      ]
+    ],
+    "signed_double_area_uv": -5.4048734427188994e-08,
+    "reference_orientation": 1,
+    "flipped_face_count": 1
+  },
+  "exception": {
+    "type": "ValueError",
+    "message": "Invalid UV parameterization (degenerate or inverted triangles): {'finite': True, 'positive_triangles': 5531, 'negative_triangles': 1, 'degenerate_triangles': 0, 'mixed_orientation': True, 'signed_double_area': {'minimum': -6.476404133106388e-05, 'maximum': 34.234152745615646, 'count': 5532, 'finite': True}, 'global_overlap_check': 'not_performed', 'self_intersection_check': 'not_performed'}",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch.py\", line 271, in _run_one_part_in_process\n    pipeline_result = pipeline_runner(part, copy.deepcopy(config), part_dir, update_stage)\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py\", line 498, in run_pipeline\n    diagnostics[\"local_global_uv\"] = _uv_diagnostics(target_vertices, target_faces, lg.uv())\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py\", line 148, in _uv_diagnostics\n    raise ValueError(f\"Invalid UV parameterization (degenerate or inverted triangles): {result}\")\nValueError: Invalid UV parameterization (degenerate or inverted triangles): {'finite': True, 'positive_triangles': 5531, 'negative_triangles': 1, 'degenerate_triangles': 0, 'mixed_orientation': True, 'signed_double_area': {'minimum': -6.476404133106388e-05, 'maximum': 34.234152745615646, 'count': 5532, 'finite': True}, 'global_overlap_check': 'not_performed', 'self_intersection_check': 'not_performed'}\n"
+  },
+  "finished_at": "2026-11-06T08:32:25.631043+00:00",
+  "execution": {
+    "returncode": 0,
+    "signal": null,
+    "log_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261106T082821Z_r9zwgx5t/part_001/worker.log",
+    "isolation": "subprocess"
+  }
+}

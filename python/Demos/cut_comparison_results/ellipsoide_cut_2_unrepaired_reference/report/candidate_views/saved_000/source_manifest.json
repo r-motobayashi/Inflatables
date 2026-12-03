@@ -1,0 +1,93 @@
+{
+  "candidate_id": "saved_000",
+  "derived_visualization_bundle": true,
+  "evaluation_spec": {
+    "policy": "paired_S_input_mid_surface_bidirectional_area_rms_v1",
+    "sample_count": 10000,
+    "seed": 20261022,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "interpretation": "Copied saved geometry from selected immutable artifacts; no inverse design or equilibrium was run",
+  "schema_version": 1,
+  "sources": [
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/report/evaluations/saved_000/part_000",
+      "evaluation_key": "138acc3d82b9cbb29e52667ccee6dea0f4b7ed5c8271884db53216bd778e71bc",
+      "files": {
+        "design_target.npz": {
+          "sha256": "1939511024fc51f9e85109987cb638ae6dd76b974f72e92d117b1ff720d38606",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_000/design_target.npz"
+        },
+        "final_surface.npz": {
+          "sha256": "9369604f334df9433f965f6d16028c277dc5a16ddb7687ecceac6e910d5f3715",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_000/final_surface.npz"
+        },
+        "input_info.json": {
+          "sha256": "e11ca52dab8227f3cac592f3c600179a8f151b621d625bf352c116fc03299272",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_000/input_info.json"
+        },
+        "input_target.npz": {
+          "sha256": "309c0786996d6b89fa59227c645d296ebb8cb864aa881dc81c4dba9f1bcfad3f",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/preparation/part_000.npz"
+        },
+        "pipeline_result.json": {
+          "sha256": "d6ab25688ebb246626e01f0d8c2c58654fb086e9e3df57f7d5d9b162225aaad1",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_000/pipeline_result.json"
+        },
+        "solver_input_target.npz": {
+          "sha256": "813de9dabd713dedbea4c86e9b0f44ab9e1084d53efe0cee409fec4c75dbeeee",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_000/input_target.npz"
+        },
+        "status.json": {
+          "sha256": "9a176ecd7508b5cc7fff8b80d28633bac9f5444361244e2f0d3453ce4d1a36cd",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_000/status.json"
+        }
+      },
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "positive",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_000"
+    },
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/report/evaluations/saved_000/part_001",
+      "evaluation_key": "d92e37f3b2f2a6c66f29ad7ef01114b17c6dbbbfe8490e193d1c641f936d2082",
+      "files": {
+        "design_target.npz": {
+          "sha256": "cca5fc4c281324340658790431cabdf8b348a7a25254d63d9335d665f02aec24",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_001/design_target.npz"
+        },
+        "final_surface.npz": {
+          "sha256": "88961035b804d90853a26fb0db07b2ba85eec0cd7e638364a7baeec18314e595",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_001/final_surface.npz"
+        },
+        "input_info.json": {
+          "sha256": "f23f24dd0c8346d5bb7abe7b81b1013c52d28fa2e87e2879f9e6b56ef5f25781",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_001/input_info.json"
+        },
+        "input_target.npz": {
+          "sha256": "a32a569b01f5690c917f42974a0783b105ce8c1536ee8adb84b1e0a04177c97c",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/preparation/part_001.npz"
+        },
+        "pipeline_result.json": {
+          "sha256": "1cbb4fa121e0e29ece0bf4a95ef3fa46c6f822410585992587c9f78fc5a6649f",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_001/pipeline_result.json"
+        },
+        "solver_input_target.npz": {
+          "sha256": "57f0d5bc43b6e37120893d2327e9fb0a959ac953c1ad0e6bb606c5d150c63836",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_001/input_target.npz"
+        },
+        "status.json": {
+          "sha256": "74bda9febde49f1661f73610aa87c964ed2102d46e3c87acdfd90ff8946ad9c0",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_001/status.json"
+        }
+      },
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "negative",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/saved_parts/part_001"
+    }
+  ]
+}

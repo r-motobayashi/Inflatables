@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "campaign_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve",
+  "elapsed_seconds": 5.426192207960412,
+  "native_part_count": 4,
+  "resume_new_attempt_count": 0,
+  "evaluation_only_new_attempt_count": 0,
+  "rows": [
+    {
+      "label": "outside",
+      "K": 1,
+      "observed_eligible": false,
+      "verified_eligible": false,
+      "normalized_rms": null,
+      "optimization_quality": "unknown",
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "cut_no_effective_split",
+        "missing_or_ineligible_expected_parts",
+        "precheck_rejected"
+      ]
+    },
+    {
+      "label": "x_plus6",
+      "K": 2,
+      "observed_eligible": true,
+      "verified_eligible": false,
+      "normalized_rms": 0.009567504651219857,
+      "optimization_quality": "nonconverged",
+      "reasons": []
+    },
+    {
+      "label": "x_minus7",
+      "K": 2,
+      "observed_eligible": true,
+      "verified_eligible": false,
+      "normalized_rms": 0.010218602348457503,
+      "optimization_quality": "nonconverged",
+      "reasons": []
+    }
+  ],
+  "repeat_campaign": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135713Z_zxz0dhxi",
+  "repeat_absolute_normalized_rms_difference": {
+    "cut_d56ecd12cd0ae0633f86": 0.0,
+    "cut_fb17f2c2e9f04dfc3cbd": 0.0
+  },
+  "rng_note": "One thread and evaluation seed fixed. Native design RNG in fresh grandchildren is not promised deterministic."
+}

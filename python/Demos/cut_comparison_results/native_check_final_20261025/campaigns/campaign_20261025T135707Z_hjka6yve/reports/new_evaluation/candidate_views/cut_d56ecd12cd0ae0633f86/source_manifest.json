@@ -1,0 +1,85 @@
+{
+  "candidate_id": "cut_d56ecd12cd0ae0633f86",
+  "derived_visualization_bundle": true,
+  "evaluation_spec": {
+    "policy": "paired_S_input_mid_surface_bidirectional_area_rms_v1",
+    "sample_count": 140,
+    "seed": 123,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "interpretation": "Copied saved geometry from selected immutable artifacts; no inverse design or equilibrium was run",
+  "schema_version": 1,
+  "sources": [
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/reports/new_evaluation/evaluations/cut_d56ecd12cd0ae0633f86/part_000",
+      "evaluation_key": "beba037ee66a339c1887db40800b251991ef37067be17f3a881606075741ee23",
+      "files": {
+        "design_target.npz": {
+          "sha256": "fb788aeb3627631fd6ace29cb6c9a6791c1bb0beb944134544e9784cfc716c84",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/47befa08d8fed91a/artifact_yfafhtyw/design_target.npz"
+        },
+        "final_surface.npz": {
+          "sha256": "ca500670fae0319eb4f8b5efefec3c3a103e928943deb87d7aa1e88493a4795c",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/47befa08d8fed91a/artifact_yfafhtyw/final_surface.npz"
+        },
+        "input_info.json": {
+          "sha256": "f579e462edc9ee661cfbf4a7c71ebf0cc0483e1f819e3dbab920a81ba1d4428f",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/47befa08d8fed91a/artifact_yfafhtyw/input_info.json"
+        },
+        "input_target.npz": {
+          "sha256": "c2569d4f89f5b55a62aebc6a8931f9d1c0eedc63512d449b9dec1fef92dd4464",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/47befa08d8fed91a/artifact_yfafhtyw/input_target.npz"
+        },
+        "pipeline_result.json": {
+          "sha256": "03d1c9d8d738b07d73007c3c4754bf9ecfb8f19714a4ff9b3c551a085beb67e5",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/47befa08d8fed91a/artifact_yfafhtyw/pipeline_result.json"
+        },
+        "status.json": {
+          "sha256": "98353f78355215fb8d3b6b7559fdbfc54fced0d4a61950f58e15fe4a8bdc26d5",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/47befa08d8fed91a/artifact_yfafhtyw/status.json"
+        }
+      },
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "positive",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/47befa08d8fed91a/artifact_yfafhtyw"
+    },
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/reports/new_evaluation/evaluations/cut_d56ecd12cd0ae0633f86/part_001",
+      "evaluation_key": "ebe5f079dfe0bb6a61d0e093af2b83a4926af96e8752f1508afbfd7af1be400a",
+      "files": {
+        "design_target.npz": {
+          "sha256": "d33cd209a3a6414c58d6aa863799daf8a594185721e387a87821fca5dc8b8c51",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/b4512a7c9f4a9b6f/artifact_pa649tq2/design_target.npz"
+        },
+        "final_surface.npz": {
+          "sha256": "5e21293dcac98df92e7fe0f692ff98c8f40759f692b80e3c0277b96f5f9a05e8",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/b4512a7c9f4a9b6f/artifact_pa649tq2/final_surface.npz"
+        },
+        "input_info.json": {
+          "sha256": "210ca013e40a8f962b90f78bc7e2b218f52a0f1509d2940314f1b30f751353cd",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/b4512a7c9f4a9b6f/artifact_pa649tq2/input_info.json"
+        },
+        "input_target.npz": {
+          "sha256": "1753d75fda4fab1366e2fc4ecab3ea0428fed02f3ceb0dd2c2b347c31196d5d6",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/b4512a7c9f4a9b6f/artifact_pa649tq2/input_target.npz"
+        },
+        "pipeline_result.json": {
+          "sha256": "0566ad245a0ca6badb273cdcd0c3867f1726325dc36c8f319d2cdf084ac8294c",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/b4512a7c9f4a9b6f/artifact_pa649tq2/pipeline_result.json"
+        },
+        "status.json": {
+          "sha256": "ac63fda050cff3ecdf1c8d4661e112fafae28ed19c6e713811bd1b4a4776e8eb",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/b4512a7c9f4a9b6f/artifact_pa649tq2/status.json"
+        }
+      },
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "negative",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns/campaign_20261025T135707Z_hjka6yve/candidates/cut_d56ecd12cd0ae0633f86/design_artifacts/b4512a7c9f4a9b6f/artifact_pa649tq2"
+    }
+  ]
+}

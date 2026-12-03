@@ -1,0 +1,71 @@
+{
+  "version": "saved_batch_integrated_v1",
+  "input_run": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn",
+  "coordinates": "design",
+  "common_transform": {
+    "mode": "prototype",
+    "scale": 120.0,
+    "translation": [
+      -0.0,
+      -0.0,
+      120.0
+    ],
+    "formula": "x_design_input = scale * x_file + translation",
+    "input_unit": "unspecified",
+    "distance_unit": "design_unit",
+    "normalization_source": {
+      "path": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/examples/full_sphere.msh2",
+      "sha256": "ac1d72bdbaea69e6e315f863f418ebbe09a2897f109c6f3f5226976bd698c066",
+      "object_scale": 240.0,
+      "place_atop_floor": true
+    }
+  },
+  "unit": "design_unit",
+  "target_kind": "S_design",
+  "surface_mode": "mid_surface",
+  "color_mode": "error",
+  "backend": "pythreejs",
+  "viewer_state": {
+    "surface_mode": "mid_surface",
+    "color_mode": "error",
+    "visible_part_ids": [
+      "positive",
+      "negative"
+    ],
+    "show_target": true,
+    "target_opacity": 0.2,
+    "color_range": [
+      0.0,
+      16.39765697455585
+    ],
+    "part_colors": {
+      "positive": "#46db57",
+      "negative": "#dba746"
+    },
+    "camera": [
+      [
+        0.0,
+        0.0,
+        9.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "preview_surface_kind": "mid_surface",
+  "preview_color_mode": "error",
+  "color_range": [
+    0.0,
+    16.39765697455585
+  ],
+  "distance_definition": "unsigned vertex-to-corresponding-triangle-surface distance; interpolated per vertex for rendering",
+  "evaluation_implementation_sha256": "bf372e1663f22e905ab17669a87d41241c456431cb07046713ced52c7e182c0a"
+}

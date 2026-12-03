@@ -1,0 +1,46 @@
+{
+  "valid": true,
+  "definition": "area_uniform_triangle_surface_distance_v1",
+  "unit": "design_unit",
+  "surface_kind": "mid_surface",
+  "seed": 20261022,
+  "sample_count": 10000,
+  "sampling": "uniform_surface_area",
+  "closest_point_method": "meshfem_field_sampler_triangle_surface",
+  "sample_max_is_hausdorff": false,
+  "source_area": 79608.0705677689,
+  "target_area": 86506.16543398688,
+  "forward": {
+    "valid": true,
+    "rms": 8.62944356719293,
+    "p95": 13.860724506242807,
+    "sample_max": 16.3779002312886,
+    "sample_count": 10000,
+    "seed": 20261022,
+    "sampling_stream": "forward",
+    "source_area": 79608.0705677689,
+    "target_area": 86506.16543398688,
+    "closest_point_method": "meshfem_field_sampler_triangle_surface"
+  },
+  "reverse": {
+    "valid": true,
+    "rms": 8.793007409212525,
+    "p95": 13.862262179914959,
+    "sample_max": 16.382112899248465,
+    "sample_count": 10000,
+    "seed": 20261022,
+    "sampling_stream": "reverse",
+    "source_area": 86506.16543398688,
+    "target_area": 79608.0705677689,
+    "closest_point_method": "meshfem_field_sampler_triangle_surface"
+  },
+  "target_kind": "S_design",
+  "evaluation_context": {
+    "fitting_weight": 1e-08,
+    "hold_closest_points_fixed_in_solver": true,
+    "evaluation_recomputes_closest_points": true,
+    "boundary_conditions": "boundaries.getBoundaryVars: sheet 0, all boundary vertices, xyz",
+    "alignment": "none; shared input transform only",
+    "middle_surface_construction": "corresponding sheet vertices via varIdx; sheet mesh triangles"
+  }
+}

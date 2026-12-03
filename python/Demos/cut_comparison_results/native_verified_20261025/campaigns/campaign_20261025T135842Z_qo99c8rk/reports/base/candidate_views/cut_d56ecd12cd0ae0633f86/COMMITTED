@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "5512c2d0e5cdab2548939a9f1e9d8a501b93aec78744e7199ee4944ee4e2d47e",
+    "part_000/design_target.npz": "fb788aeb3627631fd6ace29cb6c9a6791c1bb0beb944134544e9784cfc716c84",
+    "part_000/final_surface.npz": "ca500670fae0319eb4f8b5efefec3c3a103e928943deb87d7aa1e88493a4795c",
+    "part_000/input_info.json": "42d152fec240b3bd3516c0495139bdad9366950cf62909b82da11f971269aa4c",
+    "part_000/input_target.npz": "c2569d4f89f5b55a62aebc6a8931f9d1c0eedc63512d449b9dec1fef92dd4464",
+    "part_000/metrics.json": "4de4f7be3c8be84c855779aae1d7ac9a646bd6bb56edb275b29e2dc32c5d5605",
+    "part_000/metrics_input_target.json": "f83925f0dd46d675723f6eac3468244eaa3023fc7aea20fd7100d59032980f2a",
+    "part_000/pipeline_result.json": "7c3a5029bb846e8ef29eb9188526ff8ea4a8acd1da66ea5b483d572880efa6af",
+    "part_000/status.json": "21839ee798c940840d4cea76800afef944eaeb3e614bc407769ab92dfafff410",
+    "part_001/design_target.npz": "d33cd209a3a6414c58d6aa863799daf8a594185721e387a87821fca5dc8b8c51",
+    "part_001/final_surface.npz": "5e21293dcac98df92e7fe0f692ff98c8f40759f692b80e3c0277b96f5f9a05e8",
+    "part_001/input_info.json": "16ee4221a25cf3f06437afe71f96683ce5324488a4f8848a3fc8b9837742d611",
+    "part_001/input_target.npz": "1753d75fda4fab1366e2fc4ecab3ea0428fed02f3ceb0dd2c2b347c31196d5d6",
+    "part_001/metrics.json": "6747408e68840309354ccdfd0442c7d88cfaf1842fb0116150f4b3006c3bc172",
+    "part_001/metrics_input_target.json": "dc7f1289614b95e5cec12c78188b36969480d23afff4dfc33ce15aedbc7a6d61",
+    "part_001/pipeline_result.json": "ee0ad8bfce7f0865ee08813af57ba3de0795596c2d6254bc05ed9928365292e8",
+    "part_001/status.json": "f311bc5ff3abc0a17b50b64788fe4e017d736a7da23784595042512fc8f8ec96",
+    "source_manifest.json": "02a7afbcf1879ab4a86bc15f85702a5224b35e9cacb24dedb750dc416b14a014",
+    "summary.json": "5eaebbb3aa151399c0af8384f72797abee4d50fec0b7c799dac3ae96d6299010"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "02a7afbcf1879ab4a86bc15f85702a5224b35e9cacb24dedb750dc416b14a014"
+}

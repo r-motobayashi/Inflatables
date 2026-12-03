@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "9c886bdb41e00d4b3ff88a0284cceedf7be6bac488575105b4ed996d098dc71c",
+    "part_000/design_target.npz": "4c205a7cca51f73d1a49c111e90940afeb30fd7dbd54b0c89286b4e96ed618c4",
+    "part_000/final_surface.npz": "6ad4c31a921b82e363c6a02eea9e6770c30476fa71483207c0ff7e939bedc87f",
+    "part_000/input_info.json": "ca9be12c7a8a69ec1236910c9a2ab3f729848439f37193c7b9b4cd713ae54c36",
+    "part_000/input_target.npz": "d50d66a5f2c6d1859d9d209c1e970af49fbbbf11593ae67b955c651172cef869",
+    "part_000/metrics.json": "7e295656ecd0b8e3e6e9100d3b701263a4f6849b32f76bf7ae8637028857b457",
+    "part_000/metrics_input_target.json": "808f71faa53af9de1587a502ed0ddcd1cfbc78289dabc3c8c2e78eda46877b7c",
+    "part_000/pipeline_result.json": "d8eb58992ec6ab271f8a6e8e1d7d1067bf58833d6508ff55c443d342d3c72f7c",
+    "part_000/status.json": "e08dc2c340492334892d1709cfec3405372cbe8be47762b359aa17fb29b336eb",
+    "part_001/design_target.npz": "5bf44ba275cd6d9daed9983d572c99c8f8187ee8dc478a9cd6b8a3fba94e9cd1",
+    "part_001/final_surface.npz": "d531b08d9c5756fb440e8acf034fce132fe0ab69e5f7e7abf24278a0e43e36b5",
+    "part_001/input_info.json": "83e184ecf007806af59a49c79598e288d110c0281a490be1d7b887e7115c7c35",
+    "part_001/input_target.npz": "6ad2075e1f82542359c3c3c4412f5f1b0f9fb147813fb24bffe644cc68c42413",
+    "part_001/metrics.json": "1fd6cfccdd4e331c946b577b933777931a7ce48e842df395e91380b7ca820934",
+    "part_001/metrics_input_target.json": "6afecef8e005e3d09b32218f3564f13947c28287eac4eebabf7b9f2e7191c36b",
+    "part_001/pipeline_result.json": "184891af7d5470d10efc6009afc37bcc312ee357a9efd3bd394c84b918139ef3",
+    "part_001/status.json": "62601e5634e24d9d02ac617daca65ab8e33ecf5b47479de70e5cf6f52f149d36",
+    "source_manifest.json": "7247f7c31f2f11032a4112a5c187a8ead0f24677ab29383e4e19ba06d1133d94",
+    "summary.json": "21944bafd29d804fa1a6791f0afeee79729357ec05e920c9e7ee49a13fd59720"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "7247f7c31f2f11032a4112a5c187a8ead0f24677ab29383e4e19ba06d1133d94"
+}

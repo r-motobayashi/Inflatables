@@ -1,0 +1,19 @@
+{
+  "campaign_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/campaign_20261026T030201Z_6kx6ctgm",
+  "comparison": {
+    "allow_unknown_or_nonconverged_in_observed_rank": true,
+    "rank_metric": "symmetric_rms_over_original_bbox_diagonal",
+    "separate_part_count_groups": true,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "evaluation_spec": {
+    "policy": "paired_S_input_mid_surface_bidirectional_area_rms_v1",
+    "sample_count": 10000,
+    "seed": 20261025,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "quality_policy": "final_rparam_explicit_success_all_design_passes_explicit_success_final_equilibrium_v1",
+  "schema_version": 1
+}

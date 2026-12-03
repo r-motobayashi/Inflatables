@@ -1,0 +1,42 @@
+{
+  "aggregate": {
+    "forward_rms": null,
+    "groups": [],
+    "missing_part_ids": [
+      "positive",
+      "negative"
+    ],
+    "part_ids": [
+      "positive",
+      "negative"
+    ],
+    "reverse_rms": null,
+    "valid": false
+  },
+  "derived_visualization_bundle": true,
+  "part_count": 2,
+  "results": [
+    {
+      "completed": false,
+      "derived_source_dir": null,
+      "evaluation_valid": false,
+      "metrics": null,
+      "output_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/legacy_reference_20261025/campaign_20261025T135746Z_0g8an140/reports/reference/candidate_views/cut_56930cad6358bbf16d04/part_000",
+      "part_id": "positive",
+      "status": "missing",
+      "target_area": 90450.65515850189
+    },
+    {
+      "completed": false,
+      "derived_source_dir": null,
+      "evaluation_valid": false,
+      "metrics": null,
+      "output_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/legacy_reference_20261025/campaign_20261025T135746Z_0g8an140/reports/reference/candidate_views/cut_56930cad6358bbf16d04/part_001",
+      "part_id": "negative",
+      "status": "missing",
+      "target_area": 90450.65441057544
+    }
+  ],
+  "run_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/legacy_reference_20261025/campaign_20261025T135746Z_0g8an140/reports/reference/candidate_views/cut_56930cad6358bbf16d04",
+  "schema_version": 1
+}

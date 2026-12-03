@@ -1,0 +1,12 @@
+{
+  "completed": false,
+  "convergence": {
+    "status": "unknown"
+  },
+  "part_id": "negative",
+  "reasons": [
+    "missing_selected_design_artifact"
+  ],
+  "schema_version": 1,
+  "status": "missing"
+}

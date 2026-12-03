@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "layer": "cut",
+      "key": "aaf11e9d847b59300940efe5ce443b92ed73fe3f5d8ab5648875ae5bd524b8eb",
+      "path": "candidates/cut_56930cad6358bbf16d04/cuts/attempt_000",
+      "manifest_sha256": "715d7af339db1b086c5031e4a9064a8ba4cdcff291beca9b760e7976d207861b"
+    }
+  ]
+}

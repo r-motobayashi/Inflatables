@@ -1,0 +1,151 @@
+{
+  "part_id": "positive",
+  "output_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/campaign_20261026T030201Z_6kx6ctgm/candidates/cut_4d52d721391e652fecf9/design_attempts/attempt_000/batch_results/run_20261026T041510Z_9ftdvoss/part_000",
+  "completed": false,
+  "status": "running",
+  "stage": "regularized_parameterization",
+  "started_at": "2026-10-26T04:15:11.024302+00:00",
+  "convergence": {
+    "status": "unknown"
+  },
+  "evaluation_valid": false,
+  "fabrication": {
+    "status": "not_run"
+  },
+  "metrics": null,
+  "target_area": null,
+  "input_target_area": 117590.77835042488,
+  "unit": "design_unit",
+  "surface_kind": "mid_surface",
+  "stages": [
+    {
+      "stage": "dependencies",
+      "at": "2026-10-26T04:15:11.458926+00:00",
+      "settings": {
+        "loop_subdivisions": 1,
+        "local_global_iterations": 1001,
+        "local_global_alpha_min": 1.4,
+        "local_global_alpha_max": 1.5707963267948966,
+        "rparam_niter": 2000,
+        "rparam_schedule": [
+          [
+            100,
+            10,
+            500
+          ],
+          [
+            10,
+            1,
+            250
+          ],
+          [
+            1,
+            0.1,
+            125
+          ],
+          [
+            0.1,
+            0.01,
+            62.5
+          ],
+          [
+            0.1,
+            0.01,
+            31.25
+          ]
+        ],
+        "upsample_subdivisions": 1,
+        "stripe_frequency": 0.15,
+        "target_edge_spacing": 4.0,
+        "min_contour_length": 10.0,
+        "tri_area": 8.0,
+        "pressure": 0.025,
+        "inflation_niter": 2000,
+        "inflation_iterations_per_output": 10,
+        "attraction_weight": 1e-05,
+        "final_attraction_weight": 1e-08,
+        "design_max_iterations": 1000,
+        "design_passes": 2,
+        "interior_weight": 0.05,
+        "compression_penalty_weight": 1e-06,
+        "display": false,
+        "verify_saved_state": false,
+        "reload_timeout_seconds": 300,
+        "diagnostic_channel_triangulation": false
+      }
+    },
+    {
+      "stage": "design_target",
+      "at": "2026-10-26T04:15:12.184207+00:00"
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:12.265092+00:00"
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:13.052104+00:00",
+      "iteration": 100,
+      "energy": 1128.1172631836064
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:13.565406+00:00",
+      "iteration": 200,
+      "energy": 1112.3926394975838
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:14.079418+00:00",
+      "iteration": 300,
+      "energy": 1109.2621007217706
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:14.589686+00:00",
+      "iteration": 400,
+      "energy": 1107.8862784878677
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:15.103957+00:00",
+      "iteration": 500,
+      "energy": 1107.2759351490981
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:15.622176+00:00",
+      "iteration": 600,
+      "energy": 1106.9342596784213
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:16.152032+00:00",
+      "iteration": 700,
+      "energy": 1106.7406510990886
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:16.670117+00:00",
+      "iteration": 800,
+      "energy": 1106.578912507298
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:17.184696+00:00",
+      "iteration": 900,
+      "energy": 1106.444141945986
+    },
+    {
+      "stage": "local_global",
+      "at": "2026-10-26T04:15:17.694306+00:00",
+      "iteration": 1000,
+      "energy": 1106.378171215423
+    },
+    {
+      "stage": "regularized_parameterization",
+      "at": "2026-10-26T04:15:17.957841+00:00",
+      "pass_index": 1
+    }
+  ]
+}

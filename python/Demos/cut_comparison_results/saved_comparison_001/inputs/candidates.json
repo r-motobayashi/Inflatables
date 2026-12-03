@@ -1,0 +1,23 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "saved_000",
+      "epsilon": 4.897102457898172e-09,
+      "kind": "plane",
+      "label": "ellipsoide_cut 2",
+      "plane": {
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "point": [
+          3.3485352580742145e-06,
+          0.0003484136221805212,
+          0
+        ]
+      }
+    }
+  ],
+  "schema_version": 1
+}

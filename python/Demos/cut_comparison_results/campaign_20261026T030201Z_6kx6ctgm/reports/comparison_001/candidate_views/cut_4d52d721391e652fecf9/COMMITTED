@@ -1,0 +1,19 @@
+{
+  "files": {
+    "config.json": "b548b8239da2c149097fee38ae6095b296f5fafae650d6a2799b6ead593b9d39",
+    "part_000/input_info.json": "d7c9e9ef6ba18514dcf2c0a7e90b05e0fda1609dc5b6558e552ae980f59d828b",
+    "part_000/status.json": "45fc74078f0f0f86bb870bb815f8ede1658782ec8cbeeb6e0a35b365afbf190a",
+    "part_001/design_target.npz": "9dfa86daaff1b798b00d63e2b5098e8e16075eee34efec35773f4931262905f7",
+    "part_001/final_surface.npz": "f21d17059ad52ec8e12c0c2a65c5c65f7f77078e4e8c3f30e35978f6591b1922",
+    "part_001/input_info.json": "59e55203ae6f40f62083a00c2f9c794b86b2afc0d2d851c1cdc228ab95a9a88b",
+    "part_001/input_target.npz": "cef08ee98c1d9211090f93587006569879456ea7671c76ad2fde5bbce222958b",
+    "part_001/metrics.json": "168ba478990a6a71fcf885457b036cbe3f5c7531359ff27c32efc8c4091c7a08",
+    "part_001/metrics_input_target.json": "cec927e7e2dfb3c15143bfc47a19aa3b9ef94b815cf2ade9c22d983bfd0ed277",
+    "part_001/pipeline_result.json": "d9bb3ad84484d54ad768c51a6876a6d17e0b047faf55df8fae5c8f8fc5cece22",
+    "part_001/status.json": "d50d164d38fb33f01802a075700048c3086c384b2572add29a78d8d4b9cadf50",
+    "source_manifest.json": "2948b14e5b91dc87fb47847d8d689fd0f119fcd1c89bb7adc79c2f551381de39",
+    "summary.json": "402181f1ea9ae852c62a8ee1fff20d3a1da76b9b5bb59cf6fcf84333bdc66835"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "2948b14e5b91dc87fb47847d8d689fd0f119fcd1c89bb7adc79c2f551381de39"
+}

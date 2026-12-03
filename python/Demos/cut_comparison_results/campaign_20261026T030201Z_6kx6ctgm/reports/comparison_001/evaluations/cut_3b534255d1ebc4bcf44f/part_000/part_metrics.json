@@ -1,0 +1,83 @@
+{
+  "design_metrics": {
+    "closest_point_method": "meshfem_field_sampler_triangle_surface",
+    "definition": "area_uniform_triangle_surface_distance_v1",
+    "forward": {
+      "closest_point_method": "meshfem_field_sampler_triangle_surface",
+      "p95": 9.056735386546984,
+      "rms": 5.264159532648568,
+      "sample_count": 10000,
+      "sample_max": 11.401831933714188,
+      "sampling_stream": "forward",
+      "seed": 20261025,
+      "source_area": 87288.43048394221,
+      "target_area": 90422.36486968279,
+      "valid": true
+    },
+    "reverse": {
+      "closest_point_method": "meshfem_field_sampler_triangle_surface",
+      "p95": 8.98337595517771,
+      "rms": 5.299801539738205,
+      "sample_count": 10000,
+      "sample_max": 11.418689998422813,
+      "sampling_stream": "reverse",
+      "seed": 20261025,
+      "source_area": 90422.36486968279,
+      "target_area": 87288.43048394221,
+      "valid": true
+    },
+    "sample_count": 10000,
+    "sample_max_is_hausdorff": false,
+    "sampling": "uniform_surface_area",
+    "schema_version": 1,
+    "seed": 20261025,
+    "source_area": 87288.43048394221,
+    "surface_kind": "mid_surface",
+    "target_area": 90422.36486968279,
+    "target_kind": "S_design",
+    "unit": "design_unit",
+    "valid": true
+  },
+  "evaluation_key": "ee12bca7c8547a91f577db1c3d57fdde863ed8baf5ab33e4c70094e48cc74615",
+  "metrics": {
+    "closest_point_method": "meshfem_field_sampler_triangle_surface",
+    "definition": "area_uniform_triangle_surface_distance_v1",
+    "forward": {
+      "closest_point_method": "meshfem_field_sampler_triangle_surface",
+      "p95": 9.075829973484996,
+      "rms": 5.27765942017657,
+      "sample_count": 10000,
+      "sample_max": 11.410817826849252,
+      "sampling_stream": "forward",
+      "seed": 20261025,
+      "source_area": 87288.43048394221,
+      "target_area": 90450.65423046303,
+      "valid": true
+    },
+    "reverse": {
+      "closest_point_method": "meshfem_field_sampler_triangle_surface",
+      "p95": 8.998932830775793,
+      "rms": 5.31107049100414,
+      "sample_count": 10000,
+      "sample_max": 11.42181062075968,
+      "sampling_stream": "reverse",
+      "seed": 20261025,
+      "source_area": 90450.65423046303,
+      "target_area": 87288.43048394221,
+      "valid": true
+    },
+    "sample_count": 10000,
+    "sample_max_is_hausdorff": false,
+    "sampling": "uniform_surface_area",
+    "schema_version": 1,
+    "seed": 20261025,
+    "source_area": 87288.43048394221,
+    "surface_kind": "mid_surface",
+    "target_area": 90450.65423046303,
+    "target_kind": "S_input_in_common_coordinates",
+    "unit": "design_unit",
+    "valid": true
+  },
+  "part_id": "positive",
+  "schema_version": 1
+}

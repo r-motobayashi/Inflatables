@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "eb20d98521c1cb4c476fb8e1ec5871c5618e24945d221c2e876d0b427633959d",
+    "part_000/design_target.npz": "fb788aeb3627631fd6ace29cb6c9a6791c1bb0beb944134544e9784cfc716c84",
+    "part_000/final_surface.npz": "ca500670fae0319eb4f8b5efefec3c3a103e928943deb87d7aa1e88493a4795c",
+    "part_000/input_info.json": "f579e462edc9ee661cfbf4a7c71ebf0cc0483e1f819e3dbab920a81ba1d4428f",
+    "part_000/input_target.npz": "c2569d4f89f5b55a62aebc6a8931f9d1c0eedc63512d449b9dec1fef92dd4464",
+    "part_000/metrics.json": "4de4f7be3c8be84c855779aae1d7ac9a646bd6bb56edb275b29e2dc32c5d5605",
+    "part_000/metrics_input_target.json": "f83925f0dd46d675723f6eac3468244eaa3023fc7aea20fd7100d59032980f2a",
+    "part_000/pipeline_result.json": "03d1c9d8d738b07d73007c3c4754bf9ecfb8f19714a4ff9b3c551a085beb67e5",
+    "part_000/status.json": "98353f78355215fb8d3b6b7559fdbfc54fced0d4a61950f58e15fe4a8bdc26d5",
+    "part_001/design_target.npz": "d33cd209a3a6414c58d6aa863799daf8a594185721e387a87821fca5dc8b8c51",
+    "part_001/final_surface.npz": "5e21293dcac98df92e7fe0f692ff98c8f40759f692b80e3c0277b96f5f9a05e8",
+    "part_001/input_info.json": "210ca013e40a8f962b90f78bc7e2b218f52a0f1509d2940314f1b30f751353cd",
+    "part_001/input_target.npz": "1753d75fda4fab1366e2fc4ecab3ea0428fed02f3ceb0dd2c2b347c31196d5d6",
+    "part_001/metrics.json": "6747408e68840309354ccdfd0442c7d88cfaf1842fb0116150f4b3006c3bc172",
+    "part_001/metrics_input_target.json": "dc7f1289614b95e5cec12c78188b36969480d23afff4dfc33ce15aedbc7a6d61",
+    "part_001/pipeline_result.json": "0566ad245a0ca6badb273cdcd0c3867f1726325dc36c8f319d2cdf084ac8294c",
+    "part_001/status.json": "ac63fda050cff3ecdf1c8d4661e112fafae28ed19c6e713811bd1b4a4776e8eb",
+    "source_manifest.json": "d7e9870afffad80d8554e2e45f2e09ca1a796fd55344462f1e0f3184092e8b5c",
+    "summary.json": "a3b0117aba9123b5daef5b58e3d16f1ab5d0f1209e0e9cf47ced4fcae5017b4c"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "d7e9870afffad80d8554e2e45f2e09ca1a796fd55344462f1e0f3184092e8b5c"
+}

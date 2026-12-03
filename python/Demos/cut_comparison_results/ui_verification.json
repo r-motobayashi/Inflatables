@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "frontend": "JupyterLab, embedded browser, viewport approximately 586 x 767",
+  "checked": [
+    "candidate switch including excluded candidate and unknown reason",
+    "common model transform and rotated camera retained across candidate switch",
+    "error color range held at 0 to 2.30438 test_unit across both native candidates",
+    "original target overlay",
+    "candidate plane and cut boundary",
+    "part checkbox, show all and hide all",
+    "mid surface and both membranes",
+    "renderer fits narrow output width; tables scroll horizontally",
+    "controller.close in Python widget tests"
+  ],
+  "screenshot": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/comparison_frontend.png",
+  "solvers_called_by_display": false
+}

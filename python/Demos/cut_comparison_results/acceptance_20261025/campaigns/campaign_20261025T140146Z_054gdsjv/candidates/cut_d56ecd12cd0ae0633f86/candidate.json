@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "candidate_id": "cut_d56ecd12cd0ae0633f86",
+  "full_hash": "d56ecd12cd0ae0633f86a5a0edd8c6f11c1f1cfa7fb69887f21655bc9ed053e2",
+  "label": "x_plus6",
+  "kind": "plane",
+  "source": "explicit",
+  "canonical_plane": {
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "offset_over_L": 0.0529834202390305,
+    "float_serialization": "binary64.hex_negative_zero_normalized"
+  },
+  "canonical_plane_exact": {
+    "normal": [
+      "0x1.0000000000000p+0",
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "offset_over_L": "0x1.b20a492505005p-5"
+  },
+  "plane": {
+    "point": [
+      6.0,
+      0.0,
+      2.448
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "normalized_normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "input_point": [
+      6,
+      0,
+      0
+    ],
+    "input_normal": [
+      1,
+      0,
+      0
+    ]
+  },
+  "point": [
+    6.0,
+    0.0,
+    2.448
+  ],
+  "normal": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "epsilon": 1.1324297247953182e-07,
+  "aliases": [
+    {
+      "label": "x_plus6",
+      "point": [
+        6,
+        0,
+        0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "source": "explicit",
+      "candidate_id": "cut_d56ecd12cd0ae0633f86",
+      "input_point": [
+        6,
+        0,
+        0
+      ],
+      "input_normal": [
+        1,
+        0,
+        0
+      ],
+      "normalized_input_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    }
+  ],
+  "position_fraction": null,
+  "normal_index": null,
+  "catalog_index": 1
+}

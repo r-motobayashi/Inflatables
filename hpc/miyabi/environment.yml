@@ -1,0 +1,15 @@
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - numpy=2.2
+  - scipy=1.15
+  - shapely=2.1
+  - matplotlib-base=3.10
+  - cmake>=3.16,<4
+  - ninja
+  - gcc_linux-64=12
+  - gxx_linux-64=12
+  - libboost-devel
+  - suitesparse

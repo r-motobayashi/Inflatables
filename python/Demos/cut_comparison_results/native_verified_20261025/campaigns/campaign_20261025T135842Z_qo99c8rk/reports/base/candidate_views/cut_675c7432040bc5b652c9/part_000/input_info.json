@@ -1,0 +1,18 @@
+{
+  "common_transform": {
+    "distance_unit": "test_unit",
+    "formula": "x_design_input = scale * x_file + translation",
+    "input_unit": "test_unit",
+    "mode": "input",
+    "normalization_source": null,
+    "scale": 1.0,
+    "translation": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "derived_missing_placeholder": true,
+  "part_id": "negative",
+  "schema_version": 1
+}

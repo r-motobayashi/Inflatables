@@ -1,0 +1,14 @@
+{
+  "part_000_mid_vertex_distances": {
+    "part_id": "positive",
+    "domain": "mid_surface_vertices",
+    "cache_key": "ad6d8c7c6953f02ddb3562a8a07195ef4870267fa737b5a7f86347f4a94b7b43",
+    "unit": "design_unit"
+  },
+  "part_001_mid_vertex_distances": {
+    "part_id": "negative",
+    "domain": "mid_surface_vertices",
+    "cache_key": "b851f90c4f717db835f4ab66e5bc0b4f27a7b7ffa4f78ed5cc6c8b65d45726a7",
+    "unit": "design_unit"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "argv": [
+    "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+    "--input",
+    "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/examples/full_sphere.msh2",
+    "--point",
+    "0.30000000000000004",
+    "0.0",
+    "0.0",
+    "--normal",
+    "1.0",
+    "0.0",
+    "0.0",
+    "--output-dir",
+    "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/campaign_20261104T052122Z_sciwhafy/candidates/cut_baa270a282ea0befae6f/cuts/attempt_000/cut",
+    "--epsilon",
+    "3.4641016151377544e-09"
+  ],
+  "shell": false,
+  "cwd": "/Users/ryosukemotobayashi/Inflatables",
+  "environment": {
+    "MESHFEM_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "timeout_seconds": 120,
+  "identity": {
+    "executable": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+    "sha256": "eaabd33d35b3620c24a4038778f7a0709141898ee731c2bf33a84d4e24a7e291",
+    "source_hashes": {
+      "mesh_plane_cut/src/MSH22Reader.cc": "c1e9e8cfe36ed49c57b3fefc31555c10a418c6b4fa40846ed078a71d5ffbcc8d",
+      "mesh_plane_cut/src/MSH22Writer.cc": "80ec6058987edda0e36a2297a927e8dbd899ac4d0f03e40af2c28265cdf34bd0",
+      "mesh_plane_cut/src/Metadata.cc": "afbb453f3de553ffab45a9736a0691214a7923739f6258529355e0bc19095def",
+      "mesh_plane_cut/src/PlaneCutter.cc": "25babba6675fbe821f0a117095543a248104de7294aa12b5879ab3a7db032565",
+      "mesh_plane_cut/src/Reindexer.cc": "0b8b6b118e84a63f63028611b033b153576d62460a0f79f88eeea35f48172f36",
+      "mesh_plane_cut/src/Validation.cc": "2e68aa6f7583b88a0fa38344c3c94722d027f7dd2bb12495ac4b89fa034e04a6",
+      "mesh_plane_cut/src/main.cc": "498e0a7ad65f5c999904f429c7328204ef219fa6a650a8477278df5bcbc7aaf7",
+      "mesh_plane_cut/include/mesh_plane_cut/mesh_plane_cut.hh": "3b224605cfc61347ffb8f6ba5ba65d2d42e144d314b2a56f3c8883c3e4481931"
+    },
+    "source_build_match": "not_verified",
+    "build_info": {
+      "executable_size": 126576
+    }
+  }
+}

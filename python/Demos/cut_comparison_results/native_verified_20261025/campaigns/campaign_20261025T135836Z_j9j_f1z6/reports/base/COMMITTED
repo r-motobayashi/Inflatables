@@ -1,0 +1,11 @@
+{
+  "comparison_sha256": "2fb0257956c4b9c28c174df5bf66a559316c9f2a11d4882bf5adb968a1ff618d",
+  "evaluation_spec": {
+    "policy": "paired_S_input_mid_surface_bidirectional_area_rms_v1",
+    "sample_count": 100,
+    "seed": 20261025,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "schema_version": 1
+}

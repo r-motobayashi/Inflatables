@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "run_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/campaign_20261026T030201Z_6kx6ctgm/candidates/cut_4d52d721391e652fecf9/design_attempts/attempt_000/batch_results/run_20261026T041510Z_9ftdvoss",
+  "updated_at": "2026-10-26T04:15:10.835632+00:00",
+  "part_count": 2,
+  "finished_part_count": 0,
+  "results": [
+    {
+      "part_id": "positive",
+      "status": "pending",
+      "metrics": null,
+      "unit": "design_unit",
+      "surface_kind": "mid_surface",
+      "target_area": null,
+      "input_target_area": 117590.77835042488
+    },
+    {
+      "part_id": "negative",
+      "status": "pending",
+      "metrics": null,
+      "unit": "design_unit",
+      "surface_kind": "mid_surface",
+      "target_area": null,
+      "input_target_area": 63310.53121865238
+    }
+  ],
+  "aggregate": {
+    "valid": false,
+    "groups": [],
+    "part_ids": [
+      "positive",
+      "negative"
+    ],
+    "missing_part_ids": [
+      "positive",
+      "negative"
+    ],
+    "forward_rms": null,
+    "reverse_rms": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "72081a4c0faed2a015fb1b72d1d3e702fbd505fb8f7169249defa30e6c72d265",
+    "part_000/design_target.npz": "4c205a7cca51f73d1a49c111e90940afeb30fd7dbd54b0c89286b4e96ed618c4",
+    "part_000/final_surface.npz": "6ad4c31a921b82e363c6a02eea9e6770c30476fa71483207c0ff7e939bedc87f",
+    "part_000/input_info.json": "abd630cbdfe412c69f83e00379684db84dceebaf3078fd9751c25ccaa93747db",
+    "part_000/input_target.npz": "d50d66a5f2c6d1859d9d209c1e970af49fbbbf11593ae67b955c651172cef869",
+    "part_000/metrics.json": "4145220330ae91cb6c697aa6059ba4c4dde20f58a4c7289f82c4ee99eeffee5e",
+    "part_000/metrics_input_target.json": "73a3b1d6c99983b541d9f6736b8bcf5e3cc36703bfd891304be39ce8cc63a3e0",
+    "part_000/pipeline_result.json": "09cfd70a44734752581ece330f35273081668a6263f7af9f8d8c2bf02dacdff0",
+    "part_000/status.json": "1d0f8a90da17f506ce3c334dd9e1196cdca4b988631029234ce7055e5ee3c48f",
+    "part_001/design_target.npz": "5bf44ba275cd6d9daed9983d572c99c8f8187ee8dc478a9cd6b8a3fba94e9cd1",
+    "part_001/final_surface.npz": "d531b08d9c5756fb440e8acf034fce132fe0ab69e5f7e7abf24278a0e43e36b5",
+    "part_001/input_info.json": "0bc400ba36584b4ea904207fa84ca31ed76b6473f188c60577ba0b34c04137cb",
+    "part_001/input_target.npz": "6ad2075e1f82542359c3c3c4412f5f1b0f9fb147813fb24bffe644cc68c42413",
+    "part_001/metrics.json": "04b93b85f5ec4918b87b3bf6e1371f3ea035cb224c2c6e52e87e617dafa467d2",
+    "part_001/metrics_input_target.json": "94e1eb894cae16965652255d84223852bed816d9870c7f55a962ad947ec1d31e",
+    "part_001/pipeline_result.json": "6e712657843fded8d04c22bc5b9bf7b6accb96e2cb96f1c954085cff99a4166c",
+    "part_001/status.json": "56d2dbff2d53c852bc3d52a973ce748ed37bc5eb63072ae0e05177dde714074a",
+    "source_manifest.json": "157480d6165cd6136788093e637656a6d8049adaef73acc9d92bb4b6dada422d",
+    "summary.json": "a13024826635b8cc4b109afc41b90e2ec2eb54e6d2329abd3d1b4943bc7ba70d"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "157480d6165cd6136788093e637656a6d8049adaef73acc9d92bb4b6dada422d"
+}

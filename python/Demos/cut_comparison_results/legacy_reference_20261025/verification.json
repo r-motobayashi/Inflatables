@@ -1,0 +1,25 @@
+{
+  "campaign_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/legacy_reference_20261025/campaign_20261025T135746Z_0g8an140",
+  "rows": [
+    {
+      "label": "z_reference",
+      "legacy_unverified": false,
+      "observed_eligible": false,
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    },
+    {
+      "label": "z_reference (legacy_unverified)",
+      "legacy_unverified": true,
+      "observed_eligible": false,
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "incompatible_part_conditions",
+        "legacy_unverified_conditions",
+        "missing_or_ineligible_expected_parts"
+      ]
+    }
+  ]
+}

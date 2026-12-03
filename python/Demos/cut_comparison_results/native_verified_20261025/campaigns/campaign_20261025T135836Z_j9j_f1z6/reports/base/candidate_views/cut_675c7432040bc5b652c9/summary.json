@@ -1,0 +1,30 @@
+{
+  "aggregate": {
+    "forward_rms": null,
+    "groups": [],
+    "missing_part_ids": [
+      "negative"
+    ],
+    "part_ids": [
+      "negative"
+    ],
+    "reverse_rms": null,
+    "valid": false
+  },
+  "derived_visualization_bundle": true,
+  "part_count": 1,
+  "results": [
+    {
+      "completed": false,
+      "derived_source_dir": null,
+      "evaluation_valid": false,
+      "metrics": null,
+      "output_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/reports/base/candidate_views/cut_675c7432040bc5b652c9/part_000",
+      "part_id": "negative",
+      "status": "missing",
+      "target_area": 6432.325241019645
+    }
+  ],
+  "run_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_verified_20261025/campaigns/campaign_20261025T135836Z_j9j_f1z6/reports/base/candidate_views/cut_675c7432040bc5b652c9",
+  "schema_version": 1
+}

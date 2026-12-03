@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "4f81b7c3c7a5c2489040e0f8b6799c3f522f1575989a7b2aff8a91c9e1132336",
+    "part_000/design_target.npz": "4c205a7cca51f73d1a49c111e90940afeb30fd7dbd54b0c89286b4e96ed618c4",
+    "part_000/final_surface.npz": "6ad4c31a921b82e363c6a02eea9e6770c30476fa71483207c0ff7e939bedc87f",
+    "part_000/input_info.json": "b4f4c6f811e0fcd2057f6fea118d4f3ea7e0772bb075ce25fcc39924e17919e7",
+    "part_000/input_target.npz": "d50d66a5f2c6d1859d9d209c1e970af49fbbbf11593ae67b955c651172cef869",
+    "part_000/metrics.json": "7e295656ecd0b8e3e6e9100d3b701263a4f6849b32f76bf7ae8637028857b457",
+    "part_000/metrics_input_target.json": "808f71faa53af9de1587a502ed0ddcd1cfbc78289dabc3c8c2e78eda46877b7c",
+    "part_000/pipeline_result.json": "18d7d410129b93c286caa7eb89950669f9d821c0fb1eadf00bd5b75d876acfa2",
+    "part_000/status.json": "326e337fdf226f7dbaa5e8e060b23e4e0789d73a9620c7cd1b08f9d1448a6cda",
+    "part_001/design_target.npz": "5bf44ba275cd6d9daed9983d572c99c8f8187ee8dc478a9cd6b8a3fba94e9cd1",
+    "part_001/final_surface.npz": "d531b08d9c5756fb440e8acf034fce132fe0ab69e5f7e7abf24278a0e43e36b5",
+    "part_001/input_info.json": "7a4bf92ab549f3dc3ffe53e50db92b7f02002c68288b1ebe54f9a27ceafa4be8",
+    "part_001/input_target.npz": "6ad2075e1f82542359c3c3c4412f5f1b0f9fb147813fb24bffe644cc68c42413",
+    "part_001/metrics.json": "1fd6cfccdd4e331c946b577b933777931a7ce48e842df395e91380b7ca820934",
+    "part_001/metrics_input_target.json": "6afecef8e005e3d09b32218f3564f13947c28287eac4eebabf7b9f2e7191c36b",
+    "part_001/pipeline_result.json": "8bcb60534b62353868d99a72abd9b2597f7cebc8e5249ab30e87001ec4212558",
+    "part_001/status.json": "ddfda1741ea87f22d49b534a635e4cd5a4a64f62e5c3662f3e89477e57793313",
+    "source_manifest.json": "f9d73b6147e7df6ea1e79240e12b52c3f7ceedd732144a5b91f86cda8b8c82cb",
+    "summary.json": "ac67da5b980eeeea3981f22cb42c67dc523ffce7c01aaa3c94722a1c834f5515"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "f9d73b6147e7df6ea1e79240e12b52c3f7ceedd732144a5b91f86cda8b8c82cb"
+}

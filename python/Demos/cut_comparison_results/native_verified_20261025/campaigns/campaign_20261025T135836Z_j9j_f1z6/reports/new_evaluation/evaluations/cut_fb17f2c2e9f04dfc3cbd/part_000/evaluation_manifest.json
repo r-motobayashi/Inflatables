@@ -1,0 +1,27 @@
+{
+  "content_key": "72d51920ee6f1b64ee9c97852c00a8d216adce6aa8cc0442e31fd5e229db2e26",
+  "display_max_distance": 2.287110959235174,
+  "key": "6ef8edb7fa046fac5c310d1d5e60eb6098eb178f943970d9f167a8d5f36cfad9",
+  "metric_code_hash": "bf372e1663f22e905ab17669a87d41241c456431cb07046713ced52c7e182c0a",
+  "metrics_file_sha256": "a9b2dc3b0d23ed49e2e2dde956497137f649dde0685b8d42f2162760c7f9b35c",
+  "part_id": "positive",
+  "reused_from": null,
+  "schema_version": 1,
+  "shape_hash": "333a88088f5ad3ca1411a78936d6b0d2c6742cbeda754f11f0ce4665e1f317ee",
+  "source_hashes": {
+    "design_target": "4c205a7cca51f73d1a49c111e90940afeb30fd7dbd54b0c89286b4e96ed618c4",
+    "final_surface": "6ad4c31a921b82e363c6a02eea9e6770c30476fa71483207c0ff7e939bedc87f",
+    "input_info": "abd630cbdfe412c69f83e00379684db84dceebaf3078fd9751c25ccaa93747db",
+    "input_target": "d50d66a5f2c6d1859d9d209c1e970af49fbbbf11593ae67b955c651172cef869",
+    "pipeline_result": "09cfd70a44734752581ece330f35273081668a6263f7af9f8d8c2bf02dacdff0",
+    "status": "1d0f8a90da17f506ce3c334dd9e1196cdca4b988631029234ce7055e5ee3c48f"
+  },
+  "spec": {
+    "policy": "paired_S_input_mid_surface_bidirectional_area_rms_v1",
+    "sample_count": 140,
+    "seed": 123,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "target_hash": "07eab7974f9f4904350e29416fdb18f330f2d3defd66e7c4d1f72a878f23ce12"
+}

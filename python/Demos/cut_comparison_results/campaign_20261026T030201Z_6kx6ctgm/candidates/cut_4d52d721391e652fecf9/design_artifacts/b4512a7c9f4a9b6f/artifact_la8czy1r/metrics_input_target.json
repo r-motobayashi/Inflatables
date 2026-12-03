@@ -1,0 +1,38 @@
+{
+  "valid": true,
+  "definition": "area_uniform_triangle_surface_distance_v1",
+  "unit": "design_unit",
+  "surface_kind": "mid_surface",
+  "seed": 20261025,
+  "sample_count": 10000,
+  "sampling": "uniform_surface_area",
+  "closest_point_method": "meshfem_field_sampler_triangle_surface",
+  "sample_max_is_hausdorff": false,
+  "source_area": 57630.44668849482,
+  "target_area": 63310.53121865238,
+  "forward": {
+    "valid": true,
+    "rms": 9.151137208871525,
+    "p95": 14.89209046253898,
+    "sample_max": 17.12793938901001,
+    "sample_count": 10000,
+    "seed": 20261025,
+    "sampling_stream": "forward",
+    "source_area": 57630.44668849482,
+    "target_area": 63310.53121865238,
+    "closest_point_method": "meshfem_field_sampler_triangle_surface"
+  },
+  "reverse": {
+    "valid": true,
+    "rms": 9.213638242793152,
+    "p95": 14.732874501708332,
+    "sample_max": 16.970074812817327,
+    "sample_count": 10000,
+    "seed": 20261025,
+    "sampling_stream": "reverse",
+    "source_area": 63310.53121865238,
+    "target_area": 57630.44668849482,
+    "closest_point_method": "meshfem_field_sampler_triangle_surface"
+  },
+  "target_kind": "S_input_in_common_coordinates"
+}

@@ -1,0 +1,59 @@
+{
+  "A_design": 77100.16621984835,
+  "A_input": 21.416712838846767,
+  "L_design": 293.82614747389033,
+  "L_input": 4.897102457898172,
+  "bbox_center": [
+    3.3485352580742145e-06,
+    0.0003484136221805212,
+    0.0
+  ],
+  "bbox_max": [
+    0.9993264528867913,
+    0.9987253233598282,
+    2.0
+  ],
+  "bbox_min": [
+    -0.9993197558162752,
+    -0.9980284961154672,
+    -2.0
+  ],
+  "bbox_policy": "A and L use referenced vertices/faces; prototype normalization retains existing all-vertex bbox rule",
+  "common_transform": {
+    "distance_unit": "design_unit",
+    "formula": "x_design_input = scale * x_file + translation",
+    "input_unit": "unspecified",
+    "mode": "prototype",
+    "normalization_source": {
+      "object_scale": 240.0,
+      "path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261109T023111Z_faiec62r/comparison_inputs/original.msh",
+      "place_atop_floor": true,
+      "sha256": "76b7b4c24d37a28184eab1b6ffd65c275f5f38f07a5a5a817031f3bd229589f6"
+    },
+    "scale": 60.0,
+    "translation": [
+      -0.00020091211548445287,
+      -0.02090481733083127,
+      120.0
+    ]
+  },
+  "distance_unit": "design_unit",
+  "epsilon": 4.897102457898172e-09,
+  "face_count": 2442,
+  "geometry_hash": "eb9ab011c3ccf185624fb43575aec148b0f7451a012687919ceed387ab05ae97",
+  "input_unit": "unspecified",
+  "mesh_sha256": "76b7b4c24d37a28184eab1b6ffd65c275f5f38f07a5a5a817031f3bd229589f6",
+  "original_mesh": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_001/inputs/original.msh",
+  "referenced_geometry_hash": "eb9ab011c3ccf185624fb43575aec148b0f7451a012687919ceed387ab05ae97",
+  "referenced_vertex_count": 1223,
+  "schema_version": 1,
+  "unused_vertex_count": 0,
+  "validation": {
+    "boundary_edge_count": 0,
+    "global_uv_overlap": "not_performed",
+    "manifold": true,
+    "orientation_consistent": true,
+    "self_intersection": "not_performed"
+  },
+  "vertex_count": 1223
+}

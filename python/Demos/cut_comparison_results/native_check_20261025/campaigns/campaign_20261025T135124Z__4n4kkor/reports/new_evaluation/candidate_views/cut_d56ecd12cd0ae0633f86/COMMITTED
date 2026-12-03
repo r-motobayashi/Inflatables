@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "ec5c9a6182ddcf89355693385030787dcd7fd5e975a9476b0ba63aba0091c845",
+    "part_000/design_target.npz": "fb788aeb3627631fd6ace29cb6c9a6791c1bb0beb944134544e9784cfc716c84",
+    "part_000/final_surface.npz": "ca500670fae0319eb4f8b5efefec3c3a103e928943deb87d7aa1e88493a4795c",
+    "part_000/input_info.json": "fe501bc503aad18c23ed16c51c324de21f40c22642e2b6dbb3858791c749a489",
+    "part_000/input_target.npz": "c2569d4f89f5b55a62aebc6a8931f9d1c0eedc63512d449b9dec1fef92dd4464",
+    "part_000/metrics.json": "a1e1bb151f661b42a994b0a7b6000a69a60bd0d229e8edd4bcfd107cfc721284",
+    "part_000/metrics_input_target.json": "731b1245fe98cd4e1c87364f39a09d1fea7370519b1771fc54a34d4b44fcb6c2",
+    "part_000/pipeline_result.json": "e89bb88278b21f47199ea976af2fd949d32ca1e35d73fb8f5b4b2ca8bd9408b8",
+    "part_000/status.json": "d19787bbf99387473f686a8b282a793169ae07152c6c5be7e928bd8289fc3f30",
+    "part_001/design_target.npz": "d33cd209a3a6414c58d6aa863799daf8a594185721e387a87821fca5dc8b8c51",
+    "part_001/final_surface.npz": "5e21293dcac98df92e7fe0f692ff98c8f40759f692b80e3c0277b96f5f9a05e8",
+    "part_001/input_info.json": "ce50641773bf88505b0a60a1761ad79d9de936bcf925ddf4d6c4c3b00107224c",
+    "part_001/input_target.npz": "1753d75fda4fab1366e2fc4ecab3ea0428fed02f3ceb0dd2c2b347c31196d5d6",
+    "part_001/metrics.json": "534afb01637cd3fdd3453cae732db4871b6ea5a4e1aab4a11083876a8762d65e",
+    "part_001/metrics_input_target.json": "ac08498b9584269db977ca5c95ae74d7a53b5f57b1b769e20158e22288035a21",
+    "part_001/pipeline_result.json": "0f5289eb88710272284c30796bce14d09f524b1aeeae2ada2fe359beb9e2f9c3",
+    "part_001/status.json": "4dbc4e3b617229a8b18bfec485108d66d4018e79865fbf9a553022431f5a817b",
+    "source_manifest.json": "de2fae34301b48e107b9f68c7e3571af1b9798f533de638e29903f52242d9f05",
+    "summary.json": "698c2b0d9b55ce2f5ac7b49489f72936706fc9c1c546c91df8d1bf28ea9a0275"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "de2fae34301b48e107b9f68c7e3571af1b9798f533de638e29903f52242d9f05"
+}

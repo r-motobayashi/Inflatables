@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "e4ac20941b660a2429496829af25cb9dec50ef4dd13f1b508b982c2999e141e9",
+    "part_000/design_target.npz": "4c205a7cca51f73d1a49c111e90940afeb30fd7dbd54b0c89286b4e96ed618c4",
+    "part_000/final_surface.npz": "6ad4c31a921b82e363c6a02eea9e6770c30476fa71483207c0ff7e939bedc87f",
+    "part_000/input_info.json": "f88deaf3a3ca95f53e05f4568c574428d83e304a7dfbd5621832e6453919b49f",
+    "part_000/input_target.npz": "d50d66a5f2c6d1859d9d209c1e970af49fbbbf11593ae67b955c651172cef869",
+    "part_000/metrics.json": "7e295656ecd0b8e3e6e9100d3b701263a4f6849b32f76bf7ae8637028857b457",
+    "part_000/metrics_input_target.json": "808f71faa53af9de1587a502ed0ddcd1cfbc78289dabc3c8c2e78eda46877b7c",
+    "part_000/pipeline_result.json": "4bec5ec846a1824eba0f30481053df5055905cdcdfba024bf07f0aff238f02c5",
+    "part_000/status.json": "e86489ad5b49e10856c2125fac912fa367fbdcb69bc0698ae5e2a1146c80b3ae",
+    "part_001/design_target.npz": "5bf44ba275cd6d9daed9983d572c99c8f8187ee8dc478a9cd6b8a3fba94e9cd1",
+    "part_001/final_surface.npz": "d531b08d9c5756fb440e8acf034fce132fe0ab69e5f7e7abf24278a0e43e36b5",
+    "part_001/input_info.json": "a58e570ea49bf89a1502fcd59097e0f0f064e2f2d733fb8822f07429a6ea3ff5",
+    "part_001/input_target.npz": "6ad2075e1f82542359c3c3c4412f5f1b0f9fb147813fb24bffe644cc68c42413",
+    "part_001/metrics.json": "1fd6cfccdd4e331c946b577b933777931a7ce48e842df395e91380b7ca820934",
+    "part_001/metrics_input_target.json": "6afecef8e005e3d09b32218f3564f13947c28287eac4eebabf7b9f2e7191c36b",
+    "part_001/pipeline_result.json": "6cbaf7de76afe943ce258bb955339104a98c9d9ecddb849eb06750b9e41cf4ed",
+    "part_001/status.json": "5e858754a155d36f90190697b19a8252a4fdd0b238d1a470f59cc0c28d315d5c",
+    "source_manifest.json": "9ee2233383374f9cf5df71cb2b53df0fc3eab1edc22303d757a993b40682409e",
+    "summary.json": "c291f3a61ed2f3d11e4801ab707205468151f53f6eec7984592066684e307bcf"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "9ee2233383374f9cf5df71cb2b53df0fc3eab1edc22303d757a993b40682409e"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "lightweight_tests": {
+    "new": 38,
+    "existing_batch_and_visualization": 65,
+    "cutter_ctest": 3,
+    "all_passed": true
+  },
+  "protected_files": {
+    "count": 65,
+    "all_unchanged": true
+  },
+  "native_verification": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/acceptance_20261025/verification.json",
+  "legacy_verification": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/legacy_reference_20261025/verification.json",
+  "ui_verification": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ui_verification.json",
+  "limitations": [
+    "Reduced native profile has nonconverged design optimization; verified best is null",
+    "Full-budget nine-candidate sphere experiment was not run",
+    "Fresh part-worker design RNG is not guaranteed deterministic",
+    "Campaign paths are absolute; automatic relocation is not implemented"
+  ]
+}

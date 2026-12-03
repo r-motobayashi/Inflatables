@@ -1,0 +1,27 @@
+{
+  "files": {
+    "config.json": "17a349bdb658f94e42d5d368670f6c8f37d1ebc57cf11ade6dc54feb0ada2b1c",
+    "part_000/design_target.npz": "c06039965e544da0b48bf0ddf23d3dc7cbc252e81b019ca6f5fda7e5600fa6f0",
+    "part_000/final_surface.npz": "bed9149366773dd258acb2861cee4b360b6865ea0c66684cc0d5fcb65afc952b",
+    "part_000/input_info.json": "9e57e533d5214920f434f0cf3396eb589308a252ea8673b47f47d3c985fa94e6",
+    "part_000/input_target.npz": "3d339c7ac9d930bc4aae0d28532727c1e60cbf4df5b6380fe4b1a02f26a6c475",
+    "part_000/metrics.json": "bfc4197273f2a3440f02119c7bc48757dda9e430f57212fea831c94856d14fb6",
+    "part_000/metrics_input_target.json": "dc92c34f90ef7a292415760e093902d682578564abe0411c55b24e2836cc5c51",
+    "part_000/pipeline_result.json": "7c5029314116252e2b1f863aaa2a04f0dfd0877e6e9885790c509b58f5a8b4ec",
+    "part_000/solver_input_target.npz": "5e20bb9a25e2d9ca290d223b79bea0903d7e5ea8d2ad08d82358b86d7c43d27d",
+    "part_000/status.json": "cfe55e8567c329f93f7b49ce9fe66272202c2c6ed4bb42a5d8100cf962d48489",
+    "part_001/design_target.npz": "713e1fea298393a396ee65a8d30e84e0db55db0d6720395bd6496f0ce63680e7",
+    "part_001/final_surface.npz": "80ce50b4f97b1841a3e770bb7b433ef11517811fae80bcca57ef1bde36d2426c",
+    "part_001/input_info.json": "d14ce7522d0dd83fb54ea0bef5a82299cffa33be8702e3dd84bdb73f309faf27",
+    "part_001/input_target.npz": "02e10ec19edda0576cdb09c79da229feae278426965c1206a9e444e0765fd4a2",
+    "part_001/metrics.json": "d962742ec122d30e1daf1de27e80badda588e20707ec8b184b8cf680d22f406e",
+    "part_001/metrics_input_target.json": "0b9f7f4bbadd328e3b6ef62af8041f6705a8a6fd494e2f302a8b8b76a044bb98",
+    "part_001/pipeline_result.json": "571993df6bbde250ea84b679af05f437157b68dbc0a2f71189d6d4309b7d61db",
+    "part_001/solver_input_target.npz": "2164c41c791d6e4f75da5e68c124bd6c7f72225cfe89f2f8e8a95eefaa357ec1",
+    "part_001/status.json": "3b419a268c2079825bb52b8522b850a66b6422b024ccffdec35bf6e775bb9218",
+    "source_manifest.json": "2d427118bc6cbf44464e7f7404a8c6f6cb2abf4eadfd6596412680a1caf5fa5e",
+    "summary.json": "e1992ac1deb9a457b38be3cce93f3953aebac201e8fa173918dd32ac57860b61"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "2d427118bc6cbf44464e7f7404a8c6f6cb2abf4eadfd6596412680a1caf5fa5e"
+}

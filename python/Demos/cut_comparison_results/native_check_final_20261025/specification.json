@@ -1,0 +1,89 @@
+{
+  "original_mesh": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/curved_patch.msh",
+  "batch_template": "/Users/ryosukemotobayashi/Inflatables/python/Demos/inverse_design_batch_config.example.json",
+  "python_executable": "/Users/ryosukemotobayashi/Inflatables/.venv/bin/python",
+  "output_root": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_final_20261025/campaigns",
+  "candidate_sources": {
+    "explicit": [
+      {
+        "label": "x_minus7",
+        "point": [
+          -7,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "x_plus6",
+        "point": [
+          6,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "alias_minus7",
+        "point": [
+          -7,
+          12,
+          0
+        ],
+        "normal": [
+          -2,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "outside",
+        "point": [
+          50,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "batch_overrides": {
+    "coordinates": {
+      "mode": "input",
+      "input_unit": "test_unit",
+      "distance_unit": "test_unit"
+    },
+    "pipeline": {
+      "loop_subdivisions": 0,
+      "local_global_iterations": 100,
+      "rparam_niter": 30,
+      "upsample_subdivisions": 1,
+      "stripe_frequency": 0.08,
+      "min_contour_length": 5,
+      "tri_area": 30,
+      "inflation_niter": 100,
+      "design_max_iterations": 2
+    },
+    "evaluation": {
+      "sample_count": 100,
+      "seed": 20261025,
+      "save_plot": false
+    }
+  },
+  "execution": {
+    "threads": 1,
+    "candidate_timeout_seconds": 240
+  }
+}

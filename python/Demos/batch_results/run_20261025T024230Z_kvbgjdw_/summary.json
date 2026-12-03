@@ -1,0 +1,2134 @@
+{
+  "schema_version": 1,
+  "run_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_",
+  "updated_at": "2026-10-25T02:51:55.636203+00:00",
+  "part_count": 2,
+  "finished_part_count": 1,
+  "results": [
+    {
+      "part_id": "positive",
+      "output_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_/part_000",
+      "completed": true,
+      "status": "completed",
+      "stage": "finished",
+      "started_at": "2026-10-25T02:42:30.300885+00:00",
+      "convergence": {
+        "status": "unknown",
+        "regularized_parameterization": [
+          {
+            "success": false,
+            "iterations": 4,
+            "energy": [
+              7161.95220373813,
+              6443.960136832999,
+              6320.369813541376,
+              6306.796803602279,
+              6304.441039719524
+            ],
+            "gradientNorm": [
+              563.5586378658346,
+              139556.39387238477,
+              36078.60775938006,
+              52908.34746282471,
+              62262.910427144496
+            ],
+            "freeGradientNorm": [
+              563.5586378658346,
+              139556.39387238477,
+              36078.60775938006,
+              52908.34746282471,
+              62262.910427144496
+            ],
+            "stepLength": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "success": false,
+            "iterations": 0,
+            "energy": [
+              1211.2650058024308
+            ],
+            "gradientNorm": [
+              6226.563168748986
+            ],
+            "freeGradientNorm": [
+              6226.563168748986
+            ],
+            "stepLength": [
+              0.0
+            ]
+          },
+          {
+            "success": false,
+            "iterations": 0,
+            "energy": [
+              538.6445340520721
+            ],
+            "gradientNorm": [
+              622.9278298915697
+            ],
+            "freeGradientNorm": [
+              622.9278298915697
+            ],
+            "stepLength": [
+              0.0
+            ]
+          },
+          {
+            "success": false,
+            "iterations": 0,
+            "energy": [
+              389.7310526977117
+            ],
+            "gradientNorm": [
+              62.60471727383854
+            ],
+            "freeGradientNorm": [
+              62.60471727383854
+            ],
+            "stepLength": [
+              0.0
+            ]
+          },
+          {
+            "success": false,
+            "iterations": 0,
+            "energy": [
+              338.69890633563375
+            ],
+            "gradientNorm": [
+              62.603179852405944
+            ],
+            "freeGradientNorm": [
+              62.603179852405944
+            ],
+            "stepLength": [
+              0.0
+            ]
+          }
+        ],
+        "unattracted_inflation": {
+          "reports": [
+            {
+              "success": false,
+              "iterations": 10,
+              "energy": [
+                631.9623717491799,
+                -2026.5715062004529,
+                -3480.605299047436,
+                -4347.542340389087,
+                -7088.9175390916,
+                -9333.501259051978,
+                -12131.79320290699,
+                -15659.547239009788,
+                -15922.054681929227,
+                -19311.7501344637,
+                -20970.671973998695
+              ],
+              "gradientNorm": [
+                111.98140305772188,
+                300.05945345616306,
+                354.7725543366236,
+                587.2621861196164,
+                549.7898756894116,
+                611.8776736355044,
+                520.10173581849,
+                422.03573085830476,
+                546.5961686011084,
+                329.3106943133579,
+                310.79874580966214
+              ],
+              "freeGradientNorm": [
+                111.98140305772188,
+                300.05945345616306,
+                354.7725543366236,
+                587.2621861196164,
+                549.7898756894116,
+                611.8776736355044,
+                520.10173581849,
+                422.03573085830476,
+                546.5961686011084,
+                329.3106943133579,
+                310.79874580966214
+              ],
+              "stepLength": [
+                1.0,
+                0.25,
+                1.0,
+                0.5,
+                1.0,
+                0.25,
+                1.0,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "success": false,
+              "iterations": 10,
+              "energy": [
+                -20970.671973998695,
+                -22762.20416474836,
+                -23055.82044817357,
+                -24034.3425559449,
+                -24046.41806253358,
+                -24306.193716640908,
+                -24388.660457333324,
+                -24443.549600060494,
+                -24450.400087406484,
+                -24462.607785255375,
+                -24462.82141387683
+              ],
+              "gradientNorm": [
+                310.79874580966214,
+                283.9888973483035,
+                244.81890815445553,
+                127.01119999821604,
+                131.120201437704,
+                81.1424160488096,
+                50.62657561628828,
+                24.64653010914981,
+                28.090137584624383,
+                13.652049792796518,
+                19.97448376082804
+              ],
+              "freeGradientNorm": [
+                310.79874580966214,
+                283.9888973483035,
+                244.81890815445553,
+                127.01119999821604,
+                131.120201437704,
+                81.1424160488096,
+                50.62657561628828,
+                24.64653010914981,
+                28.090137584624383,
+                13.652049792796518,
+                19.97448376082804
+              ],
+              "stepLength": [
+                1.0,
+                0.5,
+                1.0,
+                0.125,
+                1.0,
+                0.5,
+                1.0,
+                0.5,
+                1.0,
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "success": false,
+              "iterations": 10,
+              "energy": [
+                -24462.82141387683,
+                -24464.558130538033,
+                -24467.16201320334,
+                -24467.802685207535,
+                -24467.913118669636,
+                -24468.49517325248,
+                -24468.799671311943,
+                -24468.800841386124,
+                -24468.83799459544,
+                -24468.878322555312,
+                -24468.881085801568
+              ],
+              "gradientNorm": [
+                19.97448376082804,
+                25.298518408451606,
+                11.724969478706454,
+                10.169713520101013,
+                14.467146200667347,
+                7.848822315069271,
+                2.3433398623243185,
+                2.3670406514089697,
+                1.749673874012199,
+                0.3663498896322072,
+                0.11176727140990789
+              ],
+              "freeGradientNorm": [
+                19.97448376082804,
+                25.298518408451606,
+                11.724969478706454,
+                10.169713520101013,
+                14.467146200667347,
+                7.848822315069271,
+                2.3433398623243185,
+                2.3670406514089697,
+                1.749673874012199,
+                0.3663498896322072,
+                0.11176727140990789
+              ],
+              "stepLength": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.5,
+                1.0,
+                0.015625,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "success": true,
+              "iterations": 5,
+              "energy": [
+                -24468.881085801568,
+                -24468.881539992934,
+                -24468.88181580904,
+                -24468.88182062781,
+                -24468.88182063111,
+                -24468.881820631133
+              ],
+              "gradientNorm": [
+                0.11176727140990789,
+                0.06303160753172099,
+                0.010594811537392284,
+                0.0003137207764970883,
+                2.3220463640105748e-07,
+                7.757568933577501e-11
+              ],
+              "freeGradientNorm": [
+                0.11176727140990789,
+                0.06303160753172099,
+                0.010594811537392284,
+                0.0003137207764970883,
+                2.3220463640105748e-07,
+                7.757568933577501e-11
+              ],
+              "stepLength": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "success": true,
+          "stopped_before_chunk_budget": true
+        },
+        "attracted_inflation": {
+          "reports": [
+            {
+              "success": false,
+              "iterations": 10,
+              "energy": [
+                0.062073356299819235,
+                -0.19905673799957876,
+                -0.34188411405491403,
+                -0.4270191623856799,
+                -0.6963110830104416,
+                -0.9168143147847035,
+                -1.1916518280083968,
+                -1.5381034536541234,
+                -1.5637060915138867,
+                -1.896847438206176,
+                -2.059544666603733
+              ],
+              "gradientNorm": [
+                6.482476822841298,
+                17.37000394364524,
+                20.536421879530145,
+                33.99646047501553,
+                31.825641515253583,
+                35.4185171543881,
+                30.106251276252706,
+                24.433451684807608,
+                31.649184418449273,
+                19.065535556188145,
+                18.011904686020234
+              ],
+              "freeGradientNorm": [
+                6.482476822841298,
+                17.37000394364524,
+                20.536421879530145,
+                33.99646047501553,
+                31.825641515253583,
+                35.4185171543881,
+                30.106251276252706,
+                24.433451684807608,
+                31.649184418449273,
+                19.065535556188145,
+                18.011904686020234
+              ],
+              "stepLength": [
+                1.0,
+                0.25,
+                1.0,
+                0.5,
+                1.0,
+                0.25,
+                1.0,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "success": false,
+              "iterations": 10,
+              "energy": [
+                -2.059544666603733,
+                -2.236038694909902,
+                -2.264560942495618,
+                -2.360600615520459,
+                -2.361826990645551,
+                -2.387413129910487,
+                -2.395512396071147,
+                -2.4009019308678967,
+                -2.401569538135694,
+                -2.40276668430226,
+                -2.402787027105728
+              ],
+              "gradientNorm": [
+                18.011904686020234,
+                16.41251600721145,
+                14.17407606868168,
+                7.372640617821258,
+                7.6016878186675925,
+                4.695405644130287,
+                2.929858852766601,
+                1.4195496389977715,
+                1.6264463041518218,
+                0.7948376656974134,
+                1.1584429654693058
+              ],
+              "freeGradientNorm": [
+                18.011904686020234,
+                16.41251600721145,
+                14.17407606868168,
+                7.372640617821258,
+                7.6016878186675925,
+                4.695405644130287,
+                2.929858852766601,
+                1.4195496389977715,
+                1.6264463041518218,
+                0.7948376656974134,
+                1.1584429654693058
+              ],
+              "stepLength": [
+                1.0,
+                0.5,
+                1.0,
+                0.125,
+                1.0,
+                0.5,
+                1.0,
+                0.5,
+                1.0,
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "success": false,
+              "iterations": 10,
+              "energy": [
+                -2.402787027105728,
+                -2.4029685866385377,
+                -2.40321209071304,
+                -2.40327593649558,
+                -2.4032867684409913,
+                -2.403343570815933,
+                -2.403373264830622,
+                -2.4033733777773105,
+                -2.403376802896392,
+                -2.403380957076411,
+                -2.4033812252425633
+              ],
+              "gradientNorm": [
+                1.1584429654693058,
+                1.4276560381363659,
+                0.6811015505825214,
+                0.5873761802803595,
+                0.8347280650132104,
+                0.4528905565080395,
+                0.13532890168411396,
+                0.13676062065946834,
+                0.10340510631459189,
+                0.02113859517893862,
+                0.0062448166919075124
+              ],
+              "freeGradientNorm": [
+                1.1584429654693058,
+                1.4276560381363659,
+                0.6811015505825214,
+                0.5873761802803595,
+                0.8347280650132104,
+                0.4528905565080395,
+                0.13532890168411396,
+                0.13676062065946834,
+                0.10340510631459189,
+                0.02113859517893862,
+                0.0062448166919075124
+              ],
+              "stepLength": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.5,
+                1.0,
+                0.015625,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "success": true,
+              "iterations": 4,
+              "energy": [
+                -2.4033812252425633,
+                -2.403381268364996,
+                -2.4033812954448237,
+                -2.403381295918281,
+                -2.4033812959186056
+              ],
+              "gradientNorm": [
+                0.0062448166919075124,
+                0.003648968446451639,
+                0.0006133911069639925,
+                1.8036753343677623e-05,
+                1.3443774915543044e-08
+              ],
+              "freeGradientNorm": [
+                0.0062448166919075124,
+                0.003648968446451639,
+                0.0006133911069639925,
+                1.8036753343677623e-05,
+                1.3443774915543044e-08
+              ],
+              "stepLength": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "success": true,
+          "stopped_before_chunk_budget": true
+        },
+        "design_optimization": [
+          {
+            "status": "unknown",
+            "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+            "reason": "PySheetOptimizer.optimize returns a termination message, not the SciPy success/status fields",
+            "recorded_iterations": 1834
+          },
+          {
+            "status": "unknown",
+            "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+            "reason": "PySheetOptimizer.optimize returns a termination message, not the SciPy success/status fields",
+            "recorded_iterations": 2834
+          }
+        ],
+        "final_equilibrium": {
+          "success": true,
+          "iterations": 2,
+          "energy": [
+            -2.4241448545502773,
+            -2.4241448549259954,
+            -2.4241448549264937
+          ],
+          "gradientNorm": [
+            2.4218473842167507e-05,
+            1.1871483441897722e-05,
+            1.2847648172552533e-08
+          ],
+          "freeGradientNorm": [
+            2.4218473842167507e-05,
+            1.1871483441897722e-05,
+            1.2847648172552533e-08
+          ],
+          "stepLength": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "reason": "Individual Newton success flags are available; design optimization exposes only a message through the existing Python wrapper"
+      },
+      "evaluation_valid": true,
+      "fabrication": {
+        "status": "failed",
+        "exception_type": "GEOSException",
+        "message": "TopologyException: unable to assign free hole to a shell at 132.96691218038174 -159.95017782017231",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py\", line 623, in run_pipeline\n    fabrication = export_fabrication(sheet_opt, uv, config, destination)\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py\", line 245, in export_fabrication\n    fabrication.writeFabricationData(\n  File \"/Users/ryosukemotobayashi/Inflatables/python/fabrication.py\", line 493, in writeFabricationData\n    wdf(outFile(f'{name}.wall_boundaries.svg'), bdryLoops, basePlate=False, fuseSeamWidth=fuseSeamWidth, isMappedBoundary=False)\n  File \"/Users/ryosukemotobayashi/Inflatables/python/fabrication.py\", line 485, in <lambda>\n    write_design_file(path, bloops, scale, channelMargin, tabMargin,\n  File \"/Users/ryosukemotobayashi/Inflatables/python/fabrication.py\", line 350, in write_design_file\n    outerBoundary = utils.unionPolygons([sheetWithOuterChannelAndCutLine] + tabPolygons)\n  File \"/Users/ryosukemotobayashi/Inflatables/python/utils.py\", line 303, in unionPolygons\n    return shapely.ops.unary_union([asGeometry(p) for p in polygons])\n  File \"/Users/ryosukemotobayashi/Inflatables/.venv/lib/python3.10/site-packages/shapely/ops.py\", line 117, in unary_union\n    return shapely.union_all(geoms, axis=None)\n  File \"/Users/ryosukemotobayashi/Inflatables/.venv/lib/python3.10/site-packages/shapely/decorators.py\", line 173, in wrapper\n    result = func(*args, **kwargs)\n  File \"/Users/ryosukemotobayashi/Inflatables/.venv/lib/python3.10/site-packages/shapely/decorators.py\", line 88, in wrapped\n    return func(*args, **kwargs)\n  File \"/Users/ryosukemotobayashi/Inflatables/.venv/lib/python3.10/site-packages/shapely/set_operations.py\", line 553, in union_all\n    return lib.unary_union(collections, **kwargs)\nshapely.errors.GEOSException: TopologyException: unable to assign free hole to a shell at 132.96691218038174 -159.95017782017231\n",
+        "path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_/part_000/fabrication"
+      },
+      "metrics": {
+        "valid": true,
+        "definition": "area_uniform_triangle_surface_distance_v1",
+        "unit": "design_unit",
+        "surface_kind": "mid_surface",
+        "seed": 20261022,
+        "sample_count": 10000,
+        "sampling": "uniform_surface_area",
+        "closest_point_method": "meshfem_field_sampler_triangle_surface",
+        "sample_max_is_hausdorff": false,
+        "source_area": 96015.15139428836,
+        "target_area": 94338.572213014,
+        "forward": {
+          "valid": true,
+          "rms": 2.678859478718249,
+          "p95": 5.596305487831364,
+          "sample_max": 7.727808538953831,
+          "sample_count": 10000,
+          "seed": 20261022,
+          "sampling_stream": "forward",
+          "source_area": 96015.15139428836,
+          "target_area": 94338.572213014,
+          "closest_point_method": "meshfem_field_sampler_triangle_surface"
+        },
+        "reverse": {
+          "valid": true,
+          "rms": 2.654957067398341,
+          "p95": 5.549376840534443,
+          "sample_max": 7.729722789160422,
+          "sample_count": 10000,
+          "seed": 20261022,
+          "sampling_stream": "reverse",
+          "source_area": 94338.572213014,
+          "target_area": 96015.15139428836,
+          "closest_point_method": "meshfem_field_sampler_triangle_surface"
+        },
+        "target_kind": "S_design",
+        "evaluation_context": {
+          "fitting_weight": 1e-08,
+          "hold_closest_points_fixed_in_solver": true,
+          "evaluation_recomputes_closest_points": true,
+          "boundary_conditions": "boundaries.getBoundaryVars: sheet 0, all boundary vertices, xyz",
+          "alignment": "none; shared input transform only",
+          "middle_surface_construction": "corresponding sheet vertices via varIdx; sheet mesh triangles"
+        }
+      },
+      "target_area": 94338.572213014,
+      "input_target_area": 94368.00117786427,
+      "unit": "design_unit",
+      "surface_kind": "mid_surface",
+      "stages": [
+        {
+          "stage": "dependencies",
+          "at": "2026-10-25T02:42:30.641594+00:00",
+          "settings": {
+            "loop_subdivisions": 1,
+            "local_global_iterations": 1001,
+            "local_global_alpha_min": 1.4,
+            "local_global_alpha_max": 1.5707963267948966,
+            "rparam_niter": 2000,
+            "rparam_schedule": [
+              [
+                100,
+                10,
+                500
+              ],
+              [
+                10,
+                1,
+                250
+              ],
+              [
+                1,
+                0.1,
+                125
+              ],
+              [
+                0.1,
+                0.01,
+                62.5
+              ],
+              [
+                0.1,
+                0.01,
+                31.25
+              ]
+            ],
+            "upsample_subdivisions": 1,
+            "stripe_frequency": 0.15,
+            "target_edge_spacing": 4.0,
+            "min_contour_length": 10.0,
+            "tri_area": 8.0,
+            "pressure": 0.025,
+            "inflation_niter": 2000,
+            "inflation_iterations_per_output": 10,
+            "attraction_weight": 1e-05,
+            "final_attraction_weight": 1e-08,
+            "design_max_iterations": 1000,
+            "design_passes": 2,
+            "interior_weight": 0.05,
+            "compression_penalty_weight": 1e-06,
+            "display": false,
+            "verify_saved_state": true,
+            "reload_timeout_seconds": 300,
+            "diagnostic_channel_triangulation": false
+          }
+        },
+        {
+          "stage": "design_target",
+          "at": "2026-10-25T02:42:31.112181+00:00"
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:31.170001+00:00"
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:31.617389+00:00",
+          "iteration": 100,
+          "energy": 123.49319749508058
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:31.846301+00:00",
+          "iteration": 200,
+          "energy": 106.00303192872936
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:32.074203+00:00",
+          "iteration": 300,
+          "energy": 98.9172624943144
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:32.303967+00:00",
+          "iteration": 400,
+          "energy": 96.70116199048796
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:32.534456+00:00",
+          "iteration": 500,
+          "energy": 95.129240240036
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:32.770538+00:00",
+          "iteration": 600,
+          "energy": 93.6075894470783
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:33.003488+00:00",
+          "iteration": 700,
+          "energy": 92.529662439217
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:33.234396+00:00",
+          "iteration": 800,
+          "energy": 91.56128105998684
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:33.464762+00:00",
+          "iteration": 900,
+          "energy": 90.81470620250569
+        },
+        {
+          "stage": "local_global",
+          "at": "2026-10-25T02:42:33.697125+00:00",
+          "iteration": 1000,
+          "energy": 90.18726838175596
+        },
+        {
+          "stage": "regularized_parameterization",
+          "at": "2026-10-25T02:42:33.905790+00:00",
+          "pass_index": 1
+        },
+        {
+          "stage": "regularized_parameterization_result",
+          "at": "2026-10-25T02:42:35.066713+00:00",
+          "pass_index": 1,
+          "weights": [
+            100,
+            10,
+            500
+          ],
+          "solver": {
+            "success": false,
+            "iterations": 4,
+            "energy": [
+              7161.95220373813,
+              6443.960136832999,
+              6320.369813541376,
+              6306.796803602279,
+              6304.441039719524
+            ],
+            "gradientNorm": [
+              563.5586378658346,
+              139556.39387238477,
+              36078.60775938006,
+              52908.34746282471,
+              62262.910427144496
+            ],
+            "freeGradientNorm": [
+              563.5586378658346,
+              139556.39387238477,
+              36078.60775938006,
+              52908.34746282471,
+              62262.910427144496
+            ],
+            "stepLength": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "stage": "regularized_parameterization",
+          "at": "2026-10-25T02:42:35.067335+00:00",
+          "pass_index": 2
+        },
+        {
+          "stage": "regularized_parameterization_result",
+          "at": "2026-10-25T02:42:35.658529+00:00",
+          "pass_index": 2,
+          "weights": [
+            10,
+            1,
+            250
+          ],
+          "solver": {
+            "success": false,
+            "iterations": 0,
+            "energy": [
+              1211.2650058024308
+            ],
+            "gradientNorm": [
+              6226.563168748986
+            ],
+            "freeGradientNorm": [
+              6226.563168748986
+            ],
+            "stepLength": [
+              0.0
+            ]
+          }
+        },
+        {
+          "stage": "regularized_parameterization",
+          "at": "2026-10-25T02:42:35.659254+00:00",
+          "pass_index": 3
+        },
+        {
+          "stage": "regularized_parameterization_result",
+          "at": "2026-10-25T02:42:36.260417+00:00",
+          "pass_index": 3,
+          "weights": [
+            1,
+            0.1,
+            125
+          ],
+          "solver": {
+            "success": false,
+            "iterations": 0,
+            "energy": [
+              538.6445340520721
+            ],
+            "gradientNorm": [
+              622.9278298915697
+            ],
+            "freeGradientNorm": [
+              622.9278298915697
+            ],
+            "stepLength": [
+              0.0
+            ]
+          }
+        },
+        {
+          "stage": "regularized_parameterization",
+          "at": "2026-10-25T02:42:36.261064+00:00",
+          "pass_index": 4
+        },
+        {
+          "stage": "regularized_parameterization_result",
+          "at": "2026-10-25T02:42:36.895655+00:00",
+          "pass_index": 4,
+          "weights": [
+            0.1,
+            0.01,
+            62.5
+          ],
+          "solver": {
+            "success": false,
+            "iterations": 0,
+            "energy": [
+              389.7310526977117
+            ],
+            "gradientNorm": [
+              62.60471727383854
+            ],
+            "freeGradientNorm": [
+              62.60471727383854
+            ],
+            "stepLength": [
+              0.0
+            ]
+          }
+        },
+        {
+          "stage": "regularized_parameterization",
+          "at": "2026-10-25T02:42:36.896305+00:00",
+          "pass_index": 5
+        },
+        {
+          "stage": "regularized_parameterization_result",
+          "at": "2026-10-25T02:42:37.824107+00:00",
+          "pass_index": 5,
+          "weights": [
+            0.1,
+            0.01,
+            31.25
+          ],
+          "solver": {
+            "success": false,
+            "iterations": 0,
+            "energy": [
+              338.69890633563375
+            ],
+            "gradientNorm": [
+              62.603179852405944
+            ],
+            "freeGradientNorm": [
+              62.603179852405944
+            ],
+            "stepLength": [
+              0.0
+            ]
+          }
+        },
+        {
+          "stage": "parameterization_diagnostics",
+          "at": "2026-10-25T02:42:37.972806+00:00",
+          "diagnostics": {
+            "settings": {
+              "loop_subdivisions": 1,
+              "local_global_iterations": 1001,
+              "local_global_alpha_min": 1.4,
+              "local_global_alpha_max": 1.5707963267948966,
+              "rparam_niter": 2000,
+              "rparam_schedule": [
+                [
+                  100,
+                  10,
+                  500
+                ],
+                [
+                  10,
+                  1,
+                  250
+                ],
+                [
+                  1,
+                  0.1,
+                  125
+                ],
+                [
+                  0.1,
+                  0.01,
+                  62.5
+                ],
+                [
+                  0.1,
+                  0.01,
+                  31.25
+                ]
+              ],
+              "upsample_subdivisions": 1,
+              "stripe_frequency": 0.15,
+              "target_edge_spacing": 4.0,
+              "min_contour_length": 10.0,
+              "tri_area": 8.0,
+              "pressure": 0.025,
+              "inflation_niter": 2000,
+              "inflation_iterations_per_output": 10,
+              "attraction_weight": 1e-05,
+              "final_attraction_weight": 1e-08,
+              "design_max_iterations": 1000,
+              "design_passes": 2,
+              "interior_weight": 0.05,
+              "compression_penalty_weight": 1e-06,
+              "display": false,
+              "verify_saved_state": true,
+              "reload_timeout_seconds": 300,
+              "diagnostic_channel_triangulation": false
+            },
+            "regularized_stretch_bounds": [
+              1.4098490006173308,
+              1.4859772889704024
+            ],
+            "target_area": 94338.572213014,
+            "target_vertices": 22540,
+            "target_triangles": 44316,
+            "normalization": "none; input already contains the shared batch transform",
+            "local_global_initial_energy": 15549.83042380734,
+            "local_global_final_energy": 90.18147077416606,
+            "local_global_uv": {
+              "finite": true,
+              "positive_triangles": 44316,
+              "negative_triangles": 0,
+              "degenerate_triangles": 0,
+              "mixed_orientation": false,
+              "signed_double_area": {
+                "minimum": 3.285919970590509e-05,
+                "maximum": 9.89446067552383,
+                "count": 44316,
+                "finite": true
+              },
+              "global_overlap_check": "not_performed",
+              "self_intersection_check": "not_performed"
+            },
+            "parameterization_uv": {
+              "finite": true,
+              "positive_triangles": 44316,
+              "negative_triangles": 0,
+              "degenerate_triangles": 0,
+              "mixed_orientation": false,
+              "signed_double_area": {
+                "minimum": 3.309774180691132e-05,
+                "maximum": 9.895868896908022,
+                "count": 44316,
+                "finite": true
+              },
+              "global_overlap_check": "not_performed",
+              "self_intersection_check": "not_performed"
+            },
+            "parameterization_energies": {
+              "Full": 338.69890633563375,
+              "Fitting": 282.4612945701998,
+              "PhiRegularization": 4.132205122080578,
+              "AlphaRegularization": 1.0732602812754999,
+              "BendingRegularization": 51.03214636207788
+            },
+            "parameterization_gradient_norms": {
+              "Full": 62.60318002268639,
+              "Fitting": 2.4722313632237607,
+              "PhiRegularization": 59.14167415728079,
+              "AlphaRegularization": 6.225320089729392,
+              "BendingRegularization": 0.0018394332836106039
+            }
+          },
+          "solver_reports": [
+            {
+              "success": false,
+              "iterations": 4,
+              "energy": [
+                7161.95220373813,
+                6443.960136832999,
+                6320.369813541376,
+                6306.796803602279,
+                6304.441039719524
+              ],
+              "gradientNorm": [
+                563.5586378658346,
+                139556.39387238477,
+                36078.60775938006,
+                52908.34746282471,
+                62262.910427144496
+              ],
+              "freeGradientNorm": [
+                563.5586378658346,
+                139556.39387238477,
+                36078.60775938006,
+                52908.34746282471,
+                62262.910427144496
+              ],
+              "stepLength": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "success": false,
+              "iterations": 0,
+              "energy": [
+                1211.2650058024308
+              ],
+              "gradientNorm": [
+                6226.563168748986
+              ],
+              "freeGradientNorm": [
+                6226.563168748986
+              ],
+              "stepLength": [
+                0.0
+              ]
+            },
+            {
+              "success": false,
+              "iterations": 0,
+              "energy": [
+                538.6445340520721
+              ],
+              "gradientNorm": [
+                622.9278298915697
+              ],
+              "freeGradientNorm": [
+                622.9278298915697
+              ],
+              "stepLength": [
+                0.0
+              ]
+            },
+            {
+              "success": false,
+              "iterations": 0,
+              "energy": [
+                389.7310526977117
+              ],
+              "gradientNorm": [
+                62.60471727383854
+              ],
+              "freeGradientNorm": [
+                62.60471727383854
+              ],
+              "stepLength": [
+                0.0
+              ]
+            },
+            {
+              "success": false,
+              "iterations": 0,
+              "energy": [
+                338.69890633563375
+              ],
+              "gradientNorm": [
+                62.603179852405944
+              ],
+              "freeGradientNorm": [
+                62.603179852405944
+              ],
+              "stepLength": [
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "stripe_field",
+          "at": "2026-10-25T02:42:37.973595+00:00"
+        },
+        {
+          "stage": "contours",
+          "at": "2026-10-25T02:42:40.334048+00:00"
+        },
+        {
+          "stage": "sheet_meshing",
+          "at": "2026-10-25T02:42:41.300555+00:00"
+        },
+        {
+          "stage": "unattracted_inflation",
+          "at": "2026-10-25T02:42:43.055921+00:00"
+        },
+        {
+          "stage": "unattracted_inflation",
+          "at": "2026-10-25T02:42:43.754220+00:00",
+          "chunk": 1,
+          "solver": {
+            "success": false,
+            "iterations": 10,
+            "energy": [
+              631.9623717491799,
+              -2026.5715062004529,
+              -3480.605299047436,
+              -4347.542340389087,
+              -7088.9175390916,
+              -9333.501259051978,
+              -12131.79320290699,
+              -15659.547239009788,
+              -15922.054681929227,
+              -19311.7501344637,
+              -20970.671973998695
+            ],
+            "gradientNorm": [
+              111.98140305772188,
+              300.05945345616306,
+              354.7725543366236,
+              587.2621861196164,
+              549.7898756894116,
+              611.8776736355044,
+              520.10173581849,
+              422.03573085830476,
+              546.5961686011084,
+              329.3106943133579,
+              310.79874580966214
+            ],
+            "freeGradientNorm": [
+              111.98140305772188,
+              300.05945345616306,
+              354.7725543366236,
+              587.2621861196164,
+              549.7898756894116,
+              611.8776736355044,
+              520.10173581849,
+              422.03573085830476,
+              546.5961686011084,
+              329.3106943133579,
+              310.79874580966214
+            ],
+            "stepLength": [
+              1.0,
+              0.25,
+              1.0,
+              0.5,
+              1.0,
+              0.25,
+              1.0,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "stage": "unattracted_inflation",
+          "at": "2026-10-25T02:42:44.426750+00:00",
+          "chunk": 2,
+          "solver": {
+            "success": false,
+            "iterations": 10,
+            "energy": [
+              -20970.671973998695,
+              -22762.20416474836,
+              -23055.82044817357,
+              -24034.3425559449,
+              -24046.41806253358,
+              -24306.193716640908,
+              -24388.660457333324,
+              -24443.549600060494,
+              -24450.400087406484,
+              -24462.607785255375,
+              -24462.82141387683
+            ],
+            "gradientNorm": [
+              310.79874580966214,
+              283.9888973483035,
+              244.81890815445553,
+              127.01119999821604,
+              131.120201437704,
+              81.1424160488096,
+              50.62657561628828,
+              24.64653010914981,
+              28.090137584624383,
+              13.652049792796518,
+              19.97448376082804
+            ],
+            "freeGradientNorm": [
+              310.79874580966214,
+              283.9888973483035,
+              244.81890815445553,
+              127.01119999821604,
+              131.120201437704,
+              81.1424160488096,
+              50.62657561628828,
+              24.64653010914981,
+              28.090137584624383,
+              13.652049792796518,
+              19.97448376082804
+            ],
+            "stepLength": [
+              1.0,
+              0.5,
+              1.0,
+              0.125,
+              1.0,
+              0.5,
+              1.0,
+              0.5,
+              1.0,
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "stage": "unattracted_inflation",
+          "at": "2026-10-25T02:42:44.982488+00:00",
+          "chunk": 3,
+          "solver": {
+            "success": false,
+            "iterations": 10,
+            "energy": [
+              -24462.82141387683,
+              -24464.558130538033,
+              -24467.16201320334,
+              -24467.802685207535,
+              -24467.913118669636,
+              -24468.49517325248,
+              -24468.799671311943,
+              -24468.800841386124,
+              -24468.83799459544,
+              -24468.878322555312,
+              -24468.881085801568
+            ],
+            "gradientNorm": [
+              19.97448376082804,
+              25.298518408451606,
+              11.724969478706454,
+              10.169713520101013,
+              14.467146200667347,
+              7.848822315069271,
+              2.3433398623243185,
+              2.3670406514089697,
+              1.749673874012199,
+              0.3663498896322072,
+              0.11176727140990789
+            ],
+            "freeGradientNorm": [
+              19.97448376082804,
+              25.298518408451606,
+              11.724969478706454,
+              10.169713520101013,
+              14.467146200667347,
+              7.848822315069271,
+              2.3433398623243185,
+              2.3670406514089697,
+              1.749673874012199,
+              0.3663498896322072,
+              0.11176727140990789
+            ],
+            "stepLength": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.5,
+              1.0,
+              0.015625,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "stage": "unattracted_inflation",
+          "at": "2026-10-25T02:42:45.305015+00:00",
+          "chunk": 4,
+          "solver": {
+            "success": true,
+            "iterations": 5,
+            "energy": [
+              -24468.881085801568,
+              -24468.881539992934,
+              -24468.88181580904,
+              -24468.88182062781,
+              -24468.88182063111,
+              -24468.881820631133
+            ],
+            "gradientNorm": [
+              0.11176727140990789,
+              0.06303160753172099,
+              0.010594811537392284,
+              0.0003137207764970883,
+              2.3220463640105748e-07,
+              7.757568933577501e-11
+            ],
+            "freeGradientNorm": [
+              0.11176727140990789,
+              0.06303160753172099,
+              0.010594811537392284,
+              0.0003137207764970883,
+              2.3220463640105748e-07,
+              7.757568933577501e-11
+            ],
+            "stepLength": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "stage": "attracted_inflation",
+          "at": "2026-10-25T02:42:45.439832+00:00"
+        },
+        {
+          "stage": "attracted_inflation",
+          "at": "2026-10-25T02:42:46.187816+00:00",
+          "chunk": 1,
+          "solver": {
+            "success": false,
+            "iterations": 10,
+            "energy": [
+              0.062073356299819235,
+              -0.19905673799957876,
+              -0.34188411405491403,
+              -0.4270191623856799,
+              -0.6963110830104416,
+              -0.9168143147847035,
+              -1.1916518280083968,
+              -1.5381034536541234,
+              -1.5637060915138867,
+              -1.896847438206176,
+              -2.059544666603733
+            ],
+            "gradientNorm": [
+              6.482476822841298,
+              17.37000394364524,
+              20.536421879530145,
+              33.99646047501553,
+              31.825641515253583,
+              35.4185171543881,
+              30.106251276252706,
+              24.433451684807608,
+              31.649184418449273,
+              19.065535556188145,
+              18.011904686020234
+            ],
+            "freeGradientNorm": [
+              6.482476822841298,
+              17.37000394364524,
+              20.536421879530145,
+              33.99646047501553,
+              31.825641515253583,
+              35.4185171543881,
+              30.106251276252706,
+              24.433451684807608,
+              31.649184418449273,
+              19.065535556188145,
+              18.011904686020234
+            ],
+            "stepLength": [
+              1.0,
+              0.25,
+              1.0,
+              0.5,
+              1.0,
+              0.25,
+              1.0,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "stage": "attracted_inflation",
+          "at": "2026-10-25T02:42:46.821216+00:00",
+          "chunk": 2,
+          "solver": {
+            "success": false,
+            "iterations": 10,
+            "energy": [
+              -2.059544666603733,
+              -2.236038694909902,
+              -2.264560942495618,
+              -2.360600615520459,
+              -2.361826990645551,
+              -2.387413129910487,
+              -2.395512396071147,
+              -2.4009019308678967,
+              -2.401569538135694,
+              -2.40276668430226,
+              -2.402787027105728
+            ],
+            "gradientNorm": [
+              18.011904686020234,
+              16.41251600721145,
+              14.17407606868168,
+              7.372640617821258,
+              7.6016878186675925,
+              4.695405644130287,
+              2.929858852766601,
+              1.4195496389977715,
+              1.6264463041518218,
+              0.7948376656974134,
+              1.1584429654693058
+            ],
+            "freeGradientNorm": [
+              18.011904686020234,
+              16.41251600721145,
+              14.17407606868168,
+              7.372640617821258,
+              7.6016878186675925,
+              4.695405644130287,
+              2.929858852766601,
+              1.4195496389977715,
+              1.6264463041518218,
+              0.7948376656974134,
+              1.1584429654693058
+            ],
+            "stepLength": [
+              1.0,
+              0.5,
+              1.0,
+              0.125,
+              1.0,
+              0.5,
+              1.0,
+              0.5,
+              1.0,
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "stage": "attracted_inflation",
+          "at": "2026-10-25T02:42:47.363581+00:00",
+          "chunk": 3,
+          "solver": {
+            "success": false,
+            "iterations": 10,
+            "energy": [
+              -2.402787027105728,
+              -2.4029685866385377,
+              -2.40321209071304,
+              -2.40327593649558,
+              -2.4032867684409913,
+              -2.403343570815933,
+              -2.403373264830622,
+              -2.4033733777773105,
+              -2.403376802896392,
+              -2.403380957076411,
+              -2.4033812252425633
+            ],
+            "gradientNorm": [
+              1.1584429654693058,
+              1.4276560381363659,
+              0.6811015505825214,
+              0.5873761802803595,
+              0.8347280650132104,
+              0.4528905565080395,
+              0.13532890168411396,
+              0.13676062065946834,
+              0.10340510631459189,
+              0.02113859517893862,
+              0.0062448166919075124
+            ],
+            "freeGradientNorm": [
+              1.1584429654693058,
+              1.4276560381363659,
+              0.6811015505825214,
+              0.5873761802803595,
+              0.8347280650132104,
+              0.4528905565080395,
+              0.13532890168411396,
+              0.13676062065946834,
+              0.10340510631459189,
+              0.02113859517893862,
+              0.0062448166919075124
+            ],
+            "stepLength": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.5,
+              1.0,
+              0.015625,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "stage": "attracted_inflation",
+          "at": "2026-10-25T02:42:47.623396+00:00",
+          "chunk": 4,
+          "solver": {
+            "success": true,
+            "iterations": 4,
+            "energy": [
+              -2.4033812252425633,
+              -2.403381268364996,
+              -2.4033812954448237,
+              -2.403381295918281,
+              -2.4033812959186056
+            ],
+            "gradientNorm": [
+              0.0062448166919075124,
+              0.003648968446451639,
+              0.0006133911069639925,
+              1.8036753343677623e-05,
+              1.3443774915543044e-08
+            ],
+            "freeGradientNorm": [
+              0.0062448166919075124,
+              0.003648968446451639,
+              0.0006133911069639925,
+              1.8036753343677623e-05,
+              1.3443774915543044e-08
+            ],
+            "stepLength": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "stage": "design_optimizer_initialization",
+          "at": "2026-10-25T02:42:47.624881+00:00"
+        },
+        {
+          "stage": "design_optimization",
+          "at": "2026-10-25T02:42:47.798147+00:00",
+          "pass_index": 1
+        },
+        {
+          "stage": "design_optimization_result",
+          "at": "2026-10-25T02:49:14.992341+00:00",
+          "pass_index": 1,
+          "solver": {
+            "status": "unknown",
+            "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+            "reason": "PySheetOptimizer.optimize returns a termination message, not the SciPy success/status fields",
+            "recorded_iterations": 1834
+          }
+        },
+        {
+          "stage": "design_optimization",
+          "at": "2026-10-25T02:49:14.995072+00:00",
+          "pass_index": 2
+        },
+        {
+          "stage": "design_optimization_result",
+          "at": "2026-10-25T02:51:52.391379+00:00",
+          "pass_index": 2,
+          "solver": {
+            "status": "unknown",
+            "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+            "reason": "PySheetOptimizer.optimize returns a termination message, not the SciPy success/status fields",
+            "recorded_iterations": 2834
+          }
+        },
+        {
+          "stage": "final_reequilibration",
+          "at": "2026-10-25T02:51:52.402843+00:00"
+        },
+        {
+          "stage": "final_reequilibration_result",
+          "at": "2026-10-25T02:51:52.586130+00:00",
+          "solver": {
+            "success": true,
+            "iterations": 2,
+            "energy": [
+              -2.4241448545502773,
+              -2.4241448549259954,
+              -2.4241448549264937
+            ],
+            "gradientNorm": [
+              2.4218473842167507e-05,
+              1.1871483441897722e-05,
+              1.2847648172552533e-08
+            ],
+            "freeGradientNorm": [
+              2.4218473842167507e-05,
+              1.1871483441897722e-05,
+              1.2847648172552533e-08
+            ],
+            "stepLength": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "stage": "final_diagnostics",
+          "at": "2026-10-25T02:51:52.753833+00:00",
+          "diagnostics": {
+            "settings": {
+              "loop_subdivisions": 1,
+              "local_global_iterations": 1001,
+              "local_global_alpha_min": 1.4,
+              "local_global_alpha_max": 1.5707963267948966,
+              "rparam_niter": 2000,
+              "rparam_schedule": [
+                [
+                  100,
+                  10,
+                  500
+                ],
+                [
+                  10,
+                  1,
+                  250
+                ],
+                [
+                  1,
+                  0.1,
+                  125
+                ],
+                [
+                  0.1,
+                  0.01,
+                  62.5
+                ],
+                [
+                  0.1,
+                  0.01,
+                  31.25
+                ]
+              ],
+              "upsample_subdivisions": 1,
+              "stripe_frequency": 0.15,
+              "target_edge_spacing": 4.0,
+              "min_contour_length": 10.0,
+              "tri_area": 8.0,
+              "pressure": 0.025,
+              "inflation_niter": 2000,
+              "inflation_iterations_per_output": 10,
+              "attraction_weight": 1e-05,
+              "final_attraction_weight": 1e-08,
+              "design_max_iterations": 1000,
+              "design_passes": 2,
+              "interior_weight": 0.05,
+              "compression_penalty_weight": 1e-06,
+              "display": false,
+              "verify_saved_state": true,
+              "reload_timeout_seconds": 300,
+              "diagnostic_channel_triangulation": false
+            },
+            "regularized_stretch_bounds": [
+              1.4098490006173308,
+              1.4859772889704024
+            ],
+            "target_area": 94338.572213014,
+            "target_vertices": 22540,
+            "target_triangles": 44316,
+            "normalization": "none; input already contains the shared batch transform",
+            "local_global_initial_energy": 15549.83042380734,
+            "local_global_final_energy": 90.18147077416606,
+            "local_global_uv": {
+              "finite": true,
+              "positive_triangles": 44316,
+              "negative_triangles": 0,
+              "degenerate_triangles": 0,
+              "mixed_orientation": false,
+              "signed_double_area": {
+                "minimum": 3.285919970590509e-05,
+                "maximum": 9.89446067552383,
+                "count": 44316,
+                "finite": true
+              },
+              "global_overlap_check": "not_performed",
+              "self_intersection_check": "not_performed"
+            },
+            "parameterization_uv": {
+              "finite": true,
+              "positive_triangles": 44316,
+              "negative_triangles": 0,
+              "degenerate_triangles": 0,
+              "mixed_orientation": false,
+              "signed_double_area": {
+                "minimum": 3.309774180691132e-05,
+                "maximum": 9.895868896908022,
+                "count": 44316,
+                "finite": true
+              },
+              "global_overlap_check": "not_performed",
+              "self_intersection_check": "not_performed"
+            },
+            "parameterization_energies": {
+              "Full": 338.69890633563375,
+              "Fitting": 282.4612945701998,
+              "PhiRegularization": 4.132205122080578,
+              "AlphaRegularization": 1.0732602812754999,
+              "BendingRegularization": 51.03214636207788
+            },
+            "parameterization_gradient_norms": {
+              "Full": 62.60318002268639,
+              "Fitting": 2.4722313632237607,
+              "PhiRegularization": 59.14167415728079,
+              "AlphaRegularization": 6.225320089729392,
+              "BendingRegularization": 0.0018394332836106039
+            },
+            "contour_points": 2194,
+            "contour_edges": 2222,
+            "sheet_vertices": 12045,
+            "sheet_triangles": 23760,
+            "wall_vertices": 2194,
+            "fixed_boundary_condition": "boundaries.getBoundaryVars: sheet 0, all mesh boundary vertices, xyz; fused boundary shares variables with sheet 1",
+            "fixed_equilibrium_variable_count": 984,
+            "unattracted_strain": {
+              "minimum": -0.9795500466496982,
+              "maximum": 0.07776036769091399,
+              "count": 95040,
+              "finite": true
+            },
+            "design_energies": {
+              "Full": 0.3509079465509004,
+              "Fitting": 0.2957375707675867,
+              "CollapseBarrier": 3.570159014988801e-05,
+              "Smoothing": 0.05513464290003384,
+              "CompressionPenalty": 3.129312999323049e-08
+            },
+            "design_gradient_norms": {
+              "Full": 0.11590392116061371,
+              "Fitting": 0.0668052983769895,
+              "CollapseBarrier": 0.11643286220145321,
+              "Smoothing": 0.07842793589512143,
+              "CompressionPenalty": 1.2998963663430867e-08
+            },
+            "final_tube_volume": 1001633.568610391,
+            "final_volume_unit": "design_unit^3",
+            "required_liquid_volume": {
+              "status": "unavailable",
+              "reason": "Thermodynamic conversion requires explicit material, temperature and physical unit assumptions; not inferred from geometry"
+            },
+            "final_strain": {
+              "minimum": -0.9743345924818773,
+              "maximum": 0.08045107974447374,
+              "count": 95040,
+              "finite": true
+            },
+            "final_inflation_energies": {
+              "Full": -2.4241448549264937,
+              "Simulation": -2.424144857884624,
+              "Fitting": 2.9581302503738034e-09
+            },
+            "final_inflation_gradient_norms": {
+              "Full": 0.7108042679771026,
+              "Simulation": 0.7108042679771032,
+              "Fitting": 2.4245522052095005e-08
+            },
+            "fitter": {
+              "sample_set": "fused wall vertices, not midpoint-surface area samples",
+              "raw_energy": 177055.15657365049,
+              "definition": "0.5 sum_i undeformed_vertex_area_i * ||wall_position_i - closest_point_i||^2; boundary wall vertices project to target boundary; TargetAttractedInflation applies fittingWeight and nondimensionalization.fittingEnergyScale",
+              "hold_closest_points_fixed": true,
+              "distance_metric": false
+            }
+          }
+        },
+        {
+          "stage": "save_optimizer",
+          "at": "2026-10-25T02:51:52.755203+00:00"
+        },
+        {
+          "stage": "reload_optimizer",
+          "at": "2026-10-25T02:51:53.160706+00:00"
+        },
+        {
+          "stage": "reload_optimizer_result",
+          "at": "2026-10-25T02:51:54.178847+00:00",
+          "verification": {
+            "status": "failed",
+            "returncode": -11,
+            "message": "Existing native optimizer loader terminated in an isolated process",
+            "signal": 11,
+            "isolation": "subprocess",
+            "log_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_/part_000/reload.log",
+            "exact_equilibrium_snapshot": "final_surface.npz: target_attracted_variables"
+          }
+        },
+        {
+          "stage": "fabrication",
+          "at": "2026-10-25T02:51:54.180755+00:00"
+        },
+        {
+          "stage": "pipeline_finished",
+          "at": "2026-10-25T02:51:54.330819+00:00",
+          "fabrication": {
+            "status": "failed",
+            "exception_type": "GEOSException",
+            "message": "TopologyException: unable to assign free hole to a shell at 132.96691218038174 -159.95017782017231",
+            "traceback": "Traceback (most recent call last):\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py\", line 623, in run_pipeline\n    fabrication = export_fabrication(sheet_opt, uv, config, destination)\n  File \"/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py\", line 245, in export_fabrication\n    fabrication.writeFabricationData(\n  File \"/Users/ryosukemotobayashi/Inflatables/python/fabrication.py\", line 493, in writeFabricationData\n    wdf(outFile(f'{name}.wall_boundaries.svg'), bdryLoops, basePlate=False, fuseSeamWidth=fuseSeamWidth, isMappedBoundary=False)\n  File \"/Users/ryosukemotobayashi/Inflatables/python/fabrication.py\", line 485, in <lambda>\n    write_design_file(path, bloops, scale, channelMargin, tabMargin,\n  File \"/Users/ryosukemotobayashi/Inflatables/python/fabrication.py\", line 350, in write_design_file\n    outerBoundary = utils.unionPolygons([sheetWithOuterChannelAndCutLine] + tabPolygons)\n  File \"/Users/ryosukemotobayashi/Inflatables/python/utils.py\", line 303, in unionPolygons\n    return shapely.ops.unary_union([asGeometry(p) for p in polygons])\n  File \"/Users/ryosukemotobayashi/Inflatables/.venv/lib/python3.10/site-packages/shapely/ops.py\", line 117, in unary_union\n    return shapely.union_all(geoms, axis=None)\n  File \"/Users/ryosukemotobayashi/Inflatables/.venv/lib/python3.10/site-packages/shapely/decorators.py\", line 173, in wrapper\n    result = func(*args, **kwargs)\n  File \"/Users/ryosukemotobayashi/Inflatables/.venv/lib/python3.10/site-packages/shapely/decorators.py\", line 88, in wrapped\n    return func(*args, **kwargs)\n  File \"/Users/ryosukemotobayashi/Inflatables/.venv/lib/python3.10/site-packages/shapely/set_operations.py\", line 553, in union_all\n    return lib.unary_union(collections, **kwargs)\nshapely.errors.GEOSException: TopologyException: unable to assign free hole to a shell at 132.96691218038174 -159.95017782017231\n",
+            "path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_/part_000/fabrication"
+          }
+        },
+        {
+          "stage": "shape_evaluation",
+          "at": "2026-10-25T02:51:54.343635+00:00"
+        },
+        {
+          "stage": "finished",
+          "at": "2026-10-25T02:51:55.630796+00:00"
+        }
+      ],
+      "design_target_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_/part_000/design_target.npz",
+      "final_surface_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_/part_000/final_surface.npz",
+      "optimizer_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_/part_000/sheet_opt.pkl.gz",
+      "surface_construction": "arithmetic midpoint of corresponding sheet 0/1 vertices via InflatableSheet.varIdx, shared sheet.mesh triangles; verified against getDeformedVtxPosition and fused variable indices",
+      "final_fitting_weight": 1e-08,
+      "boundary_conditions": "boundaries.getBoundaryVars: sheet 0, all mesh boundary vertices, xyz; fused boundary shares variables with sheet 1",
+      "diagnostics": {
+        "settings": {
+          "loop_subdivisions": 1,
+          "local_global_iterations": 1001,
+          "local_global_alpha_min": 1.4,
+          "local_global_alpha_max": 1.5707963267948966,
+          "rparam_niter": 2000,
+          "rparam_schedule": [
+            [
+              100,
+              10,
+              500
+            ],
+            [
+              10,
+              1,
+              250
+            ],
+            [
+              1,
+              0.1,
+              125
+            ],
+            [
+              0.1,
+              0.01,
+              62.5
+            ],
+            [
+              0.1,
+              0.01,
+              31.25
+            ]
+          ],
+          "upsample_subdivisions": 1,
+          "stripe_frequency": 0.15,
+          "target_edge_spacing": 4.0,
+          "min_contour_length": 10.0,
+          "tri_area": 8.0,
+          "pressure": 0.025,
+          "inflation_niter": 2000,
+          "inflation_iterations_per_output": 10,
+          "attraction_weight": 1e-05,
+          "final_attraction_weight": 1e-08,
+          "design_max_iterations": 1000,
+          "design_passes": 2,
+          "interior_weight": 0.05,
+          "compression_penalty_weight": 1e-06,
+          "display": false,
+          "verify_saved_state": true,
+          "reload_timeout_seconds": 300,
+          "diagnostic_channel_triangulation": false
+        },
+        "regularized_stretch_bounds": [
+          1.4098490006173308,
+          1.4859772889704024
+        ],
+        "target_area": 94338.572213014,
+        "target_vertices": 22540,
+        "target_triangles": 44316,
+        "normalization": "none; input already contains the shared batch transform",
+        "local_global_initial_energy": 15549.83042380734,
+        "local_global_final_energy": 90.18147077416606,
+        "local_global_uv": {
+          "finite": true,
+          "positive_triangles": 44316,
+          "negative_triangles": 0,
+          "degenerate_triangles": 0,
+          "mixed_orientation": false,
+          "signed_double_area": {
+            "minimum": 3.285919970590509e-05,
+            "maximum": 9.89446067552383,
+            "count": 44316,
+            "finite": true
+          },
+          "global_overlap_check": "not_performed",
+          "self_intersection_check": "not_performed"
+        },
+        "parameterization_uv": {
+          "finite": true,
+          "positive_triangles": 44316,
+          "negative_triangles": 0,
+          "degenerate_triangles": 0,
+          "mixed_orientation": false,
+          "signed_double_area": {
+            "minimum": 3.309774180691132e-05,
+            "maximum": 9.895868896908022,
+            "count": 44316,
+            "finite": true
+          },
+          "global_overlap_check": "not_performed",
+          "self_intersection_check": "not_performed"
+        },
+        "parameterization_energies": {
+          "Full": 338.69890633563375,
+          "Fitting": 282.4612945701998,
+          "PhiRegularization": 4.132205122080578,
+          "AlphaRegularization": 1.0732602812754999,
+          "BendingRegularization": 51.03214636207788
+        },
+        "parameterization_gradient_norms": {
+          "Full": 62.60318002268639,
+          "Fitting": 2.4722313632237607,
+          "PhiRegularization": 59.14167415728079,
+          "AlphaRegularization": 6.225320089729392,
+          "BendingRegularization": 0.0018394332836106039
+        },
+        "contour_points": 2194,
+        "contour_edges": 2222,
+        "sheet_vertices": 12045,
+        "sheet_triangles": 23760,
+        "wall_vertices": 2194,
+        "fixed_boundary_condition": "boundaries.getBoundaryVars: sheet 0, all mesh boundary vertices, xyz; fused boundary shares variables with sheet 1",
+        "fixed_equilibrium_variable_count": 984,
+        "unattracted_strain": {
+          "minimum": -0.9795500466496982,
+          "maximum": 0.07776036769091399,
+          "count": 95040,
+          "finite": true
+        },
+        "design_energies": {
+          "Full": 0.3509079465509004,
+          "Fitting": 0.2957375707675867,
+          "CollapseBarrier": 3.570159014988801e-05,
+          "Smoothing": 0.05513464290003384,
+          "CompressionPenalty": 3.129312999323049e-08
+        },
+        "design_gradient_norms": {
+          "Full": 0.11590392116061371,
+          "Fitting": 0.0668052983769895,
+          "CollapseBarrier": 0.11643286220145321,
+          "Smoothing": 0.07842793589512143,
+          "CompressionPenalty": 1.2998963663430867e-08
+        },
+        "final_tube_volume": 1001633.568610391,
+        "final_volume_unit": "design_unit^3",
+        "required_liquid_volume": {
+          "status": "unavailable",
+          "reason": "Thermodynamic conversion requires explicit material, temperature and physical unit assumptions; not inferred from geometry"
+        },
+        "final_strain": {
+          "minimum": -0.9743345924818773,
+          "maximum": 0.08045107974447374,
+          "count": 95040,
+          "finite": true
+        },
+        "final_inflation_energies": {
+          "Full": -2.4241448549264937,
+          "Simulation": -2.424144857884624,
+          "Fitting": 2.9581302503738034e-09
+        },
+        "final_inflation_gradient_norms": {
+          "Full": 0.7108042679771026,
+          "Simulation": 0.7108042679771032,
+          "Fitting": 2.4245522052095005e-08
+        },
+        "fitter": {
+          "sample_set": "fused wall vertices, not midpoint-surface area samples",
+          "raw_energy": 177055.15657365049,
+          "definition": "0.5 sum_i undeformed_vertex_area_i * ||wall_position_i - closest_point_i||^2; boundary wall vertices project to target boundary; TargetAttractedInflation applies fittingWeight and nondimensionalization.fittingEnergyScale",
+          "hold_closest_points_fixed": true,
+          "distance_metric": false
+        },
+        "saved_state_verification": {
+          "status": "failed",
+          "returncode": -11,
+          "message": "Existing native optimizer loader terminated in an isolated process",
+          "signal": 11,
+          "isolation": "subprocess",
+          "log_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_/part_000/reload.log",
+          "exact_equilibrium_snapshot": "final_surface.npz: target_attracted_variables"
+        }
+      },
+      "plot": {
+        "status": "completed",
+        "path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T024230Z_kvbgjdw_/part_000/shape_error.png"
+      },
+      "finished_at": "2026-10-25T02:51:55.632920+00:00"
+    },
+    {
+      "part_id": "negative",
+      "status": "pending",
+      "metrics": null,
+      "unit": "design_unit",
+      "surface_kind": "mid_surface",
+      "target_area": null,
+      "input_target_area": 86533.30839121301
+    }
+  ],
+  "aggregate": {
+    "valid": true,
+    "groups": [
+      {
+        "definition": "area_uniform_triangle_surface_distance_v1",
+        "unit": "design_unit",
+        "surface_kind": "mid_surface",
+        "part_ids": [
+          "positive"
+        ],
+        "missing_part_ids": [
+          "negative"
+        ],
+        "compatible_part_ids": [
+          "positive",
+          "negative"
+        ],
+        "forward": {
+          "valid": true,
+          "rms": 2.678859478718249,
+          "source_area": 96015.15139428836,
+          "sample_count": 10000,
+          "part_ids": [
+            "positive"
+          ],
+          "missing_part_ids": [
+            "negative"
+          ]
+        },
+        "reverse": {
+          "valid": true,
+          "rms": 2.654957067398341,
+          "source_area": 94338.572213014,
+          "sample_count": 10000,
+          "part_ids": [
+            "positive"
+          ],
+          "missing_part_ids": [
+            "negative"
+          ]
+        },
+        "evaluated_target_area": 94338.572213014,
+        "expected_target_area": null,
+        "target_area_coverage": null,
+        "unknown_target_area_part_ids": [
+          "negative"
+        ]
+      }
+    ],
+    "part_ids": [
+      "positive",
+      "negative"
+    ],
+    "missing_part_ids": [
+      "negative"
+    ],
+    "forward_rms": 2.678859478718249,
+    "reverse_rms": 2.654957067398341
+  }
+}

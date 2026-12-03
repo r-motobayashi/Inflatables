@@ -1,0 +1,37 @@
+{
+  "comparison_target_source": "unrepaired_reference_cut",
+  "coverage": {
+    "A_input": 21.416712838846767,
+    "A_parts_input": 21.41671283884677,
+    "limitations": "Floating point geometric checks, no complete self-intersection test",
+    "max_source_face_relative_area_residual": 1.5709196645072506e-15,
+    "per_source_face_area_checked": true,
+    "provenance_verified": true,
+    "relative_area_residual": 1.6588510596996943e-16,
+    "source_face_nonoverlap_checked": true,
+    "verified": true
+  },
+  "cut_length_design": 580.3473761160645,
+  "cut_metadata_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/reference_cut/cut_metadata.json",
+  "expected_ids": [
+    "positive",
+    "negative"
+  ],
+  "parts": [
+    {
+      "area_design": 38549.04999767781,
+      "npz_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/preparation/part_000.npz",
+      "npz_sha256": "309c0786996d6b89fa59227c645d296ebb8cb864aa881dc81c4dba9f1bcfad3f",
+      "part_id": "positive",
+      "solver_input_hash": "ffdfa113e657964f47d4e94d7104c9bdf1fbe65ac2df8c4b0ea5220579ec65f9"
+    },
+    {
+      "area_design": 38551.116222170494,
+      "npz_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/ellipsoide_cut_2_unrepaired_reference/inputs/candidates/saved_000/preparation/part_001.npz",
+      "npz_sha256": "a32a569b01f5690c917f42974a0783b105ce8c1536ee8adb84b1e0a04177c97c",
+      "part_id": "negative",
+      "solver_input_hash": "9f727c9c41270b98ca662d24728ad5713ea46074ba9182856b634b66cdcbbcfb"
+    }
+  ],
+  "schema_version": 1
+}

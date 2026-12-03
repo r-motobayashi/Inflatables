@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "argv": [
+    "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+    "--input",
+    "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/original.msh",
+    "--point",
+    "3.3485352580742145e-06",
+    "0.0003484136221805212",
+    "0.0",
+    "--normal",
+    "1.0",
+    "0.0",
+    "0.0",
+    "--output-dir",
+    "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/saved_comparison_002/inputs/candidates/saved_000/reference_cut",
+    "--epsilon",
+    "4.897102457898172e-09",
+    "--no-repair"
+  ],
+  "shell": false,
+  "cwd": "/Users/ryosukemotobayashi/Inflatables",
+  "environment": {
+    "MESHFEM_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "timeout_seconds": 120,
+  "identity": {
+    "executable": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/build/mesh_plane_cut",
+    "sha256": "5f30b9eb09b301cc2fca93afd58225bf70422e8552362dee7624ca35535f9bbe",
+    "source_hashes": {
+      "mesh_plane_cut/src/BoundaryRepair.cc": "9a409602bb4eba2b053fe61be362ffd6ff3514600cc0683f25256e19b0f6f31c",
+      "mesh_plane_cut/src/MSH22Reader.cc": "c1e9e8cfe36ed49c57b3fefc31555c10a418c6b4fa40846ed078a71d5ffbcc8d",
+      "mesh_plane_cut/src/MSH22Writer.cc": "80ec6058987edda0e36a2297a927e8dbd899ac4d0f03e40af2c28265cdf34bd0",
+      "mesh_plane_cut/src/Metadata.cc": "d5ae4bdf0df49badb9774b940734aecc4dd0aaff0e05615735c90335ff77a882",
+      "mesh_plane_cut/src/PlaneCutter.cc": "f04029b01d7c8e714459931fd4baded817c5c08d04419bb20318b39897df9fa5",
+      "mesh_plane_cut/src/Reindexer.cc": "0b8b6b118e84a63f63028611b033b153576d62460a0f79f88eeea35f48172f36",
+      "mesh_plane_cut/src/Validation.cc": "2e68aa6f7583b88a0fa38344c3c94722d027f7dd2bb12495ac4b89fa034e04a6",
+      "mesh_plane_cut/src/main.cc": "4edcf8718af2bb6b18c99ba2c25b4c194f0dab6ad0b615b7d7b54a198441150c",
+      "mesh_plane_cut/include/mesh_plane_cut/mesh_plane_cut.hh": "524718f3a29eda50380d10ef033ca5188e7ac065e6540470c759008c704183bc"
+    },
+    "source_build_match": "not_verified",
+    "build_info": {
+      "executable_size": 182368
+    }
+  }
+}

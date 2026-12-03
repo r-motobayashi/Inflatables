@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "821929369362a1996b1af392cf6ba5c043644369887c2779cee37ebb1b43ff2c",
+    "part_000/design_target.npz": "4c205a7cca51f73d1a49c111e90940afeb30fd7dbd54b0c89286b4e96ed618c4",
+    "part_000/final_surface.npz": "6ad4c31a921b82e363c6a02eea9e6770c30476fa71483207c0ff7e939bedc87f",
+    "part_000/input_info.json": "56e31240a5d8d248adb3615551c2ee064603cbd3fab867b3345ec921170d79c1",
+    "part_000/input_target.npz": "d50d66a5f2c6d1859d9d209c1e970af49fbbbf11593ae67b955c651172cef869",
+    "part_000/metrics.json": "7e295656ecd0b8e3e6e9100d3b701263a4f6849b32f76bf7ae8637028857b457",
+    "part_000/metrics_input_target.json": "808f71faa53af9de1587a502ed0ddcd1cfbc78289dabc3c8c2e78eda46877b7c",
+    "part_000/pipeline_result.json": "f77b1f5bcc000cb07e2171a8091406474eda73dce65bf1e412643fcf1d267c56",
+    "part_000/status.json": "0043c84a95c3d392c9d9382a56e970ec17c92fe4eb3681edae24ad5a13f27b00",
+    "part_001/design_target.npz": "5bf44ba275cd6d9daed9983d572c99c8f8187ee8dc478a9cd6b8a3fba94e9cd1",
+    "part_001/final_surface.npz": "d531b08d9c5756fb440e8acf034fce132fe0ab69e5f7e7abf24278a0e43e36b5",
+    "part_001/input_info.json": "a93848ef8ec935393724a4cba945ba434906d8f2389aea217db42fa59929b7a3",
+    "part_001/input_target.npz": "6ad2075e1f82542359c3c3c4412f5f1b0f9fb147813fb24bffe644cc68c42413",
+    "part_001/metrics.json": "1fd6cfccdd4e331c946b577b933777931a7ce48e842df395e91380b7ca820934",
+    "part_001/metrics_input_target.json": "6afecef8e005e3d09b32218f3564f13947c28287eac4eebabf7b9f2e7191c36b",
+    "part_001/pipeline_result.json": "d9046085da77c0d0a1f0358921bd5b5a52caf26e5900bcb8046b387c97760aa8",
+    "part_001/status.json": "fbc137f3a9318c25336d565e8211535dfd1869baa155078edf0f60810d6cc317",
+    "source_manifest.json": "0639346f0f344cdc70e0eaabd7b93963e5833621ee1bc75e213722e9c65ea453",
+    "summary.json": "80be1ab3cb27c63bd08114d21dd0b081c7e1c2bec22c5eb763c2aa4427ff0db0"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "0639346f0f344cdc70e0eaabd7b93963e5833621ee1bc75e213722e9c65ea453"
+}

@@ -1,0 +1,19 @@
+{
+  "files": {
+    "config.json": "c935f1d56b4c2a85e681d0a815887564ad5db0da9ffde9f99bfdb649ff3a9393",
+    "part_000/design_target.npz": "5b7bddcbcaf641756d360b456764a5c025e8467d8da648b548bc4556f00486bb",
+    "part_000/final_surface.npz": "986b39875eae9bfb3f6a4241452bf12692cdffa837636a75e407ee5f9c4d6ccc",
+    "part_000/input_info.json": "1c888e89641e7976b14f4abea11353bf695f8e2991f71a8d5d18e42350fa2aec",
+    "part_000/input_target.npz": "1cf17c92de4f7b42d98a5f32708adbdad75daac01fb03236a0c2a30ba88af2cd",
+    "part_000/metrics.json": "9f8f2a51a087f9881aee60ae7b2a3f5d172593f6121d56cc724b998d004563d5",
+    "part_000/metrics_input_target.json": "b9e7ea3dc483c4108860457a23b4adc1f54cbbb20adf93234bed9ba71c11c64b",
+    "part_000/pipeline_result.json": "abc28207bdd27067059cb23160ba3f689dc8bbc7b12e6333275c398983cebf9a",
+    "part_000/status.json": "1f891304deb78d383f970fe08bca4d1e6798b9c8024875bf2a23cbddbe06ff81",
+    "part_001/input_info.json": "c67138dbb29847a0bfca519dd1676cb9671bc994302ef73a4fd83edcddb2c0a0",
+    "part_001/status.json": "a09755bd84ae5756b464c63f0d445a04e34388698041483c8ab58e6da5a7cb4f",
+    "source_manifest.json": "f04a320ed24eb58f2df52d2b740ae6d03a71ca9cf0cb4dba1222f93bc73dad99",
+    "summary.json": "8b9ebc6b746c50e039de153e6f3872eeced7343b169de5fd04e2cf2eb2a0cfe9"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "f04a320ed24eb58f2df52d2b740ae6d03a71ca9cf0cb4dba1222f93bc73dad99"
+}

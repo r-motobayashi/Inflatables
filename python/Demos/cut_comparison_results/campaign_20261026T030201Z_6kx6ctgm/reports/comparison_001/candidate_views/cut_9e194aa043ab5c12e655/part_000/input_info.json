@@ -1,0 +1,23 @@
+{
+  "common_transform": {
+    "distance_unit": "design_unit",
+    "formula": "x_design_input = scale * x_file + translation",
+    "input_unit": "unspecified",
+    "mode": "prototype",
+    "normalization_source": {
+      "object_scale": 240.0,
+      "path": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/examples/full_sphere.msh2",
+      "place_atop_floor": true,
+      "sha256": "ac1d72bdbaea69e6e315f863f418ebbe09a2897f109c6f3f5226976bd698c066"
+    },
+    "scale": 120.0,
+    "translation": [
+      -0.0,
+      -0.0,
+      120.0
+    ]
+  },
+  "derived_missing_placeholder": true,
+  "part_id": "positive",
+  "schema_version": 1
+}

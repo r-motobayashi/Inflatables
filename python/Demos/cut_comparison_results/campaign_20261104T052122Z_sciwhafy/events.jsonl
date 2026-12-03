@@ -1,0 +1,11 @@
+{"at":"2026-11-04T05:21:23.335887+00:00","candidate_count":9,"event":"prepare_started","schema_version":1}
+{"at":"2026-11-04T05:21:26.007426+00:00","candidate_id":"cut_1eb2e17e669a5528d0aa","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-11-04T05:21:28.662110+00:00","candidate_id":"cut_3b534255d1ebc4bcf44f","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-11-04T05:21:31.346187+00:00","candidate_id":"cut_4d52d721391e652fecf9","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-11-04T05:21:33.949961+00:00","candidate_id":"cut_56930cad6358bbf16d04","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-11-04T05:21:36.615390+00:00","candidate_id":"cut_754ac0548f218bdc1dc2","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-11-04T05:21:39.241372+00:00","candidate_id":"cut_79f8fe1a5f1d732f2f70","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-11-04T05:21:42.178903+00:00","candidate_id":"cut_9e194aa043ab5c12e655","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-11-04T05:21:44.981236+00:00","candidate_id":"cut_baa270a282ea0befae6f","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-11-04T05:21:47.685050+00:00","candidate_id":"cut_f5da823403acdb0df962","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-11-04T05:21:47.688691+00:00","budget_exceeded":false,"event":"prepare_finished","schema_version":1,"total_parts":18}

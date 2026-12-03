@@ -1,0 +1,4 @@
+{"at":"2026-10-25T13:57:46.952100+00:00","candidate_count":1,"event":"prepare_started","schema_version":1}
+{"at":"2026-10-25T13:57:49.434661+00:00","candidate_id":"cut_56930cad6358bbf16d04","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-10-25T13:57:49.435403+00:00","budget_exceeded":false,"event":"prepare_finished","schema_version":1,"total_parts":2}
+{"at":"2026-10-25T13:57:50.072372+00:00","candidate_id":"cut_56930cad6358bbf16d04","event":"legacy_reference_imported","schema_version":1,"source_run":"/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn"}

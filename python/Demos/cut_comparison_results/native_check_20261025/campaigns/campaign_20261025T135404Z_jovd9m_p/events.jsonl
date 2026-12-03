@@ -1,0 +1,10 @@
+{"at":"2026-10-25T13:54:04.754236+00:00","candidate_count":3,"event":"prepare_started","schema_version":1}
+{"at":"2026-10-25T13:54:04.784845+00:00","candidate_id":"cut_675c7432040bc5b652c9","cut":"no_effective_split","event":"candidate_prepared","precheck":"rejected","schema_version":1}
+{"at":"2026-10-25T13:54:04.829869+00:00","candidate_id":"cut_d56ecd12cd0ae0633f86","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-10-25T13:54:04.875719+00:00","candidate_id":"cut_fb17f2c2e9f04dfc3cbd","cut":"valid","event":"candidate_prepared","precheck":"accepted","schema_version":1}
+{"at":"2026-10-25T13:54:04.877256+00:00","budget_exceeded":false,"event":"prepare_finished","schema_version":1,"total_parts":4}
+{"at":"2026-10-25T13:54:05.228464+00:00","candidate_id":"cut_d56ecd12cd0ae0633f86","event":"explicit_selection","part_id":"positive","reason":"Integration check: preserve three completed native parts before resuming","schema_version":1}
+{"at":"2026-10-25T13:54:05.585608+00:00","candidate_id":"cut_d56ecd12cd0ae0633f86","event":"explicit_selection","part_id":"negative","reason":"Integration check: preserve three completed native parts before resuming","schema_version":1}
+{"at":"2026-10-25T13:54:05.919018+00:00","candidate_id":"cut_fb17f2c2e9f04dfc3cbd","event":"explicit_selection","part_id":"positive","reason":"Integration check: preserve three completed native parts before resuming","schema_version":1}
+{"at":"2026-10-25T13:54:06.329051+00:00","attempt_id":"attempt_000","candidate_id":"cut_fb17f2c2e9f04dfc3cbd","event":"candidate_started","part_ids":["negative"],"schema_version":1}
+{"at":"2026-10-25T13:54:07.591333+00:00","attempt_id":"attempt_000","candidate_id":"cut_fb17f2c2e9f04dfc3cbd","event":"candidate_finished","execution":"returned","missing_ids":[],"schema_version":1,"selected_ids":["positive","negative"]}

@@ -1,0 +1,42 @@
+#!/bin/bash
+#PBS -N grid-all
+#PBS -q regular-c
+#PBS -l select=1
+#PBS -l walltime=48:00:00
+#PBS -j oe
+#PBS -S /bin/bash
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from the Inflatables directory}"
+job_dir="$PWD/results-miyabi/jobs/${PBS_JOBID:?Submit with qsub}"
+mkdir -p "$(dirname "$job_dir")"
+mkdir "$job_dir"
+printf 'Job log: %s/job.log\n' "$job_dir"
+exec > "$job_dir/job.log" 2>&1
+trap 'status=$?; printf "finished=%s exit_code=%s\n" "$(date -u +%FT%TZ)" "$status"' EXIT
+printf 'job=%s host=%s started=%s\n' "$PBS_JOBID" "$(hostname)" "$(date -u +%FT%TZ)"
+
+python="$PWD/.venv/bin/python"
+if [[ ! -x $python || ! -x mesh_plane_cut/build/mesh_plane_cut ]]; then
+    printf 'Build the Miyabi environment first. See hpc/miyabi/README.md.\n' >&2
+    exit 2
+fi
+export PYTHONPATH="$PWD/python:$PWD/3rdparty/MeshFEM/python"
+export PYTHONUNBUFFERED=1 MPLBACKEND=Agg MPLCONFIGDIR="$job_dir/matplotlib"
+export MESHFEM_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir "$MPLCONFIGDIR"
+
+if [[ -n ${MIYABI_EXPERIMENT:-} ]]; then
+    if [[ -n ${MIYABI_INPUT:-} ]]; then
+        printf 'Specify only one of MIYABI_INPUT and MIYABI_EXPERIMENT.\n' >&2
+        exit 2
+    fi
+    source_args=(--experiment "$MIYABI_EXPERIMENT")
+else
+    source_args=(--settings "${MIYABI_INPUT:-experiments/plane_cut_grid_settings.example.json}")
+fi
+
+time "$python" hpc/miyabi/grid_all.py "${source_args[@]}" \
+    --workers "${MIYABI_CANDIDATE_WORKERS:-16}" \
+    --walltime-seconds "${MIYABI_WALLTIME_SECONDS:-172800}" \
+    --report-reserve-seconds "${MIYABI_REPORT_RESERVE_SECONDS:-7200}"

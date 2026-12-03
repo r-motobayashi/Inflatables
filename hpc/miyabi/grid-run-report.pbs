@@ -1,0 +1,53 @@
+#!/bin/bash
+#PBS -N grid-batch
+#PBS -q regular-c
+#PBS -l select=1
+#PBS -l walltime=48:00:00
+#PBS -j oe
+#PBS -S /bin/bash
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from the Inflatables directory}"
+job_id=${PBS_JOBID:?Submit with qsub}
+job_dir="$PWD/results-miyabi/jobs/$job_id"
+mkdir -p "$(dirname "$job_dir")"
+mkdir "$job_dir"
+printf 'Job log: %s/job.log\n' "$job_dir"
+exec > "$job_dir/job.log" 2>&1
+trap 'status=$?; printf "finished=%s exit_code=%s\n" "$(date -u +%FT%TZ)" "$status"' EXIT
+printf 'job=%s host=%s started=%s\n' "$job_id" "$(hostname)" "$(date -u +%FT%TZ)"
+
+prep_job=${MIYABI_PREP_JOB:?Set MIYABI_PREP_JOB to the grid-prepare job ID}
+if [[ ! $prep_job =~ ^[0-9]+\.opbs$ ]]; then
+    printf 'Invalid preparation job ID: %s\n' "$prep_job" >&2
+    exit 2
+fi
+prep_log="$PWD/results-miyabi/jobs/$prep_job/job.log"
+if [[ ! -f $prep_log ]] || ! grep -q '^finished=.* exit_code=0$' "$prep_log" ||
+    ! grep -q '^  "scheduling": "prepared",$' "$prep_log" ||
+    ! grep -q '^  "budget_exceeded": false,$' "$prep_log" ||
+    ! grep -Eq '^  "accepted": [1-9][0-9]*,$' "$prep_log"; then
+    printf 'Preparation did not finish with any accepted candidates. Check %s\n' "$prep_log" >&2
+    exit 2
+fi
+experiment=$(sed -n 's/^  "experiment_dir": "\([^"]*\)",$/\1/p' "$prep_log")
+if [[ ! -f "$experiment/campaign_ref.json" ]]; then
+    printf 'Prepared experiment not found: %s\n' "$experiment" >&2
+    exit 2
+fi
+
+python="$PWD/.venv/bin/python"
+export PYTHONPATH="$PWD/python"
+export PYTHONUNBUFFERED=1 MPLBACKEND=Agg MPLCONFIGDIR="$job_dir/matplotlib"
+export MESHFEM_NUM_THREADS="${MIYABI_THREADS:-1}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir "$MPLCONFIGDIR"
+
+workers=${MIYABI_CANDIDATE_WORKERS:-16}
+printf 'task=grid-parallel experiment=%s workers=%s\n' "$experiment" "$workers"
+# Allow up to 46 hours for the design pass and leave roughly 2 hours for the report.
+# A nonzero exit, including the timed interruption, leaves reporting for the next job.
+time "$python" hpc/miyabi/grid_parallel.py "$experiment" \
+    --workers "$workers" --stop-after "${MIYABI_STOP_AFTER:-165600}"
+printf 'task=grid-report experiment=%s\n' "$experiment"
+time "$python" hpc/miyabi/grid.py report "$experiment"

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "candidate_id": "cut_fb17f2c2e9f04dfc3cbd",
+  "full_hash": "fb17f2c2e9f04dfc3cbd199eac417261ef9f9da94614a5749cdde27f0664bb38",
+  "label": "x_minus7",
+  "kind": "plane",
+  "source": "explicit",
+  "canonical_plane": {
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "offset_over_L": -0.06181399027886892,
+    "float_serialization": "binary64.hex_negative_zero_normalized"
+  },
+  "canonical_plane_exact": {
+    "normal": [
+      "0x1.0000000000000p+0",
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "offset_over_L": "-0x1.fa615555db2b1p-5"
+  },
+  "plane": {
+    "point": [
+      -7.0,
+      0.0,
+      2.448
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "normalized_normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "input_point": [
+      -7,
+      0,
+      0
+    ],
+    "input_normal": [
+      1,
+      0,
+      0
+    ]
+  },
+  "point": [
+    -7.0,
+    0.0,
+    2.448
+  ],
+  "normal": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "epsilon": 1.1324297247953182e-07,
+  "aliases": [
+    {
+      "label": "x_minus7",
+      "point": [
+        -7,
+        0,
+        0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "source": "explicit",
+      "candidate_id": "cut_fb17f2c2e9f04dfc3cbd",
+      "input_point": [
+        -7,
+        0,
+        0
+      ],
+      "input_normal": [
+        1,
+        0,
+        0
+      ],
+      "normalized_input_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positive_maps_to": "positive",
+      "negative_maps_to": "negative"
+    },
+    {
+      "label": "alias_minus7",
+      "point": [
+        -7,
+        12,
+        0
+      ],
+      "normal": [
+        -2,
+        0,
+        0
+      ],
+      "source": "explicit",
+      "candidate_id": "cut_fb17f2c2e9f04dfc3cbd",
+      "input_point": [
+        -7,
+        12,
+        0
+      ],
+      "input_normal": [
+        -2,
+        0,
+        0
+      ],
+      "normalized_input_normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "positive_maps_to": "negative",
+      "negative_maps_to": "positive"
+    }
+  ],
+  "position_fraction": null,
+  "normal_index": null,
+  "catalog_index": 2
+}

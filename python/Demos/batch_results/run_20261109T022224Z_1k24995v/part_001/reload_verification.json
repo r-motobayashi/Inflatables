@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "returncode": -11,
+  "message": "Existing native optimizer loader terminated in an isolated process",
+  "signal": 11,
+  "isolation": "subprocess",
+  "log_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261109T022224Z_1k24995v/part_001/reload.log",
+  "exact_equilibrium_snapshot": "final_surface.npz: target_attracted_variables"
+}

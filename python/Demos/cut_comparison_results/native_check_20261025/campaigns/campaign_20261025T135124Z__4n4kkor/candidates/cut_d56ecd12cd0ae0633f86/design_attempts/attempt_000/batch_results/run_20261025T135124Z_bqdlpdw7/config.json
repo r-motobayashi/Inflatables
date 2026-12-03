@@ -1,0 +1,94 @@
+{
+  "parts": [],
+  "metadata_path": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_20261025/campaigns/campaign_20261025T135124Z__4n4kkor/candidates/cut_d56ecd12cd0ae0633f86/cuts/attempt_000/cut/cut_metadata.json",
+  "original_mesh": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_20261025/curved_patch.msh",
+  "coordinates": {
+    "mode": "input",
+    "input_unit": "test_unit",
+    "distance_unit": "test_unit",
+    "object_scale": 240.0,
+    "place_atop_floor": true
+  },
+  "output_root": "/Users/ryosukemotobayashi/Inflatables/python/Demos/cut_comparison_results/native_check_20261025/campaigns/campaign_20261025T135124Z__4n4kkor/candidates/cut_d56ecd12cd0ae0633f86/design_attempts/attempt_000/batch_results",
+  "fail_fast": false,
+  "execution": {
+    "isolate_parts": true,
+    "part_timeout_seconds": null
+  },
+  "pipeline": {
+    "loop_subdivisions": 0,
+    "local_global_iterations": 100,
+    "local_global_alpha_min": 1.4,
+    "local_global_alpha_max": 1.5707963267948966,
+    "rparam_niter": 30,
+    "rparam_schedule": [
+      [
+        100,
+        10,
+        500
+      ],
+      [
+        10,
+        1,
+        250
+      ],
+      [
+        1,
+        0.1,
+        125
+      ],
+      [
+        0.1,
+        0.01,
+        62.5
+      ],
+      [
+        0.1,
+        0.01,
+        31.25
+      ]
+    ],
+    "upsample_subdivisions": 1,
+    "stripe_frequency": 0.08,
+    "target_edge_spacing": 4.0,
+    "min_contour_length": 5,
+    "tri_area": 30,
+    "pressure": 0.025,
+    "inflation_niter": 100,
+    "inflation_iterations_per_output": 10,
+    "attraction_weight": 1e-05,
+    "final_attraction_weight": 1e-08,
+    "design_max_iterations": 2,
+    "design_passes": 2,
+    "interior_weight": 0.05,
+    "compression_penalty_weight": 1e-06,
+    "display": false,
+    "verify_saved_state": false,
+    "reload_timeout_seconds": 300,
+    "diagnostic_channel_triangulation": false
+  },
+  "fabrication": {
+    "enabled": false,
+    "scale_factor": 1.15,
+    "num_tabs": 80,
+    "inlet_offset": 0.742,
+    "tab_offset": 0.0075,
+    "channel_margin": 6.9565217391304355,
+    "tab_margin": 1.7391304347826089,
+    "tab_width": 5,
+    "tab_height": 8,
+    "fuse_seam_width": 0.3,
+    "inlet_scale": 1.5,
+    "overlap": 0.0,
+    "smart_outer_channel": false,
+    "line_color": "#ff0000",
+    "tab_air_channel": false
+  },
+  "evaluation": {
+    "sample_count": 100,
+    "seed": 20261025,
+    "evaluate_input_target": true,
+    "save_plot": false
+  },
+  "_base_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos"
+}

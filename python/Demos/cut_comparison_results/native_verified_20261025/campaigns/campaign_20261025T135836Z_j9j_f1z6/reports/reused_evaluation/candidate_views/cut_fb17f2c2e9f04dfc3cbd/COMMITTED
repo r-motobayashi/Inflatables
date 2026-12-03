@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "f132f29c7723ec5a776996c68ce0b2b8387005c7202d8158b1261bb68cea71cc",
+    "part_000/design_target.npz": "4c205a7cca51f73d1a49c111e90940afeb30fd7dbd54b0c89286b4e96ed618c4",
+    "part_000/final_surface.npz": "6ad4c31a921b82e363c6a02eea9e6770c30476fa71483207c0ff7e939bedc87f",
+    "part_000/input_info.json": "abd630cbdfe412c69f83e00379684db84dceebaf3078fd9751c25ccaa93747db",
+    "part_000/input_target.npz": "d50d66a5f2c6d1859d9d209c1e970af49fbbbf11593ae67b955c651172cef869",
+    "part_000/metrics.json": "7e295656ecd0b8e3e6e9100d3b701263a4f6849b32f76bf7ae8637028857b457",
+    "part_000/metrics_input_target.json": "808f71faa53af9de1587a502ed0ddcd1cfbc78289dabc3c8c2e78eda46877b7c",
+    "part_000/pipeline_result.json": "09cfd70a44734752581ece330f35273081668a6263f7af9f8d8c2bf02dacdff0",
+    "part_000/status.json": "1d0f8a90da17f506ce3c334dd9e1196cdca4b988631029234ce7055e5ee3c48f",
+    "part_001/design_target.npz": "5bf44ba275cd6d9daed9983d572c99c8f8187ee8dc478a9cd6b8a3fba94e9cd1",
+    "part_001/final_surface.npz": "d531b08d9c5756fb440e8acf034fce132fe0ab69e5f7e7abf24278a0e43e36b5",
+    "part_001/input_info.json": "0bc400ba36584b4ea904207fa84ca31ed76b6473f188c60577ba0b34c04137cb",
+    "part_001/input_target.npz": "6ad2075e1f82542359c3c3c4412f5f1b0f9fb147813fb24bffe644cc68c42413",
+    "part_001/metrics.json": "1fd6cfccdd4e331c946b577b933777931a7ce48e842df395e91380b7ca820934",
+    "part_001/metrics_input_target.json": "6afecef8e005e3d09b32218f3564f13947c28287eac4eebabf7b9f2e7191c36b",
+    "part_001/pipeline_result.json": "6e712657843fded8d04c22bc5b9bf7b6accb96e2cb96f1c954085cff99a4166c",
+    "part_001/status.json": "56d2dbff2d53c852bc3d52a973ce748ed37bc5eb63072ae0e05177dde714074a",
+    "source_manifest.json": "5bb23fdb25230321c464d3f8f5bef52e07899525da3eb031ab41ce2e97ac89ee",
+    "summary.json": "d61892120a964a929047777f2a1b0624c5d27738f0a9d6cf42800b9b1ce907d3"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "5bb23fdb25230321c464d3f8f5bef52e07899525da3eb031ab41ce2e97ac89ee"
+}

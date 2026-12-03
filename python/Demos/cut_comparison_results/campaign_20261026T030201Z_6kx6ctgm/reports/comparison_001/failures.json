@@ -1,0 +1,201 @@
+{
+  "failures": [
+    {
+      "candidate_id": "cut_1eb2e17e669a5528d0aa",
+      "parts": [
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "positive",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        },
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "negative",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    },
+    {
+      "candidate_id": "cut_4d52d721391e652fecf9",
+      "parts": [
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "positive",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        },
+        {
+          "evaluation": "valid",
+          "geometry": "final_valid",
+          "part_id": "negative",
+          "reasons": []
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    },
+    {
+      "candidate_id": "cut_56930cad6358bbf16d04",
+      "parts": [
+        {
+          "evaluation": "valid",
+          "geometry": "final_valid",
+          "part_id": "positive",
+          "reasons": []
+        },
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "negative",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    },
+    {
+      "candidate_id": "cut_754ac0548f218bdc1dc2",
+      "parts": [
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "positive",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        },
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "negative",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    },
+    {
+      "candidate_id": "cut_79f8fe1a5f1d732f2f70",
+      "parts": [
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "positive",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        },
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "negative",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    },
+    {
+      "candidate_id": "cut_9e194aa043ab5c12e655",
+      "parts": [
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "positive",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        },
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "negative",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    },
+    {
+      "candidate_id": "cut_baa270a282ea0befae6f",
+      "parts": [
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "positive",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        },
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "negative",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    },
+    {
+      "candidate_id": "cut_f5da823403acdb0df962",
+      "parts": [
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "positive",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        },
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "negative",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    }
+  ],
+  "schema_version": 1
+}

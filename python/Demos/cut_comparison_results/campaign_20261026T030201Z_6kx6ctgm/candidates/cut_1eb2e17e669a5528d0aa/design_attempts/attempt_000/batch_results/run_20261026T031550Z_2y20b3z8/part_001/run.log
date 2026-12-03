@@ -1,0 +1,100 @@
+[2026-10-26T03:16:12.845484+00:00] dependencies
+[2026-10-26T03:16:13.334600+00:00] design_target
+[2026-10-26T03:16:13.408664+00:00] local_global
+[2026-10-26T03:16:14.155099+00:00] local_global
+[2026-10-26T03:16:14.656960+00:00] local_global
+[2026-10-26T03:16:15.150323+00:00] local_global
+[2026-10-26T03:16:15.649686+00:00] local_global
+[2026-10-26T03:16:16.154694+00:00] local_global
+[2026-10-26T03:16:16.654114+00:00] local_global
+[2026-10-26T03:16:17.146382+00:00] local_global
+[2026-10-26T03:16:17.649373+00:00] local_global
+[2026-10-26T03:16:18.145360+00:00] local_global
+[2026-10-26T03:16:18.647547+00:00] local_global
+[2026-10-26T03:16:18.906624+00:00] regularized_parameterization
+0	8168.84	374.399	374.399	1	1
+1	8160.05	368.162	368.162	1	1
+2	8142.92	446.125	446.125	1	1
+3	8140.94	4960.85	4960.85	0.25	1
+4	8140.79	1187.16	1187.16	1	1
+5	8140.77	360.03	360.03	1	1
+6	8140.74	359.546	359.546	1	1
+7	8140.67	359.378	359.378	1	1
+8	8140.54	359.257	359.257	1	1
+9	8140.27	359.163	359.163	1	1
+10	8139.74	359.024	359.024	1	1
+11	8138.68	358.754	358.754	1	1
+12	8136.57	358.228	358.228	1	1
+13	8132.36	357.209	357.209	1	1
+14	8124.03	355.258	355.258	1	1
+15	8107.67	351.585	351.585	1	1
+16	8076.06	344.889	344.889	1	1
+17	8041.59	337.957	337.957	1	1
+18	7976.91	326.204	326.204	1	1
+19	7860.37	308.494	308.494	1	1
+20	7409.82	258.435	258.435	1	1
+21	6437.78	268.693	268.693	1	1
+22	6393.12	228.985	228.985	1	1
+23	6388.08	222.302	222.302	1	1
+24	6378.55	215.19	215.19	1	1
+25	6361.21	204.028	204.028	1	1
+26	6331.38	187.737	187.737	1	1
+27	6282.82	168.137	168.137	1	1
+28	6205.23	150.425	150.425	1	1
+29	6078.18	134.294	134.294	1	1
+30	5902.55	119.202	119.202	1	1
+31	5707.16	213.739	213.739	0.125	1
+32	5706.74	982.676	982.676	1	1
+33	5706.47	496.982	496.982	1	1
+34	5706.36	204.383	204.383	1	1
+35	5706.2	158.42	158.42	1	1
+36	5705.88	158.054	158.054	1	1
+37	5705.25	157.337	157.337	1	1
+38	5704.01	155.941	155.941	1	1
+39	5701.61	153.278	153.278	1	1
+40	5697.07	148.383	148.383	1	1
+41	5688.89	139.929	139.929	1	1
+42	5675.16	127.017	127.017	1	1
+Tau running away
+||H||_2: -1.78729e+08
+||M||_2: 1
+Scaled tau: -2.84436e+88
+43	5663.77	241.864	241.864	1	1
+[2026-10-26T03:16:28.861409+00:00] regularized_parameterization_result
+[2026-10-26T03:16:28.861970+00:00] regularized_parameterization
+Tau running away
+||H||_2: -1.78729e+07
+||M||_2: 1
+Scaled tau: -5.68871e+87
+0	2584.64	24.3972	24.3972	0	0
+[2026-10-26T03:16:29.690191+00:00] regularized_parameterization_result
+[2026-10-26T03:16:29.690731+00:00] regularized_parameterization
+Tau running away
+||H||_2: -1.78729e+06
+||M||_2: 1
+Scaled tau: -5.68871e+86
+0	2072.94	6.30799	6.30799	0	0
+[2026-10-26T03:16:30.544170+00:00] regularized_parameterization_result
+[2026-10-26T03:16:30.544693+00:00] regularized_parameterization
+Tau running away
+||H||_2: -178727
+||M||_2: 1
+Scaled tau: -5.68866e+85
+0	1919.88	6.04962	6.04962	0	0
+[2026-10-26T03:16:31.394396+00:00] regularized_parameterization_result
+[2026-10-26T03:16:31.394960+00:00] regularized_parameterization
+Tau running away
+||H||_2: -178727
+||M||_2: 1
+Scaled tau: -5.68866e+85
+0	1856.2	6.04962	6.04962	0	0
+[2026-10-26T03:16:32.246722+00:00] regularized_parameterization_result
+Traceback (most recent call last):
+  File "/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch.py", line 269, in _run_one_part_in_process
+    pipeline_result = pipeline_runner(part, copy.deepcopy(config), part_dir, update_stage)
+  File "/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py", line 468, in run_pipeline
+    diagnostics["parameterization_uv"] = _uv_diagnostics(target_vertices, target_faces, uv)
+  File "/Users/ryosukemotobayashi/Inflatables/python/inverse_design_batch_pipeline.py", line 143, in _uv_diagnostics
+    raise ValueError(f"Invalid UV parameterization (degenerate or inverted triangles): {result}")
+ValueError: Invalid UV parameterization (degenerate or inverted triangles): {'finite': True, 'positive_triangles': 54870, 'negative_triangles': 2, 'degenerate_triangles': 0, 'mixed_orientation': True, 'signed_double_area': {'minimum': -0.0024576981322779468, 'maximum': 11.721626123760098, 'count': 54872, 'finite': True}, 'global_overlap_check': 'not_performed', 'self_intersection_check': 'not_performed'}
+

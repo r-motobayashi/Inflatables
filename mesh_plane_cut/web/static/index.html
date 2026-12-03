@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesh Plane Cut</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="panel">
+        <header>
+          <div class="eyebrow">GEOMETRY WORKBENCH</div>
+          <h1>Mesh Plane Cut</h1>
+          <p>曲面を見ながら、切断面の向きと位置を調整します。</p>
+        </header>
+
+        <label class="drop-zone" id="drop-zone">
+          <input id="mesh-file" type="file" accept=".msh,.msh2" />
+          <span class="drop-icon">＋</span>
+          <strong>MSHを選択</strong>
+          <small>または、ここへドロップ</small>
+        </label>
+        <button class="sample-button" id="load-example" type="button">同梱サンプルを表示</button>
+
+        <div class="mesh-summary is-hidden" id="mesh-summary">
+          <div><span>FILE</span><strong id="mesh-name">—</strong></div>
+          <div><span>VERTICES</span><strong id="vertex-count">—</strong></div>
+          <div><span>FACES</span><strong id="face-count">—</strong></div>
+        </div>
+
+        <section class="controls is-disabled" id="plane-controls">
+          <div class="section-heading">
+            <h2>Plane orientation</h2>
+            <button class="text-button" id="reset-plane" type="button">RESET</button>
+          </div>
+          <label class="range-row">
+            <span>方位角 <output id="azimuth-output">0.0°</output></span>
+            <input id="azimuth" type="range" min="-180" max="180" value="0" step="0.5" />
+          </label>
+          <label class="range-row">
+            <span>仰角 <output id="elevation-output">0.0°</output></span>
+            <input id="elevation" type="range" min="-90" max="90" value="0" step="0.5" />
+          </label>
+          <label class="range-row">
+            <span>中心からの距離 <output id="offset-output">0</output></span>
+            <input id="offset" type="range" min="-0.75" max="0.75" value="0" step="0.0025" />
+          </label>
+        </section>
+
+        <div class="legend">
+          <span><i class="positive"></i>positive</span>
+          <span><i class="negative"></i>negative</span>
+          <span><i class="crossing"></i>crossing</span>
+        </div>
+
+        <button class="primary-button" id="cut-button" type="button" disabled>
+          <span>この平面で切断</span><b>ZIP</b>
+        </button>
+        <p class="status" id="status" role="status">MSH 2.2（ASCII / バイナリ）ファイルを選択してください。</p>
+      </aside>
+
+      <main class="viewport-wrap">
+        <div class="viewport-toolbar">
+          <div><span class="live-dot"></span><span id="view-label">NO MESH</span></div>
+          <button id="reset-view" type="button">視点をリセット</button>
+        </div>
+        <canvas id="viewport"></canvas>
+        <div class="empty-state" id="empty-state">
+          <div class="wire-cube"></div>
+          <p>MSHを読み込むと、ここに3Dプレビューが表示されます</p>
+        </div>
+        <div class="view-hint">DRAG: ROTATE · SHIFT+DRAG: PAN · WHEEL: ZOOM</div>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
+

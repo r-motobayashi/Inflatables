@@ -1,0 +1,85 @@
+{
+  "candidate_id": "cut_56930cad6358bbf16d04__legacy_2378be7f270d21e6",
+  "derived_visualization_bundle": true,
+  "evaluation_spec": {
+    "policy": "paired_S_input_mid_surface_bidirectional_area_rms_v1",
+    "sample_count": 10000,
+    "seed": 20261025,
+    "surface_kind": "mid_surface",
+    "target_kind": "S_input"
+  },
+  "interpretation": "Copied saved geometry from selected immutable artifacts; no inverse design or equilibrium was run",
+  "schema_version": 1,
+  "sources": [
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": null,
+      "evaluation_key": null,
+      "files": {
+        "design_target.npz": {
+          "sha256": "c0ae84ee28b0a0f03648a6876cd7a21e56cdb76a80281abc2cb645bf35595a48",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_000/design_target.npz"
+        },
+        "final_surface.npz": {
+          "sha256": "c567d77ec4b1c46971051af951e208f9349721ed35616ace8796005d588bd63f",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_000/final_surface.npz"
+        },
+        "input_info.json": {
+          "sha256": "80301ab2e7c76455d6548a03504d3991a64755b759e692ab0a52e62e9ef5c70c",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_000/input_info.json"
+        },
+        "input_target.npz": {
+          "sha256": "584357f22ff04e5c0b3fb2f17789798d306dfe3feae104dd9566a6c504559f50",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_000/input_target.npz"
+        },
+        "pipeline_result.json": {
+          "sha256": "8a5291e6864c56f16aef193132cff23f157bbe1b56f0c868c53f3cba33d9a5ca",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_000/pipeline_result.json"
+        },
+        "status.json": {
+          "sha256": "0f0ef2f4ea7b1b32029f5cc51a9df4027230fa1b97fba4914e75ce02ada81e66",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_000/status.json"
+        }
+      },
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "positive",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_000"
+    },
+    {
+      "derived_metrics_source": "report evaluation artifact",
+      "evaluation_artifact": null,
+      "evaluation_key": null,
+      "files": {
+        "design_target.npz": {
+          "sha256": "e43095d6d5202dc5661d96655b1e00ff7008a78e19b4ffb838b3ebe5dfb29188",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_001/design_target.npz"
+        },
+        "final_surface.npz": {
+          "sha256": "e6a3b6dffcbc72b6e267b92caf6b5ea14acbca2f8913fceaa03714e62359bab6",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_001/final_surface.npz"
+        },
+        "input_info.json": {
+          "sha256": "bd08dee2d50ae995f98db36882e8fda87899c8ef95145be2436c93cf9afc162a",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_001/input_info.json"
+        },
+        "input_target.npz": {
+          "sha256": "2db23e2e357b95a6fe7d2e949b6073c342117964efb09f0b9aceaaa2f35bafaf",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_001/input_target.npz"
+        },
+        "pipeline_result.json": {
+          "sha256": "585907c983f51dafbddb373d55e7a5149e1cbd865f78a0cf893bb11c84da9f35",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_001/pipeline_result.json"
+        },
+        "status.json": {
+          "sha256": "88cc0e062448c0eb9e501783378d431500e9dbe95cbbd89a82db9b6bb5aab591",
+          "source": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_001/status.json"
+        }
+      },
+      "original_metrics_source": "source run; unchanged",
+      "part_id": "negative",
+      "selection_reason": "campaign-selected attempt; no minimum-error reselection",
+      "source_dir": "/Users/ryosukemotobayashi/Inflatables/python/Demos/batch_results/run_20261025T035818Z_vvk9p5tn/part_001"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "layer": "cut",
+  "key": "3c53b25371ae441e13876df5f99ea2ec9b09cb5979552e0acd41f5073dfd2d25",
+  "files": {
+    "cut/cut_metadata.json": {
+      "sha256": "4821c6fff7af01668887585508bf283365cc3553866562682cf139c887a6175d",
+      "bytes": 1789140
+    },
+    "cut/negative.msh": {
+      "sha256": "fbf2165f007a37817b3991536d6f8a0d578721b4a5040b29f50b72606c78062c",
+      "bytes": 754062
+    },
+    "cut/positive.msh": {
+      "sha256": "a0ee3acda88811ca1cb4ee1807c842ebd005807ccb5d01980a63ee31a7dc7060",
+      "bytes": 408970
+    }
+  },
+  "metadata": {
+    "input_manifest": {
+      "schema_version": 1,
+      "original_mesh": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/examples/full_sphere.msh2",
+      "mesh_sha256": "ac1d72bdbaea69e6e315f863f418ebbe09a2897f109c6f3f5226976bd698c066",
+      "geometry_hash": "3019d34dd1f4cacce72d865f6dbce90bf36a6749ed571654a8a91277b0a4714b",
+      "referenced_geometry_hash": "3019d34dd1f4cacce72d865f6dbce90bf36a6749ed571654a8a91277b0a4714b",
+      "vertex_count": 10242,
+      "face_count": 20480,
+      "referenced_vertex_count": 10242,
+      "unused_vertex_count": 0,
+      "bbox_min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "bbox_max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox_center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_policy": "A and L use referenced vertices/faces; prototype normalization retains existing all-vertex bbox rule",
+      "A_input": 12.562590942297032,
+      "A_design": 180901.30956907728,
+      "L_input": 3.4641016151377544,
+      "L_design": 415.6921938165305,
+      "input_unit": "unspecified",
+      "distance_unit": "design_unit",
+      "common_transform": {
+        "mode": "prototype",
+        "scale": 120.0,
+        "translation": [
+          -0.0,
+          -0.0,
+          120.0
+        ],
+        "formula": "x_design_input = scale * x_file + translation",
+        "input_unit": "unspecified",
+        "distance_unit": "design_unit",
+        "normalization_source": {
+          "path": "/Users/ryosukemotobayashi/Inflatables/mesh_plane_cut/examples/full_sphere.msh2",
+          "sha256": "ac1d72bdbaea69e6e315f863f418ebbe09a2897f109c6f3f5226976bd698c066",
+          "object_scale": 240.0,
+          "place_atop_floor": true
+        }
+      },
+      "epsilon": 3.4641016151377544e-09,
+      "validation": {
+        "manifold": true,
+        "orientation_consistent": true,
+        "boundary_edge_count": 0,
+        "self_intersection": "not_performed",
+        "global_uv_overlap": "not_performed"
+      }
+    },
+    "candidate": {
+      "schema_version": 1,
+      "candidate_id": "cut_baa270a282ea0befae6f",
+      "full_hash": "baa270a282ea0befae6f38af9f799cf61bb4063ce6f8c2765f41fb28d77e9598",
+      "label": "grid_n000_r002",
+      "kind": "plane",
+      "source": "grid",
+      "canonical_plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset_over_L": 0.08660254037844388,
+        "float_serialization": "binary64.hex_negative_zero_normalized"
+      },
+      "canonical_plane_exact": {
+        "normal": [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        "offset_over_L": "0x1.62b9586ad0a23p-4"
+      },
+      "plane": {
+        "point": [
+          0.30000000000000004,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "normalized_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "input_point": [
+          0.30000000000000004,
+          0.0,
+          0.0
+        ],
+        "input_normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      "point": [
+        0.30000000000000004,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "epsilon": 3.4641016151377544e-09,
+      "aliases": [
+        {
+          "label": "grid_n000_r002",
+          "point": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "source": "grid",
+          "normal_index": 0,
+          "fraction_index": 2,
+          "position_fraction": 0.65,
+          "candidate_id": "cut_baa270a282ea0befae6f",
+          "input_point": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "input_normal": [
+            1,
+            0,
+            0
+          ],
+          "normalized_input_normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "positive_maps_to": "positive",
+          "negative_maps_to": "negative"
+        }
+      ],
+      "position_fraction": 0.65,
+      "normal_index": 0,
+      "catalog_index": 7
+    },
+    "original_compute_seconds": 0.14647566596977413,
+    "coverage": {
+      "verified": true,
+      "relative_area_residual": 0.0,
+      "max_source_face_relative_area_residual": 5.2817667067674464e-15,
+      "per_source_face_area_checked": true,
+      "source_face_nonoverlap_checked": true,
+      "provenance_verified": true,
+      "A_input": 12.562590942297032,
+      "A_parts_input": 12.562590942297032,
+      "limitations": "Floating point geometric checks, no complete self-intersection test"
+    }
+  },
+  "created_at": "2026-10-26T03:02:22.199410+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "files": {
+    "config.json": "15ebcce66e0ed9ea4a44653b97fc6428ce485ad13ae15b823b7db850fa4dd393",
+    "part_000/design_target.npz": "4c205a7cca51f73d1a49c111e90940afeb30fd7dbd54b0c89286b4e96ed618c4",
+    "part_000/final_surface.npz": "6ad4c31a921b82e363c6a02eea9e6770c30476fa71483207c0ff7e939bedc87f",
+    "part_000/input_info.json": "ca9be12c7a8a69ec1236910c9a2ab3f729848439f37193c7b9b4cd713ae54c36",
+    "part_000/input_target.npz": "d50d66a5f2c6d1859d9d209c1e970af49fbbbf11593ae67b955c651172cef869",
+    "part_000/metrics.json": "4145220330ae91cb6c697aa6059ba4c4dde20f58a4c7289f82c4ee99eeffee5e",
+    "part_000/metrics_input_target.json": "73a3b1d6c99983b541d9f6736b8bcf5e3cc36703bfd891304be39ce8cc63a3e0",
+    "part_000/pipeline_result.json": "d8eb58992ec6ab271f8a6e8e1d7d1067bf58833d6508ff55c443d342d3c72f7c",
+    "part_000/status.json": "e08dc2c340492334892d1709cfec3405372cbe8be47762b359aa17fb29b336eb",
+    "part_001/design_target.npz": "5bf44ba275cd6d9daed9983d572c99c8f8187ee8dc478a9cd6b8a3fba94e9cd1",
+    "part_001/final_surface.npz": "d531b08d9c5756fb440e8acf034fce132fe0ab69e5f7e7abf24278a0e43e36b5",
+    "part_001/input_info.json": "83e184ecf007806af59a49c79598e288d110c0281a490be1d7b887e7115c7c35",
+    "part_001/input_target.npz": "6ad2075e1f82542359c3c3c4412f5f1b0f9fb147813fb24bffe644cc68c42413",
+    "part_001/metrics.json": "04b93b85f5ec4918b87b3bf6e1371f3ea035cb224c2c6e52e87e617dafa467d2",
+    "part_001/metrics_input_target.json": "94e1eb894cae16965652255d84223852bed816d9870c7f55a962ad947ec1d31e",
+    "part_001/pipeline_result.json": "184891af7d5470d10efc6009afc37bcc312ee357a9efd3bd394c84b918139ef3",
+    "part_001/status.json": "62601e5634e24d9d02ac617daca65ab8e33ecf5b47479de70e5cf6f52f149d36",
+    "source_manifest.json": "0ceb18a486f239474ca414bcbd17d6e01bc7125420d355a72db796b9b7a3802b",
+    "summary.json": "6a958f3d216a7e97ef277c3e70a6799c2d0e71457d5b78ab85d98a418bbaa491"
+  },
+  "schema_version": 1,
+  "source_manifest_sha256": "0ceb18a486f239474ca414bcbd17d6e01bc7125420d355a72db796b9b7a3802b"
+}

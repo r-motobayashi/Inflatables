@@ -1,0 +1,57 @@
+{
+  "failures": [
+    {
+      "candidate_id": "cut_56930cad6358bbf16d04",
+      "parts": [
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "positive",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        },
+        {
+          "evaluation": "not_run",
+          "geometry": "missing",
+          "part_id": "negative",
+          "reasons": [
+            "missing_selected_design_artifact"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "missing_or_ineligible_expected_parts"
+      ]
+    },
+    {
+      "candidate_id": "cut_56930cad6358bbf16d04__legacy_2378be7f270d21e6",
+      "parts": [
+        {
+          "evaluation": "incompatible",
+          "geometry": "final_stage_unknown",
+          "part_id": "positive",
+          "reasons": [
+            "saved input target differs from frozen expected part geometry"
+          ]
+        },
+        {
+          "evaluation": "incompatible",
+          "geometry": "final_stage_unknown",
+          "part_id": "negative",
+          "reasons": [
+            "saved input target differs from frozen expected part geometry"
+          ]
+        }
+      ],
+      "reasons": [
+        "coverage_incomplete_or_unknown",
+        "incompatible_part_conditions",
+        "legacy_unverified_conditions",
+        "missing_or_ineligible_expected_parts"
+      ]
+    }
+  ],
+  "schema_version": 1
+}
