@@ -12,6 +12,7 @@ import fcntl
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import socket
 import subprocess
@@ -192,17 +193,33 @@ def _receipt(directory, request):
     return receipt
 
 
-def _prove_stopped(trial, directory, request):
+def _prove_stopped(trial, directory, request, *, certify=False):
     """Fence delayed worker startup and exclude detached known descendants."""
     with _stage_guard(directory):
-        if not (directory / "FENCED.json").exists():
-            atomic_json(directory / "FENCED.json", {"at": _now(), "reason": "resume_checked"})
+        fence = _child(directory, directory / "FENCED.json")
+        certificate = _child(directory, directory / "QUIESCENT.json")
         owner_path = _child(directory, directory / "worker_identity.json")
         owner = read_json(owner_path) if owner_path.exists() else None
+        request_sha = sha256(directory / "request.json")
+        host = owner.get("hostname") if owner else request.get("requested_on_host")
+        receipt = _receipt(directory, request)
+        evidence = {"directory": str(directory), "host": host, "request_sha256": request_sha,
+                    "worker_identity_sha256": sha256(owner_path) if owner else None,
+                    "receipt_sha256": sha256(directory / "receipt.json") if receipt else None}
+        if certificate.is_file():
+            document = read_json(certificate)
+            if (not host or not fence.is_file() or document.get("evidence") != evidence
+                    or document.get("fence_sha256") != sha256(fence)):
+                raise StateError(f"Evaluation stage quiescence certificate changed: {directory}")
+            return
+        if host not in (None, socket.gethostname()) or (certify and not host):
+            raise StateError(f"Evaluation stage belongs to another or unknown host without a quiescence certificate: {directory}")
+        if not fence.exists():
+            atomic_json(fence, {"at": _now(), "reason": "resume_checked"})
         owned_groups = set()
         if owner:
             if (owner.get("hostname") != socket.gethostname() or owner.get("directory") != str(directory)
-                    or owner.get("request_sha256") != sha256(directory / "request.json")
+                    or owner.get("request_sha256") != request_sha
                     or not owner.get("start_token") or owner.get("pid") != owner.get("process_group")
                     or type(owner.get("pid")) is not int or owner["pid"] <= 0):
                 raise StateError(f"Evaluation stage owner cannot be established: {directory}")
@@ -219,8 +236,10 @@ def _prove_stopped(trial, directory, request):
             raise StateError(f"Cannot establish that stage descendants stopped: {directory}") from error
         if live:
             raise StateError(f"Evaluation stage or descendant may still be active: {directory}, PIDs {[pid for pid, _ in live]}")
-        if _receipt(directory, request) is None and not (directory / "INTERRUPTED.json").exists():
+        if receipt is None and not (directory / "INTERRUPTED.json").exists():
             atomic_json(directory / "INTERRUPTED.json", {"at": _now(), "worker": owner})
+        if certify:
+            atomic_json(certificate, {"evidence": evidence, "fence_sha256": sha256(fence), "at": _now()})
 
 
 def _recover_campaign(trial, request_base, preparations):
@@ -396,7 +415,7 @@ def _outcome(trial, campaign, state, parts, artifacts, history, geometry_status,
                 artifacts.append(_checked(trial, directory / "request.json"))
             if receipt:
                 artifacts.append(_checked(trial, directory / "receipt.json"))
-            for name in ("worker_identity.json", "worker.log", "FENCED.json", "INTERRUPTED.json",
+            for name in ("worker_identity.json", "worker.log", "FENCED.json", "QUIESCENT.json", "INTERRUPTED.json",
                          "PREPARATION_INCOMPLETE.json"):
                 path = _child(trial, directory / name)
                 if path.is_file():
@@ -462,43 +481,68 @@ def _outcome(trial, campaign, state, parts, artifacts, history, geometry_status,
 class CampaignBackend:
     """Run one campaign per accepted proposal with separate evaluation Python."""
 
-    def __init__(self, plan, runtime_dir):
+    def __init__(self, plan, runtime_dir, *, stop_event=None):
         self.plan = plan
         self.runtime = Path(runtime_dir)
         self.python = plan["campaign_config"]["python_executable"]
         self.threads = plan["campaign_config"].get("execution", {}).get("threads", 1)
+        self.stop_event = stop_event
         self.inspection = None
 
+    def _check_interrupted(self):
+        if self.stop_event is not None and self.stop_event.is_set():
+            raise KeyboardInterrupt
+
+    def _wait_worker(self, process):
+        try:
+            if self.stop_event is None:
+                process.wait()
+                return
+            while process.poll() is None:
+                self._check_interrupted()
+                try:
+                    process.wait(timeout=0.25)
+                except subprocess.TimeoutExpired:
+                    continue
+        except KeyboardInterrupt:
+            # The campaign owns nested process groups. Let it stop its own
+            # children and persist the recoverable state before certifying.
+            if process.poll() is None:
+                try:
+                    process.send_signal(signal.SIGINT)
+                except ProcessLookupError:
+                    pass
+                if self.stop_event is not None:
+                    process.wait()
+                else:
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        pass
+            raise
+
     def _invoke(self, directory, request):
+        self._check_interrupted()
         request_path = directory / "request.json"
         guard = directory / "worker.lock"
         atomic_json(guard, {"schema_version": 1})
-        env = isolated_environment(self.runtime, self.threads, native=True)
+        runtime = self.runtime
+        if self.stop_event is not None and "trial_number" in request:
+            runtime = runtime / f"trial_{request['trial_number']:04d}"
+        env = isolated_environment(runtime, self.threads, native=True)
         env.update(PYTHONDONTWRITEBYTECODE="1", GIT_OPTIONAL_LOCKS="0", MPLBACKEND="Agg",
                    MESHFEM_NUM_THREADS=str(self.threads), GIT_CONFIG_COUNT="2", GIT_CONFIG_KEY_0="core.fsmonitor",
                    GIT_CONFIG_VALUE_0="false", GIT_CONFIG_KEY_1="core.untrackedCache", GIT_CONFIG_VALUE_1="false")
         command = [self.python, "-B", "-X", "faulthandler", str(SOURCE), str(request_path)]
         request = {**request, "plan": self.plan, "directory": str(directory), "requested_at": _now(),
+                   "requested_on_host": socket.gethostname(),
                    "worker": {"argv": command, "cwd": str(directory), "environment": env}}
         atomic_json(request_path, request)
         with (directory / "worker.log").open("x", encoding="utf-8") as log:
+            self._check_interrupted()
             proc = subprocess.Popen(command, env=env, cwd=directory, stdin=subprocess.DEVNULL,
                                     stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-            try:
-                proc.wait()
-            except KeyboardInterrupt:
-                # The campaign owns nested process groups. Let its own signal
-                # handler stop its children and persist its interrupted state.
-                if proc.poll() is None:
-                    try:
-                        proc.send_signal(signal.SIGINT)
-                    except ProcessLookupError:
-                        pass
-                    try:
-                        proc.wait(timeout=10)
-                    except subprocess.TimeoutExpired:
-                        pass
-                raise
+            self._wait_worker(proc)
         receipt = _receipt(directory, request)
         if receipt is None or receipt.get("status") != "returned" or proc.returncode != 0:
             detail = receipt.get("error") if receipt else f"worker exit code {proc.returncode}"
@@ -509,8 +553,11 @@ class CampaignBackend:
         # Inspection and canonicalization have no campaign authority. Each
         # request is isolated from the trial and all prior existing results.
         isolated_environment(self.runtime, self.threads, native=True)
-        with tempfile.TemporaryDirectory(prefix=f"{stage}_", dir=self.runtime) as work:
-            return self._invoke(Path(work), {"stage": stage, **fields})
+        work = Path(tempfile.mkdtemp(prefix=f"{stage}_", dir=self.runtime))
+        value = self._invoke(work, {"stage": stage, **fields})
+        # Keep the worker log and receipt when inspection fails or is interrupted.
+        shutil.rmtree(work)
+        return value
 
     def inspect(self):
         value = self._light_request("inspect")
@@ -522,7 +569,7 @@ class CampaignBackend:
             raise StateError("Inspect the existing evaluation environment before proposing a cut")
         return self._light_request("identify", explicit=explicit, input_manifest=self.inspection["input_manifest"])
 
-    def _history(self, trial, request_base, executions):
+    def _history(self, trial, request_base, executions, *, certify=False):
         history = {name: [] for name in ("prepare", "design", "compare")}
         for directory in sorted(executions.iterdir()):
             _child(trial, directory)
@@ -542,11 +589,12 @@ class CampaignBackend:
             if (request.get("stage") != stage or request.get("plan") != self.plan
                     or any(request.get(k) != v for k, v in request_base.items())):
                 raise StateError(f"BO evaluation request differs from its proposal or run: {directory}")
-            _prove_stopped(trial, directory, request)
+            _prove_stopped(trial, directory, request, certify=certify)
             history[stage].append((directory, request, _receipt(directory, request)))
         return history
 
     def _new_stage(self, executions, history, request):
+        self._check_interrupted()
         name = request["stage"]
         directory = _mkdir(executions / f"{name}_{len(history[name])+1:04d}")
         report = None
@@ -562,19 +610,34 @@ class CampaignBackend:
         history[name].append((directory, persisted, _receipt(directory, persisted)))
         return value
 
-    def evaluate(self, trial_dir, proposal):
-        trial = Path(trial_dir)
+    def _request_base(self, trial, proposal):
         explicit = proposal["plane"]["explicit"]
         candidate = proposal.get("candidate") or proposal["plane"]["candidate"]
         if self.inspection is None or not CANDIDATE_NAME.fullmatch(candidate["candidate_id"]):
             raise StateError("Missing frozen inspection or invalid catalog candidate")
+        return {"trial": str(trial), "trial_number": proposal["trial_number"], "run_id": proposal["run_id"],
+                "candidate": candidate, "explicit": explicit,
+                "inspection": {k: v for k, v in self.inspection.items() if k != "environment"} |
+                {"environment": {k: self.inspection["environment"][k] for k in ("fingerprint", "cutter")}}}
+
+    def certify_interruption(self, trial_dir, proposal):
+        """Seal a partially evaluated trial while the controller holds its writer lock."""
+        trial = Path(trial_dir)
+        executions = _child(trial, trial / "executions")
+        if executions.is_dir():
+            request = self._request_base(trial, proposal)
+            history = self._history(trial, request, executions, certify=True)
+            for _, design, _ in history["design"]:
+                if design and _child(trial, Path(design["campaign"]) / "campaign.lock").exists():
+                    raise StateError(f"Campaign lock survived the cooperative stop: {design['campaign']}")
+
+    def evaluate(self, trial_dir, proposal):
+        self._check_interrupted()
+        trial = Path(trial_dir)
+        request = self._request_base(trial, proposal)
         executions = _child(trial, trial / "executions")
         if not executions.exists():
             _mkdir(executions)
-        request = {"trial": str(trial), "trial_number": proposal["trial_number"], "run_id": proposal["run_id"],
-                   "candidate": candidate, "explicit": explicit,
-                   "inspection": {k: v for k, v in self.inspection.items() if k != "environment"} |
-                   {"environment": {k: self.inspection["environment"][k] for k in ("fingerprint", "cutter")}}}
         history = self._history(trial, request, executions)
         recovered = _recover_campaign(trial, request, history["prepare"])
         campaign = recovered or Path(self._new_stage(executions, history, {**request, "stage": "prepare"})["campaign"])
@@ -800,6 +863,7 @@ def _worker_entry(request_path):
             raise StateError(f"Stage request has been fenced after an interruption: {directory}")
         request = read_json(_checked(directory, request_path))
         if (request["directory"] != str(directory) or Path.cwd() != directory
+                or request.get("requested_on_host") != socket.gethostname()
                 or request_path.name != "request.json" or os.environ.get("PYTHONDONTWRITEBYTECODE") != "1"
                 or os.environ.get("GIT_OPTIONAL_LOCKS") != "0"):
             raise StateError("BO evaluation worker did not inherit its isolated request environment")

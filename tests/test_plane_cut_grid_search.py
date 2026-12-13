@@ -1,4 +1,5 @@
 """Experiment boundaries and preservation of the existing comparison contract."""
+import csv
 import math
 from os.path import relpath
 from pathlib import Path
@@ -69,6 +70,29 @@ class GridExperimentTests(unittest.TestCase):
         path = self.settings(cutter={"repair_method": "unknown"})
         with self.assertRaisesRegex(ValueError, "cutter.repair_method"):
             grid_search.plan_experiment(path)
+
+    def test_projection_fraction_is_preserved_in_saved_report_and_csv(self):
+        path = self.settings(cutter={"repair_boundary": True, "repair_method": "qem-flip"})
+        settings = read_json(path)
+        settings["grid"]["offset"] = {"mode": "projection_fraction", "values": [0.4]}
+        atomic_write_json(path, settings)
+        prepared = grid_search.prepare_experiment(path)
+        self.assertEqual(prepared["accepted"], 1)
+        experiment = prepared["experiment_dir"]
+        run_campaign = grid_search.campaign.run_campaign
+        with patch.object(grid_search.campaign, "run_campaign",
+                          side_effect=lambda directory, **options: run_campaign(
+                              directory, candidate_runner=fixtures.saved_adapter, **options)):
+            grid_search.run_experiment(experiment)
+        report = grid_search.create_grid_report(experiment)
+        row, = report["rows"]
+        self.assertEqual(row["display_grid"]["u"], 0.4)
+        self.assertEqual(row["observed_rank"], 1)
+        with (Path(report["report_dir"]) / "grid_summary.csv").open(newline="") as stream:
+            csv_row, = csv.DictReader(stream)
+        self.assertEqual(csv_row["u"], "0.4")
+        self.assertNotIn("d", csv_row)
+        self.assertAlmostEqual(float(csv_row["d_input"]), -0.2)
 
     def test_report_freezes_adoption_and_keeps_default_comparison(self):
         prepared = grid_search.prepare_experiment(self.settings())

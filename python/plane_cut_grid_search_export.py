@@ -74,11 +74,16 @@ def _read_record(path):
     return record
 
 
-def _record_path(value, *, base, old_run=None, run=None):
+def _record_path(value, *, base, old_run=None, run=None, source_relocation=None):
     """Resolve a recorded path relative to its owner or a relocated whole run."""
     raw = Path(value)
     if not raw.is_absolute():
         return base / _relative(value)
+    if source_relocation is not None:
+        recorded, copied = map(Path, source_relocation)
+        if not raw.is_relative_to(recorded):
+            raise ValueError(f"Saved artifact is outside the original BO run: {raw}")
+        return copied / _relative(raw.relative_to(recorded).as_posix())
     if old_run is not None and run is not None and raw.is_relative_to(old_run):
         return run / raw.relative_to(old_run)
     return raw
@@ -100,7 +105,7 @@ def _external_source(run, pid):
     return source, record, old_run, summary_file
 
 
-def _resolve_source(part):
+def _resolve_source(part, *, source_relocation=None):
     pid, cid = part["part_id"], part["candidate_id"]
     if not part["artifact_dir"]:
         run = _direct_path(part["external_run"])
@@ -128,6 +133,8 @@ def _resolve_source(part):
                 artifact_manifest_sha256=file_sha256(manifest_file),
                 artifact_commit_sha256=file_sha256(marker_file))
     source_path = Path(metadata["source_dir"])
+    if source_relocation is not None:
+        source_path = _record_path(source_path, base=artifact, source_relocation=source_relocation)
     part.update(source_part_dir=str(source_path), source_run=str(source_path.parent))
     source = _direct_path(source_path)
     run = source.parent
@@ -236,12 +243,13 @@ def _inspect_svg_files(part, directory, inventory):
     return contents, reasons
 
 
-def _inspect_part(reference, settings):
+def _inspect_part(reference, settings, *, source_relocation=None):
     part = {**reference, "files": [], "fabrication_status": "unknown"}
     pid = part["part_id"]
     try:
         _identifier(pid)
-        source, run, summary, old_run, source_hashes, committed = _resolve_source(part)
+        source, run, summary, old_run, source_hashes, committed = _resolve_source(
+            part, source_relocation=source_relocation)
         part.update(source_part_dir=str(source), source_run=str(run))
         source_hashes.update(_check_payloads(part, source, committed))
         config_file = _regular_file(run / "config.json")
@@ -282,14 +290,16 @@ def _inspect_part(reference, settings):
         if not records or any(record.get("fabrication") != fabrication for record in records):
             raise ValueError("Saved pipeline or summary does not corroborate the fabrication completion record")
         for record in (status, *records):
-            final_path = _record_path(record["final_surface_path"], base=source, old_run=old_run, run=run)
+            final_path = _record_path(record["final_surface_path"], base=source, old_run=old_run, run=run,
+                                      source_relocation=source_relocation)
             if final_path != source / "final_surface.npz":
                 raise ValueError("The completion record points to a different final surface")
         if not isinstance(fabrication.get("settings"), dict) or actual_settings != config.get("fabrication"):
             raise ValueError("Completed fabrication settings disagree with the source run configuration")
         if actual_settings != settings or actual_settings.get("enabled") is not True:
             return part, {}, [_reason(pid, "settings_mismatch", "Adopted SVGs were produced with different fabrication settings")]
-        destination = _record_path(fabrication["path"], base=source, old_run=old_run, run=run)
+        destination = _record_path(fabrication["path"], base=source, old_run=old_run, run=run,
+                                   source_relocation=source_relocation)
         if destination != source / "fabrication":
             raise ValueError("Fabrication path is outside the source part's own fabrication directory")
         contents, reasons = _inspect_svg_files(part, destination, fabrication.get("files"))
@@ -340,13 +350,14 @@ def freeze_fabrication(row, selections, expected_parts, settings):
             "fabrication_parts": parts, "requested_fabrication": settings}
 
 
-def export_fabrication_zip(row, *, output_root, metadata):
+def export_fabrication_zip(row, *, output_root, metadata, source_relocation=None):
     """Recheck frozen evidence and atomically publish a fresh verified ZIP."""
     cid = _identifier(row["candidate_id"])
     contents, parts = {}, []
     reasons = list(row["fabrication_reasons"])
     for frozen in row["fabrication_parts"]:
-        part, payload, diagnostics = _inspect_part(frozen, row["requested_fabrication"])
+        part, payload, diagnostics = _inspect_part(frozen, row["requested_fabrication"],
+                                                  source_relocation=source_relocation)
         if not diagnostics:
             for field in ("source_part_dir", "source_run", "attempt_id", "source_hashes",
                           "artifact_manifest_sha256", "artifact_commit_sha256"):

@@ -66,6 +66,7 @@ _DETAIL_FIELDS = {
     "phi_deg": "方位角 φ（度）",
     "psi_deg": "仰角 ψ（度）",
     "d": "オフセット d（指定単位）",
+    "u": "オフセット u（投影範囲の比）",
     "d_input": "オフセット（入力メッシュの長さ単位）",
     "d_over_L_input": "オフセット／入力の対角長",
     "effective_d_input": _CANDIDATE_FIELDS["cutter_d_input"],
@@ -114,6 +115,10 @@ _ERROR_PREFIXES = {
     "grid.offset requires mode and values": "grid.offset に mode と values を指定してください",
     "grid.offset.mode must be bbox_fraction or input_length":
         "grid.offset.mode には bbox_fraction または input_length を指定してください",
+    "grid.offset.mode must be bbox_fraction, input_length or projection_fraction":
+        "grid.offset.mode には bbox_fraction、input_length、projection_fraction のいずれかを指定してください",
+    "grid.offset.values for projection_fraction must be between 0 and 1":
+        "projection_fraction の grid.offset.values は 0 から 1 の範囲で指定してください",
     "psi_deg must lie between -90 and 90": "psi_deg は −90 度から 90 度の範囲で指定してください",
     "cutter.repair_boundary must be boolean": "cutter.repair_boundary には true または false を指定してください",
     "invalid evaluation sample_count": "sample_count には 1 以上の整数を指定してください",

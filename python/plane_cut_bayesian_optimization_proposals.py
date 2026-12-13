@@ -1,8 +1,9 @@
-"""Plane coordinates and sequential proposals for the isolated BO process."""
+"""Plane coordinates and candidate proposals for the isolated BO process."""
 from __future__ import annotations
 
 from contextlib import contextmanager
 from fractions import Fraction
+from functools import partial
 import hashlib
 import math
 import time
@@ -13,6 +14,7 @@ import numpy as np
 
 _EPS64 = np.finfo(np.float64).eps
 _AXES = ("phi_deg", "psi_deg", "u")
+_BATCH_MC_SAMPLES = 256
 
 
 def _coordinates(phi, psi, u):
@@ -27,6 +29,28 @@ def _finite_vector(values):
     if vector.shape == (3,) and np.isfinite(vector).all():
         return vector
     return None
+
+
+def _fixed_unit_parameters(parameters, u_bounds):
+    low, high = u_bounds
+    return {
+        _AXES.index(name): (value - low) / (high - low) if name == "u"
+        else value / (360 if name == "phi_deg" else 90)
+        for name, value in parameters.items()
+    }
+
+
+def _active_axes(fixed_unit):
+    return [index for index in range(len(_AXES)) if index not in fixed_unit]
+
+
+def _embed_active(values, active, fixed_unit):
+    point = [0.0] * len(_AXES)
+    for index, value in fixed_unit.items():
+        point[index] = value
+    for index, value in zip(active, values):
+        point[index] = value
+    return point
 
 
 def _sincos_degrees(angle):
@@ -90,16 +114,26 @@ class PlaneGeometry:
             raise ValueError("Referenced mesh radius is nonfinite or zero")
         self.catalog_candidate = catalog_candidate
 
-    def from_unit(self, unit):
+    def from_unit(self, unit, *, fixed_parameters=None):
+        """Preserve requested physical values and use raw box bounds for constrained cuts."""
         unit = _finite_vector(unit)
         if unit is None or np.any((unit < 0) | (unit > 1)):
             raise ValueError("Proposal must lie in the closed unit box")
+        fixed_parameters = fixed_parameters or {}
+        if fixed_parameters:
+            unit = unit.copy()
+            for index, value in _fixed_unit_parameters(fixed_parameters, self.u_bounds).items():
+                unit[index] = value
         low, high = self.u_bounds
         raw_u = (low, high)[int(unit[2])] if unit[2] in (0, 1) else low + (high - low) * unit[2]
-        plane = self.from_angles(360 * unit[0], 90 * unit[1], raw_u)
+        plane = self.from_angles(
+            fixed_parameters.get("phi_deg", 360 * unit[0]),
+            fixed_parameters.get("psi_deg", 90 * unit[1]),
+            fixed_parameters.get("u", raw_u),
+        )
         plane["raw_unit"] = unit.tolist()
         canonical = plane["canonical"]
-        if canonical is not None and not low <= canonical["u"] <= high:
+        if not fixed_parameters and canonical is not None and not low <= canonical["u"] <= high:
             plane.update(geometry_status="invalid_plane",
                          geometry_reason="Canonical reflection leaves the frozen u bounds")
         return plane
@@ -285,7 +319,7 @@ def _seed(master, stream, trial=0):
     return int.from_bytes(hashlib.sha256(encoded).digest()[:4], "big") % 2**31
 
 
-def _sobol_stream():
+def _sobol_stream(dimension=3):
     import torch
 
     engine = None
@@ -298,7 +332,7 @@ def _sobol_stream():
             dtype = torch.get_default_dtype()
             try:
                 torch.set_default_dtype(torch.float64)
-                engine = torch.quasirandom.SobolEngine(dimension=3, scramble=True, seed=seed)
+                engine = torch.quasirandom.SobolEngine(dimension=dimension, scramble=True, seed=seed)
             finally:
                 torch.set_default_dtype(dtype)
         if cursor > position:
@@ -332,10 +366,15 @@ class _BoTorchGP:
         self.torch = torch
         self.settings = settings
         self.acquisition_seed = acquisition_seed
+        self.best_f = best_f
         self.optimize_acqf = optimize_acqf
+        self.fixed_unit = _fixed_unit_parameters(settings.get("fixed_parameters", {}), settings["u_bounds"])
+        self.active = _active_axes(self.fixed_unit)
         torch.set_num_threads(settings["threads"])
+        if self.fixed_unit:
+            train_x = train_x[:, self.active]
         x, y = self.tensor(train_x), self.tensor(train_y)
-        self.bounds = self.tensor([[0, 0, 0], [1, 1, 1]])
+        self.bounds = self.tensor([[0] * len(self.active), [1] * len(self.active)])
         with _botorch_failures(), torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(fit_seed)
             self.model = SingleTaskGP(x, y, outcome_transform=Standardize(m=1))
@@ -374,60 +413,103 @@ class _BoTorchGP:
     def tensor(self, values):
         return self.torch.as_tensor(values, device="cpu", dtype=self.torch.float64)
 
-    def optimize(self):
-        with _botorch_failures(), self.torch.random.fork_rng(devices=[]):
-            self.torch.random.default_generator.manual_seed(self.acquisition_seed)
-            point, value = self.optimize_acqf(
-                self.acquisition, bounds=self.bounds, q=1,
-                num_restarts=self.settings["num_restarts"], raw_samples=self.settings["raw_samples"],
-                options={"seed": self.acquisition_seed},
-            )
-        return point.detach().flatten().tolist(), float(value.detach().item())
+    def _query_points(self, unit_points):
+        points = self.tensor(unit_points)
+        return points[:, None, self.active] if self.fixed_unit else points[:, None, :]
 
-    def score(self, unit_points):
+    def batch_acquisition(self, pending_units, seed):
+        """Score one candidate jointly with the pending members of the batch."""
+        from botorch.acquisition.logei import qLogExpectedImprovement
+        from botorch.sampling.normal import SobolQMCNormalSampler
+
+        with _botorch_failures():
+            pending = self.tensor(pending_units)[:, self.active] if pending_units else None
+            sampler = SobolQMCNormalSampler(self.torch.Size([_BATCH_MC_SAMPLES]), seed=seed)
+            return qLogExpectedImprovement(self.model, best_f=self.best_f, sampler=sampler, X_pending=pending)
+
+    def optimize(self, *, acquisition=None, seed=None):
+        acquisition = self.acquisition if acquisition is None else acquisition
+        seed = self.acquisition_seed if seed is None else seed
+        with _botorch_failures(), self.torch.random.fork_rng(devices=[]):
+            self.torch.random.default_generator.manual_seed(seed)
+            point, value = self.optimize_acqf(
+                acquisition, bounds=self.bounds, q=1,
+                num_restarts=self.settings["num_restarts"], raw_samples=self.settings["raw_samples"],
+                options={"seed": seed},
+            )
+        unit = _embed_active(point.detach().flatten().tolist(), self.active, self.fixed_unit)
+        return unit, float(value.detach().item())
+
+    def score(self, unit_points, *, acquisition=None):
+        acquisition = self.acquisition if acquisition is None else acquisition
         with _botorch_failures(), self.torch.no_grad():
-            return self.acquisition(self.tensor(unit_points)[:, None, :]).flatten().tolist()
+            return acquisition(self._query_points(unit_points)).flatten().tolist()
 
     def posterior(self, unit_points):
         # Batch q=1 queries to avoid constructing a full covariance matrix for a section.
         with _botorch_failures(), self.torch.no_grad():
-            latent = self.model.posterior(self.tensor(unit_points)[:, None, :], observation_noise=False)
+            latent = self.model.posterior(self._query_points(unit_points), observation_noise=False)
             return latent.mean.flatten().tolist(), latent.variance.sqrt().flatten().tolist()
 
 
-def _predictions(gp, settings, observed_count, imputed_count, trial_number):
+def _posterior_rms(gp, points, shape):
+    mean_y, std_y = gp.posterior(points)
+    mean = -np.asarray(mean_y, dtype=np.float64).reshape(shape)
+    std = np.asarray(std_y, dtype=np.float64).reshape(shape)
+    if not np.isfinite(mean).all() or not np.isfinite(std).all() or np.any(std < 0):
+        raise ValueError("GP produced nonfinite or negative-variance predictions")
+    return {"mean_rms": mean.tolist(), "std_rms": std.tolist()}
+
+
+def _predictions(gp, settings, observed_count, imputed_count, trial_number, active, fixed_unit):
     resolution = settings["prediction_resolution"]
     axis = np.linspace(0, 1, resolution, dtype=np.float64)
-    mesh_x, mesh_y = np.meshgrid(axis, axis)
     low_u, high_u = settings["u_bounds"]
     minima = np.asarray([0, 0, low_u])
     ranges = np.asarray([360, 90, high_u - low_u])
+    fixed_parameters = settings.get("fixed_parameters", {})
     sections = []
-    for x_index, y_index, fixed_index in ((0, 1, 2), (0, 2, 1), (1, 2, 0)):
-        for position in settings["prediction_slices"]:
+    predictions = {"trial_number": trial_number, "fit_through_trial": trial_number - 1,
+                   "observation_count": observed_count + imputed_count,
+                   "observed_count": observed_count, "imputed_count": imputed_count,
+                   "model_ref": f"attempts/trial_{trial_number:04d}/proposal.json",
+                   "sections": sections}
+    if fixed_unit:
+        predictions["fixed_parameters"] = fixed_parameters
+    if len(active) == 1:
+        x_index = active[0]
+        points = np.tile(_embed_active([0], active, fixed_unit), (resolution, 1))
+        points[:, x_index] = axis
+        predictions["curve"] = {
+            "x_name": _AXES[x_index], "x_values": (minima[x_index] + ranges[x_index] * axis).tolist(),
+            "fixed_parameters": fixed_parameters,
+            **_posterior_rms(gp, points, axis.shape),
+        }
+        return predictions
+
+    mesh_x, mesh_y = np.meshgrid(axis, axis)
+    layouts = [(active[0], active[1], next(iter(fixed_unit)))] if fixed_unit else (
+        (0, 1, 2), (0, 2, 1), (1, 2, 0),
+    )
+    for x_index, y_index, fixed_index in layouts:
+        positions = [fixed_unit[fixed_index]] if fixed_unit else settings["prediction_slices"]
+        fixed_name = _AXES[fixed_index]
+        for position in positions:
             points = np.empty((resolution**2, 3), dtype=np.float64)
             points[:, x_index], points[:, y_index] = mesh_x.ravel(), mesh_y.ravel()
             points[:, fixed_index] = position
-            mean_y, std_y = gp.posterior(points)
-            mean = -np.asarray(mean_y, dtype=np.float64).reshape(mesh_x.shape)
-            std = np.asarray(std_y, dtype=np.float64).reshape(mesh_x.shape)
-            if not np.isfinite(mean).all() or not np.isfinite(std).all() or np.any(std < 0):
-                raise ValueError("GP produced nonfinite or negative-variance predictions")
             sections.append({
-                "x_name": _AXES[x_index], "y_name": _AXES[y_index], "fixed_name": _AXES[fixed_index],
-                "fixed_normalized": position, "fixed_value": float(minima[fixed_index] + ranges[fixed_index] * position),
+                "x_name": _AXES[x_index], "y_name": _AXES[y_index], "fixed_name": fixed_name,
+                "fixed_normalized": position,
+                "fixed_value": fixed_parameters.get(fixed_name, float(minima[fixed_index] + ranges[fixed_index] * position)),
                 "x_values": (minima[x_index] + ranges[x_index] * axis).tolist(),
                 "y_values": (minima[y_index] + ranges[y_index] * axis).tolist(),
-                "mean_rms": mean.tolist(), "std_rms": std.tolist(),
+                **_posterior_rms(gp, points, mesh_x.shape),
             })
-    return {"trial_number": trial_number, "fit_through_trial": trial_number - 1,
-            "observation_count": observed_count + imputed_count,
-            "observed_count": observed_count, "imputed_count": imputed_count,
-            "model_ref": f"attempts/trial_{trial_number:04d}/proposal.json",
-            "sections": sections}
+    return predictions
 
 
-def _training_data(observations):
+def _training_data(observations, fixed_unit):
     x = np.asarray([row["unit"] for row in observations], dtype=np.float64)
     y = -np.asarray([[row["normalized_rms"]] for row in observations], dtype=np.float64)
     if (x.shape != (len(observations), 3) or not np.isfinite(x).all() or np.any((x < 0) | (x > 1)) or
@@ -435,6 +517,8 @@ def _training_data(observations):
         raise ValueError("Invalid committed GP training data")
     if len(np.unique(x, axis=0)) != len(x):
         raise ValueError("Duplicate GP training coordinates")
+    if any(not np.all(x[:, index] == value) for index, value in fixed_unit.items()):
+        raise ValueError("GP training coordinates violate the frozen fixed parameters")
     with np.errstate(over="ignore", invalid="ignore"):
         std = float(y.std(ddof=1))
     if not math.isfinite(std) or std < max(1e-8, 64 * _EPS64 * abs(y).max()):
@@ -442,8 +526,38 @@ def _training_data(observations):
     return x, y
 
 
+def _fit_proposal(settings, observations, observed_mask, fixed_unit, active, proposal, fit_gp):
+    """Record one fit and its single-point reference acquisition for display."""
+    started = time.monotonic()
+    seeds, diagnostic = proposal["seeds"], proposal["diagnostics"]
+    model = {"training_observations": observations, "target": "-normalized_rms",
+             "observed_count": diagnostic["observed_count"], "imputed_count": diagnostic["imputed_count"],
+             "model_type": "SingleTaskGP", "fit_status": "failed", "fit_reason": None,
+             "log_ei": {"type": "LogExpectedImprovement", "q": 1, "maximize": True,
+                        "bounds": [[0] * len(active), [1] * len(active)], "best_f": None,
+                        "num_restarts": settings["num_restarts"], "raw_samples": settings["raw_samples"]},
+             "distance_limitations": "Euclidean box distances do not identify the azimuth seam, pole or equatorial reflections"}
+    if fixed_unit:
+        model.update(fixed_parameters=proposal["fixed_parameters"], active_parameters=proposal["active_parameters"],
+                     input_coordinates="raw_unit_box")
+    proposal["model"] = model
+    try:
+        x, y = _training_data(observations, fixed_unit)
+        best_f = float(y[observed_mask].max())
+        model["log_ei"]["best_f"] = best_f
+        gp = (fit_gp or _BoTorchGP)(settings, x, y, best_f=best_f, fit_seed=seeds["fit"],
+                                    acquisition_seed=seeds["acquisition"])
+        model.update(gp.model_info, fit_status="fitted")
+        return gp
+    except (ArithmeticError, RuntimeError, ValueError) as error:
+        diagnostic["fit_reason"] = model["fit_reason"] = f"{type(error).__name__}: {error}"
+        return None
+    finally:
+        proposal["fit_elapsed_seconds"] = time.monotonic() - started
+
+
 def propose(settings, geometry, prior_proposals, observations, *, trial_number, sobol_cursor,
-            sobol_draw=None, fit_gp=None):
+            sobol_draw=None, fit_gp=None, _batch=None):
     """Select one trial and return its JSON-compatible proposal and model evidence.
 
     The supplied training rows represent committed trials. Observed-ineligible
@@ -452,6 +566,10 @@ def propose(settings, geometry, prior_proposals, observations, *, trial_number, 
     X and Y are CPU binary64 arrays and the fit result exposes optimize, score and posterior.
     """
     started = time.monotonic()
+    fixed_parameters = settings.get("fixed_parameters", {})
+    fixed_unit = _fixed_unit_parameters(fixed_parameters, settings["u_bounds"])
+    active = _active_axes(fixed_unit)
+    score_coordinate = "raw_unit" if fixed_unit else "unit"
     observations = sorted(observations, key=lambda row: row["trial_number"])
     observed_mask = np.asarray([not row.get("imputed", False) for row in observations], dtype=bool)
     observed_count = int(observed_mask.sum())
@@ -466,6 +584,8 @@ def propose(settings, geometry, prior_proposals, observations, *, trial_number, 
     proposal = {"plane": None, "model": None, "predictions": None, "proposal_source": None,
                 "proposal_reason": None, "sobol_cursor_before": sobol_cursor, "seeds": seeds,
                 "diagnostics": diagnostic, "fit_elapsed_seconds": None, "acquisition_value": None}
+    if fixed_parameters:
+        proposal.update(fixed_parameters=fixed_parameters, active_parameters=[_AXES[index] for index in active])
     cursor = sobol_cursor
     last_plane = None
     draw = sobol_draw
@@ -480,11 +600,11 @@ def propose(settings, geometry, prior_proposals, observations, *, trial_number, 
             diagnostic["rejected_proposals"].append({"source": source, "raw_unit": rejected,
                                                       "reason": "nonfinite_or_outside_unit_box"})
             return None
-        plane = geometry.from_unit(values)
+        plane = geometry.from_unit(values, fixed_parameters=fixed_parameters)
         last_plane = plane
         duplicate = geometry.duplicate(plane, prior_proposals)
         if duplicate is not None:
-            diagnostic["rejected_proposals"].append({"source": source, "raw_unit": values.tolist(),
+            diagnostic["rejected_proposals"].append({"source": source, "raw_unit": plane["raw_unit"],
                                                       "reason": "duplicate", "match": duplicate})
             return None
         return plane
@@ -492,9 +612,16 @@ def propose(settings, geometry, prior_proposals, observations, *, trial_number, 
     def next_sobol(source):
         nonlocal cursor, draw
         if draw is None:
-            draw = _sobol_stream()
+            draw = _sobol_stream(dimension=len(active))
         unit = draw(seeds["sobol"], cursor)
         cursor += 1
+        if fixed_unit:
+            try:
+                coordinates = np.asarray(unit, dtype=np.float64)
+            except (TypeError, ValueError, OverflowError):
+                coordinates = None
+            if coordinates is not None and coordinates.shape == (len(active),):
+                unit = _embed_active(coordinates, active, fixed_unit)
         return select(unit, source)
 
     def finish(plane, source, score=None):
@@ -508,6 +635,11 @@ def propose(settings, geometry, prior_proposals, observations, *, trial_number, 
                         sobol_cursor_after=cursor, proposal_elapsed_seconds=time.monotonic() - started)
         return proposal
 
+    if not active:
+        diagnostic["prediction_reason"] = "All plane parameters are fixed"
+        plane = select(_embed_active([], active, fixed_unit), "fixed_parameters")
+        return finish(plane, "fixed_parameters" if plane is not None else "proposal_exhausted")
+
     if trial_number <= settings["initial_sobol_attempts"] or observed_count < settings["min_valid_observations"]:
         initial = trial_number <= settings["initial_sobol_attempts"]
         source = "initial_sobol" if initial else "sobol_completion"
@@ -519,57 +651,69 @@ def propose(settings, geometry, prior_proposals, observations, *, trial_number, 
                 return finish(plane, source)
         return finish(None, "proposal_exhausted")
 
-    gp = None
-    fit_started = time.monotonic()
-    model = {"training_observations": observations, "target": "-normalized_rms",
-             "observed_count": observed_count, "imputed_count": imputed_count,
-             "model_type": "SingleTaskGP", "fit_status": "failed", "fit_reason": None,
-             "log_ei": {"type": "LogExpectedImprovement", "q": 1, "maximize": True,
-                        "bounds": [[0, 0, 0], [1, 1, 1]], "best_f": None,
-                        "num_restarts": settings["num_restarts"], "raw_samples": settings["raw_samples"]},
-             "distance_limitations": "Euclidean box distances do not identify the azimuth seam, pole or equatorial reflections"}
-    proposal["model"] = model
+    fit_here = _batch is None or "fit_trial_number" not in _batch
+    acquisition_name = "LogEI" if _batch is None else "qLogEI"
+    acquisition_source = "log_ei" if _batch is None else "qlog_ei"
+    score_units = None
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        try:
-            x, y = _training_data(observations)
-            best_f = float(y[observed_mask].max())
-            model["log_ei"]["best_f"] = best_f
-            gp = (fit_gp or _BoTorchGP)(settings, x, y, best_f=best_f, fit_seed=seeds["fit"],
-                                        acquisition_seed=seeds["acquisition"])
-            model.update(gp.model_info, fit_status="fitted")
-        except ImportError:
-            raise
-        except (ArithmeticError, RuntimeError, ValueError) as error:
-            diagnostic["fit_reason"] = model["fit_reason"] = f"{type(error).__name__}: {error}"
-        finally:
-            proposal["fit_elapsed_seconds"] = time.monotonic() - fit_started
-        if gp is not None:
+        if fit_here:
+            gp = _fit_proposal(settings, observations, observed_mask, fixed_unit, active, proposal, fit_gp)
+            if _batch is not None:
+                _batch.update(gp=gp, fit_trial_number=trial_number, fit_reason=diagnostic["fit_reason"],
+                              fit_seed=seeds["fit"])
+                proposal["model"]["batch_acquisition"] = {
+                    "type": "qLogExpectedImprovement", "strategy": "greedy_pending",
+                    "max_joint_points": _batch["size"], "optimizer_q": 1, "mc_samples": _BATCH_MC_SAMPLES,
+                }
+        else:
+            gp = _batch["gp"]
+            diagnostic["fit_reason"] = _batch["fit_reason"]
+            seeds["fit"] = _batch["fit_seed"]
+        if _batch is not None:
+            proposal["fit_trial_number"] = _batch["fit_trial_number"]
+            pending = [(member["trial_number"], member["plane"][score_coordinate]) for member in _batch["members"]
+                       if member["proposal_source"] != "proposal_exhausted"
+                       and member["plane"][score_coordinate] is not None]
+            diagnostic["acquisition_pending_trials"] = [number for number, _ in pending]
+        if gp is not None and fit_here:
             try:
-                proposal["predictions"] = _predictions(gp, settings, observed_count, imputed_count, trial_number)
+                prediction = _predictions(gp, settings, observed_count, imputed_count, trial_number, active, fixed_unit)
+                if _batch is not None:
+                    prediction["fit_through_trial"] = _batch["first_trial"] - 1
+                proposal["predictions"] = prediction
             except (ArithmeticError, RuntimeError, ValueError) as error:
                 diagnostic["prediction_reason"] = f"{type(error).__name__}: {error}"
+        if gp is not None:
             try:
-                unit, score = gp.optimize()
+                if _batch is None:
+                    optimize, score_units = gp.optimize, gp.score
+                else:
+                    seed = seeds["acquisition"]
+                    acquisition = gp.batch_acquisition([unit for _, unit in pending], seed)
+                    optimize = partial(gp.optimize, acquisition=acquisition, seed=seed)
+                    score_units = partial(gp.score, acquisition=acquisition)
+                unit, score = optimize()
                 if not math.isfinite(score):
-                    raise ValueError("LogEI optimizer returned a nonfinite acquisition value")
+                    raise ValueError(f"{acquisition_name} optimizer returned a nonfinite acquisition value")
                 diagnostic["acquisition_raw_value"] = score
             except (ArithmeticError, RuntimeError, ValueError) as error:
                 diagnostic["acquisition_reason"] = f"{type(error).__name__}: {error}"
             else:
-                plane = select(unit, "log_ei")
+                plane = select(unit, acquisition_source)
                 if plane is not None:
                     try:
-                        canonical_score = float(gp.score([plane["unit"]])[0]) if plane["unit"] is not None else score
-                        if not math.isfinite(canonical_score):
-                            raise ValueError("LogEI at the canonical proposal is nonfinite")
+                        coordinates = plane[score_coordinate]
+                        selected_score = float(score_units([coordinates])[0]) if coordinates is not None else score
+                        if not math.isfinite(selected_score):
+                            raise ValueError(f"{acquisition_name} at the selected proposal is nonfinite")
                     except (ArithmeticError, RuntimeError, ValueError) as error:
                         diagnostic["acquisition_reason"] = f"{type(error).__name__}: {error}"
                     else:
                         diagnostic["warnings"] = [f"{w.category.__name__}: {w.message}" for w in caught]
-                        return finish(plane, "log_ei", canonical_score)
+                        return finish(plane, acquisition_source, selected_score)
                 else:
-                    diagnostic["acquisition_reason"] = "LogEI optimizer proposed a duplicate or invalid box coordinate"
+                    diagnostic["acquisition_reason"] = f"{acquisition_name} optimizer proposed a duplicate or invalid box coordinate"
         else:
             diagnostic["prediction_reason"] = diagnostic["fit_reason"]
 
@@ -582,11 +726,12 @@ def propose(settings, geometry, prior_proposals, observations, *, trial_number, 
                     return finish(plane, "sobol_fallback")
                 alternatives.append(plane)
         if alternatives:
-            indexed = [(i, p["unit"]) for i, p in enumerate(alternatives) if p["unit"] is not None]
+            indexed = [(i, p[score_coordinate]) for i, p in enumerate(alternatives)
+                       if p[score_coordinate] is not None]
             finite_scores = []
-            if indexed:
+            if indexed and score_units is not None:
                 try:
-                    scores = gp.score([unit for _, unit in indexed])
+                    scores = score_units([unit for _, unit in indexed])
                     finite_scores = [(float(score), index) for score, (index, _) in zip(scores, indexed)
                                      if math.isfinite(score)]
                 except (ArithmeticError, RuntimeError, ValueError) as error:
@@ -600,9 +745,32 @@ def propose(settings, geometry, prior_proposals, observations, *, trial_number, 
             if finite_scores:
                 score, index = max(finite_scores, key=lambda pair: (pair[0], -pair[1]))
                 diagnostic["warnings"] = [f"{w.category.__name__}: {w.message}" for w in caught]
-                return finish(alternatives[index], "log_ei_sobol_fallback", score)
-            diagnostic.setdefault("fallback_score_reason", "No finite LogEI value on the Sobol reserve")
+                return finish(alternatives[index], f"{acquisition_source}_sobol_fallback", score)
+            diagnostic.setdefault("fallback_score_reason", f"No finite {acquisition_name} value on the Sobol reserve")
             diagnostic["warnings"] = [f"{w.category.__name__}: {w.message}" for w in caught]
             return finish(alternatives[0], "sobol_fallback")
         diagnostic["warnings"] = [f"{w.category.__name__}: {w.message}" for w in caught]
     return finish(None, "proposal_exhausted")
+
+
+def propose_batch(settings, geometry, prior_proposals, observations, *, trial_number, sobol_cursor, batch_size,
+                  sobol_draw=None, fit_gp=None):
+    """Choose a batch against one frozen observation history and a shared GP fit."""
+    size = min(batch_size, settings["max_attempts"] - trial_number + 1)
+    if size < 1:
+        return []
+    batch = {"size": size, "first_trial": trial_number, "members": []} if size > 1 else None
+    prior = list(prior_proposals)
+    observations = tuple(observations)
+    cursor = sobol_cursor
+    proposals = []
+    for number in range(trial_number, trial_number + size):
+        proposal = propose(settings, geometry, prior, observations, trial_number=number, sobol_cursor=cursor,
+                           sobol_draw=sobol_draw, fit_gp=fit_gp, _batch=batch)
+        proposals.append(proposal)
+        cursor = proposal["sobol_cursor_after"]
+        recorded = {**proposal, "trial_number": number}
+        prior.append(recorded)
+        if batch is not None:
+            batch["members"].append(recorded)
+    return proposals

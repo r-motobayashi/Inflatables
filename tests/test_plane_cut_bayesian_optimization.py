@@ -1,18 +1,21 @@
 """Lightweight BO controller and storage tests. No native solver or GP required."""
 
 import copy
+from functools import partial
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from threading import Event
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 
 from plane_cut_bayesian_optimization import (
-    _new_ledger, adopt_observation, browse_run, launch_run, load_settings, run_trials, runtime_metadata,
-    training_observations,
+    _dependency_errors, _new_ledger, adopt_observation, browse_run, launch_run, load_settings, run_trials,
+    runtime_metadata, training_observations,
 )
 from plane_cut_bayesian_optimization_state import (
     StateError, atomic_json, ensure_inside, initialize_root, isolated_environment,
@@ -96,6 +99,102 @@ class ControllerTest(unittest.TestCase):
         self.assertEqual(complete["heavy_candidate_count"], 3)
         self.assertEqual(complete["part_launches"], 6)
 
+    def batch_fixture(self):
+        run = self.root / ("bo_" + "c" * 32)
+        run.mkdir()
+        plan = {**self.manifest["settings"], "max_attempts": 5, "batch_size": 3, "parallel_candidates": 2}
+        manifest = {**self.manifest, "run_id": run.name, "settings": plan}
+        _new_ledger(run, manifest)
+        proposed = []
+
+        def choose(prior, observations, *, trial_number, sobol_cursor, batch_size):
+            proposed.append((trial_number, batch_size, [o["trial_number"] for o in observations]))
+            return [{"proposal_source": "test_batch", "sobol_cursor_before": sobol_cursor + offset,
+                     "sobol_cursor_after": sobol_cursor + offset + 1,
+                     "plane": {"candidate_id": f"batch-{number}", "unit": [number / 10, .5, .5],
+                               "geometry_status": "ready"}}
+                    for offset, number in enumerate(range(trial_number, trial_number + batch_size))]
+
+        return run, manifest, choose, proposed
+
+    def test_batched_pause_preserves_out_of_order_commit_and_only_resumes_remaining(self):
+        run, manifest, choose, proposed = self.batch_fixture()
+        started, stop = Event(), Event()
+        launches = []
+
+        class InterruptedBackend(MockBackend):
+            def evaluate(self, trial_dir, proposal):
+                number = proposal["trial_number"]
+                launches.append(number)
+                if number == 1:
+                    started.set()
+                    if not stop.wait(timeout=10):
+                        raise AssertionError("controller did not signal its running candidate")
+                    raise KeyboardInterrupt
+                if not started.wait(timeout=10):
+                    raise AssertionError("candidate 2 did not run alongside candidate 1")
+                return super().evaluate(trial_dir, proposal)
+
+        def pause(phase, proposal):
+            if phase == "committed" and proposal["trial_number"] == 2:
+                running = browse_run(run)["checkpoint"]
+                self.assertEqual(running["running_trials"], [1])
+                self.assertEqual(running["pending_trials"], [1, 3])
+                raise KeyboardInterrupt
+
+        with writer_lock(self.root):
+            with self.assertRaises(KeyboardInterrupt):
+                run_trials(run, manifest, InterruptedBackend(), self.proposer, batch_proposer=choose,
+                           stop_event=stop, on_transition=pause)
+            paused = browse_run(run, strict_artifacts=True)
+            self.assertEqual(paused["checkpoint"]["status"], "interrupted")
+            self.assertEqual(paused["checkpoint"]["pending_trials"], [1, 3])
+            self.assertEqual(paused["checkpoint"]["completed"], 1)
+            self.assertEqual(paused["trials"][1]["result"]["trial_number"], 2)
+            checkpoint = run_trials(run, manifest, self.backend, self.proposer, batch_proposer=choose)
+
+        self.assertCountEqual(launches, [1, 2])
+        self.assertCountEqual(self.backend.launches, [1, 3, 4, 5])
+        self.assertEqual(proposed, [(1, 3, []), (4, 2, [1, 2, 3])])
+        self.assertEqual(checkpoint["pending_trials"], [])
+        self.assertEqual(checkpoint["observed_count"], 5)
+
+    def test_batch_plan_is_recoverable_before_per_trial_files_are_published(self):
+        run, manifest, choose, proposed = self.batch_fixture()
+        from plane_cut_bayesian_optimization import _checkpoint
+
+        def fail_before_checkpoint(run, trials, status, *args, **kwargs):
+            if len(trials) == 3:
+                raise PowerLoss
+            return _checkpoint(run, trials, status, *args, **kwargs)
+
+        with writer_lock(self.root):
+            with patch("plane_cut_bayesian_optimization._checkpoint", side_effect=fail_before_checkpoint):
+                with self.assertRaises(PowerLoss):
+                    run_trials(run, manifest, self.backend, self.proposer, batch_proposer=choose)
+            self.assertEqual(list((run / "attempts").iterdir()), [])
+            self.assertEqual(browse_run(run)["checkpoint"]["pending_trials"], [1, 2, 3])
+            self.assertEqual(run_trials(run, manifest, self.backend, self.proposer,
+                                        batch_proposer=choose)["completed"], 5)
+        self.assertEqual(proposed, [(1, 3, []), (4, 2, [1, 2, 3])])
+
+    def test_batch_plan_tamper_is_rejected_by_read_only_browse(self):
+        run, manifest, choose, _ = self.batch_fixture()
+
+        def pause(phase, proposal):
+            if phase == "proposed":
+                raise KeyboardInterrupt
+
+        with writer_lock(self.root):
+            with self.assertRaises(KeyboardInterrupt):
+                run_trials(run, manifest, self.backend, self.proposer, batch_proposer=choose, on_transition=pause)
+        path = run / "batches/batch_0001.json"
+        data = read_json(path)
+        data["proposals"][0]["plane"]["candidate_id"] = "changed"
+        atomic_json(path, data, replace=True)
+        with self.assertRaisesRegex(StateError, "Checkpoint hashes"):
+            browse_run(run)
+
     def test_all_failed_keeps_budget_and_history(self):
         def proposer(*args, **kwargs):
             proposal = self.proposer(*args, **kwargs)
@@ -108,6 +207,45 @@ class ControllerTest(unittest.TestCase):
         self.assertEqual(complete["observed_count"], 0)
         self.assertTrue(all(trial["result"]["geometry_status"] == "proposal_exhausted"
                             for trial in browse_run(self.run)["trials"]))
+
+    def test_all_fixed_evaluates_one_plane_across_interruption_and_resume(self):
+        from plane_cut_bayesian_optimization_proposals import PlaneGeometry, propose
+
+        run = self.root / ("bo_" + "b" * 32)
+        run.mkdir()
+        plan = {**self.manifest["settings"], "fixed_parameters": {"phi_deg": 270, "psi_deg": 0, "u": .27},
+                "u_bounds": [.05, .4], "max_attempts": 1, "initial_sobol_attempts": 0,
+                "min_valid_observations": None, "seed": 11}
+        manifest = {**self.manifest, "run_id": run.name, "settings": plan}
+        _new_ledger(run, manifest)
+        geometry = PlaneGeometry([[-1, -1, -1], [-1, 1, 1], [1, -1, 1], [1, 1, -1]],
+                                 [[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]],
+                                 {"bbox_center": [0, 0, 0], "epsilon": 1e-9, "L_input": 12 ** .5},
+                                 plan["u_bounds"])
+
+        def unexpected(*args, **kwargs):
+            self.fail("A single fixed plane requires no Sobol proposal, GP fit or repeat proposal.")
+
+        def interrupt(phase, proposal):
+            if phase == "proposed":
+                raise PowerLoss
+
+        chooser = partial(propose, plan, geometry, sobol_draw=unexpected, fit_gp=unexpected)
+        with writer_lock(self.root):
+            with self.assertRaises(PowerLoss):
+                run_trials(run, manifest, self.backend, chooser, on_transition=interrupt)
+            checkpoint = run_trials(run, manifest, self.backend, unexpected)
+        self.assertEqual(checkpoint["reason"], "fixed_parameters_evaluated")
+        self.assertEqual(checkpoint["completed"], 1)
+        self.assertEqual(checkpoint["observed_count"], 1)
+        self.assertEqual(checkpoint["sobol_cursor"], 0)
+        self.assertEqual(self.backend.launches, [1])
+        snapshot = browse_run(run)
+        proposal = snapshot["trials"][0]["proposal"]
+        self.assertEqual(proposal["plane"]["raw"], plan["fixed_parameters"])
+        self.assertEqual(proposal["plane"]["canonical"], {"phi_deg": 90, "psi_deg": 0, "u": .73})
+        self.assertEqual(training_observations(snapshot["trials"], use_raw=True)[0]["unit"],
+                         proposal["plane"]["raw_unit"])
 
     def test_ineligible_candidates_use_the_current_worst_observed_rms(self):
         recorded_training = {}
@@ -247,6 +385,48 @@ class ObservationTest(unittest.TestCase):
 
 
 class SettingsTest(unittest.TestCase):
+    def test_settings_freeze_coordinates_and_plan_a_single_evaluation_when_none_are_free(self):
+        with tempfile.TemporaryDirectory(prefix="bo-fixed-settings-") as temp:
+            base = Path(temp).resolve()
+            settings = base / "settings.json"
+            atomic_json(base / "campaign.json", {"batch_template": "batch.json"})
+            atomic_json(base / "batch.json", {})
+            (base / "input.msh").touch()
+            fixture = {"campaign_template": "campaign.json", "original_mesh": "input.msh",
+                       "evaluation_python": sys.executable, "runtime_python": sys.executable,
+                       "cutter_executable": sys.executable, "output_root": "bo"}
+            atomic_json(settings, fixture)
+            defaults = load_settings(settings)
+            self.assertEqual(defaults["fixed_parameters"], {})
+            self.assertEqual((defaults["batch_size"], defaults["parallel_candidates"]), (1, 1))
+
+            def resolve(fixed, **overrides):
+                atomic_json(settings, {**fixture, "fixed_parameters": fixed, **overrides}, replace=True)
+                return load_settings(settings)
+
+            self.assertEqual(resolve({"phi_deg": 360, "psi_deg": 45})["fixed_parameters"],
+                             {"phi_deg": 0, "psi_deg": 45})
+            self.assertEqual(resolve({"psi_deg": 90})["fixed_parameters"], {"phi_deg": 0, "psi_deg": 90})
+            batched = resolve({"u": .5}, batch_size=4, parallel_candidates=2)
+            self.assertEqual((batched["batch_size"], batched["parallel_candidates"]), (4, 2))
+            for key, value in (("batch_size", 0), ("parallel_candidates", True)):
+                with self.assertRaisesRegex(ValueError, key):
+                    resolve({}, **{key: value})
+            all_fixed = resolve({"psi_deg": 90, "u": .5}, max_attempts=1)
+            self.assertEqual(all_fixed["fixed_parameters"], {"phi_deg": 0, "psi_deg": 90, "u": .5})
+            self.assertEqual(all_fixed["max_attempts"], 1)
+            self.assertEqual(all_fixed["initial_sobol_attempts"], 0)
+            self.assertIsNone(all_fixed["min_valid_observations"])
+            for value in ({"d_input": 0}, {"psi_deg": -1}, {"phi_deg": 360.1}, {"phi_deg": True},
+                          {"u": .96}, {"u": "0.5"}, ["phi_deg"]):
+                with self.subTest(value=value), self.assertRaisesRegex(ValueError, "fixed_parameters"):
+                    resolve(value)
+
+    def test_single_fixed_evaluation_runtime_requires_only_numpy(self):
+        versions = {"python": [3, 10], "packages": {"numpy": "2"}}
+        self.assertEqual(_dependency_errors(versions, require_gp=False), [])
+        self.assertEqual(_dependency_errors(versions), ["botorch", "torch", "gpytorch"])
+
     def test_template_relative_paths_are_resolved_and_missing_runtime_creates_no_root(self):
         with tempfile.TemporaryDirectory(prefix="bo-settings-") as temp:
             base = Path(temp).resolve()

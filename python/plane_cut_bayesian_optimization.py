@@ -1,8 +1,10 @@
-"""Notebook entry points and sequential controller for plane-cut BO."""
+"""Notebook and PBS entry points for sequential and batched plane-cut BO."""
 
 from __future__ import annotations
 
 import argparse
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import copy
 import fcntl
 import json
@@ -14,6 +16,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+from threading import Event
 import time
 from uuid import uuid4
 
@@ -31,10 +34,11 @@ COUNT_FIELDS = ("cutter_launches", "heavy_launches", "part_launches", "reuse_cou
 DEFAULTS = {
     "schema_version": SCHEMA,
     "initial_sobol_attempts": 8, "max_attempts": 20, "min_valid_observations": 5,
-    "u_bounds": [0.05, 0.95], "seed": 20261025, "evaluation_seed": 20261025,
+    "u_bounds": [0.05, 0.95], "fixed_parameters": {}, "seed": 20261025, "evaluation_seed": 20261025,
     "target_part_count": 2, "num_restarts": 10, "raw_samples": 128,
     "max_sobol_fallback": 32, "prediction_resolution": 25,
     "prediction_slices": [0.25, 0.5, 0.75], "threads": 1,
+    "batch_size": 1, "parallel_candidates": 1,
     "original_mesh": None, "campaign_template": None, "runtime_python": None,
     "evaluation_python": None, "cutter_executable": None, "output_root": None,
     "campaign_overrides": {}, "evaluation_overrides": {},
@@ -59,6 +63,30 @@ def _finite(value):
     return type(value) in (int, float) and math.isfinite(value)
 
 
+def _resolve_fixed_parameters(fixed, u_bounds):
+    limits = {"phi_deg": (0, 360), "psi_deg": (0, 90), "u": u_bounds}
+    if not isinstance(fixed, dict) or set(fixed) - set(limits):
+        raise ValueError("fixed_parameters must be an object with optional phi_deg, psi_deg and u")
+    for name, value in fixed.items():
+        lo, hi = limits[name]
+        if not _finite(value) or not lo <= value <= hi:
+            raise ValueError(f"fixed_parameters.{name} must be in [{lo}, {hi}]")
+    fixed = dict(fixed)
+    if fixed.get("phi_deg") == 360:
+        fixed["phi_deg"] = 0
+    if fixed.get("psi_deg") == 90:
+        fixed.setdefault("phi_deg", 0)
+    return fixed
+
+
+def _all_parameters_fixed(plan):
+    return len(plan.get("fixed_parameters", {})) == 3
+
+
+def _batch_size(plan):
+    return min(plan.get("batch_size", 1), plan["max_attempts"])
+
+
 def _file(value, base, *, executable=False, preserve_link=False, allow_missing=False):
     if not isinstance(value, str) or not value:
         raise ValueError(f"Expected an explicit file path, got {value!r}")
@@ -80,10 +108,8 @@ def load_settings(settings_path, *, allow_missing_runtime=False):
     plan = {**copy.deepcopy(DEFAULTS), **raw}
     if type(plan["schema_version"]) is not int or plan["schema_version"] != SCHEMA:
         raise ValueError("schema_version must be 1")
-    _integer(plan, "max_attempts", 2)
-    _integer(plan, "initial_sobol_attempts", 1, plan["max_attempts"])
-    _integer(plan, "min_valid_observations", 2, plan["max_attempts"])
-    for name in ("target_part_count", "num_restarts", "raw_samples", "max_sobol_fallback", "threads"):
+    for name in ("target_part_count", "num_restarts", "raw_samples", "max_sobol_fallback", "threads",
+                 "batch_size", "parallel_candidates"):
         _integer(plan, name, 1)
     _integer(plan, "prediction_resolution", 2)
     _integer(plan, "seed", 0, 2**32 - 1)
@@ -92,6 +118,14 @@ def load_settings(settings_path, *, allow_missing_runtime=False):
     if (not isinstance(bounds, list) or len(bounds) != 2 or not all(map(_finite, bounds))
             or not 0 < bounds[0] < bounds[1] < 1):
         raise ValueError("u_bounds must have 0 < lo < hi < 1")
+    plan["fixed_parameters"] = _resolve_fixed_parameters(plan["fixed_parameters"], bounds)
+    if _all_parameters_fixed(plan):
+        _integer(plan, "max_attempts", 1)
+        plan.update(max_attempts=1, initial_sobol_attempts=0, min_valid_observations=None)
+    else:
+        _integer(plan, "max_attempts", 2)
+        _integer(plan, "initial_sobol_attempts", 1, plan["max_attempts"])
+        _integer(plan, "min_valid_observations", 2, plan["max_attempts"])
     slices = plan["prediction_slices"]
     if (not isinstance(slices, list) or not slices or
             not all(_finite(value) and 0 <= value <= 1 for value in slices)
@@ -206,11 +240,11 @@ def runtime_metadata(python):
     return json.loads(completed.stdout)
 
 
-def _dependency_errors(metadata):
+def _dependency_errors(metadata, *, require_gp=True):
     errors = []
     if metadata["python"] < [3, 10]:
         errors.append("Python >= 3.10")
-    for package in ("botorch", "torch", "gpytorch", "numpy"):
+    for package in (("botorch", "torch", "gpytorch", "numpy") if require_gp else ("numpy",)):
         if package not in metadata["packages"]:
             errors.append(package)
     return errors
@@ -248,8 +282,9 @@ def preview(settings_path):
     )
     if resolved.returncode:
         raise StateError(f"Campaign preview failed: {resolved.stderr.strip()}")
-    return {"settings": plan, "runtime": metadata,
-            "dependency_errors": _dependency_errors(metadata) if metadata else ["BO Python path does not exist"],
+    errors = (_dependency_errors(metadata, require_gp=not _all_parameters_fixed(plan))
+              if metadata else ["BO Python path does not exist"])
+    return {"settings": plan, "runtime": metadata, "dependency_errors": errors,
             "files": _file_fingerprints(plan), "resolved": json.loads(resolved.stdout)}
 
 
@@ -283,9 +318,9 @@ def launch_run(settings_path, *, run_dir=None):
     if not Path(plan["runtime_python"]).is_file():
         raise StateError(f"BO Python is unavailable: {plan['runtime_python']}. Select a separate BO Python.")
     metadata = runtime_metadata(plan["runtime_python"])
-    if missing := _dependency_errors(metadata):
+    if missing := _dependency_errors(metadata, require_gp=not _all_parameters_fixed(plan)):
         raise StateError("BO runtime requirements missing: " + ", ".join(missing) +
-                         ". Select a separate BO Python with BoTorch, Torch, GPyTorch and NumPy.")
+                         ". Select a BO Python with the required packages.")
     files = _file_fingerprints(plan)
     mode = "resume" if run_dir else "run"
     run = _run_path(run_dir) if run_dir else None
@@ -371,7 +406,7 @@ def _read_trial(run, folder, number, cursor, *, strict_artifacts):
     return {"proposal": proposal, "result": result, "commit_sha256": digest, "artifact_diagnostics": diagnostics}
 
 
-def _read_trials(run, budget, *, strict_artifacts):
+def _read_trials(run, budget, *, strict_artifacts, batch_size=1):
     attempts = ensure_inside(run, run / "attempts")
     if not attempts.is_dir():
         raise StateError(f"Trial ledger directory is missing: {attempts}")
@@ -379,6 +414,8 @@ def _read_trials(run, budget, *, strict_artifacts):
                      key=lambda path: int(path.name[6:]) if re.fullmatch(r"trial_\d+", path.name) else -1)
     if len(folders) > budget:
         raise StateError("The ledger exceeds the frozen trial budget")
+    if batch_size > 1:
+        return _read_batch_trials(run, folders, budget, batch_size, strict_artifacts=strict_artifacts)
     trials = []
     cursor = 0
     for number, folder in enumerate(folders, 1):
@@ -391,20 +428,66 @@ def _read_trials(run, budget, *, strict_artifacts):
     return trials
 
 
-def _scores(trials):
+def _batch_path(run, number):
+    return ensure_inside(run, run / "batches" / f"batch_{number:04d}.json")
+
+
+def _read_batch_trials(run, folders, budget, batch_size, *, strict_artifacts):
+    batches = ensure_inside(run, run / "batches")
+    if not batches.is_dir():
+        raise StateError(f"Batch ledger directory is missing: {batches}")
+    records = sorted((path for path in batches.iterdir() if not path.name.startswith(".")),
+                     key=lambda path: int(path.stem[6:]) if re.fullmatch(r"batch_\d+\.json", path.name) else -1)
+    materialized = set(folders)
+    trials, cursor = [], 0
+    previous_pending = False
+    for batch, path in enumerate(records, 1):
+        if path != _batch_path(run, batch) or previous_pending:
+            raise StateError(f"Batch ledger is not contiguous at {path}")
+        data = read_json(path)
+        proposals = data.get("proposals")
+        if (data.get("run_id") != run.name or data.get("schema_version") != SCHEMA
+                or not isinstance(proposals, list) or not 1 <= len(proposals) <= min(batch_size, budget - len(trials))):
+            raise StateError(f"Invalid BO batch plan: {path}")
+        size, digest = len(proposals), sha256(path)
+        for position, proposal in enumerate(proposals, 1):
+            number = len(trials) + 1
+            if (not isinstance(proposal, dict) or proposal.get("run_id") != run.name
+                    or proposal.get("trial_number") != number or proposal.get("batch_number") != batch
+                    or proposal.get("batch_position") != position or proposal.get("batch_size") != size
+                    or proposal.get("sobol_cursor_before") != cursor
+                    or type(proposal.get("sobol_cursor_after")) is not int or proposal["sobol_cursor_after"] < cursor):
+                raise StateError(f"Invalid proposal identity or Sobol cursor in batch plan: {path}")
+            folder = _attempt_path(run, number)
+            trial = {"proposal": proposal, "result": None, "commit_sha256": None, "artifact_diagnostics": []}
+            if folder in materialized:
+                materialized.remove(folder)
+                trial = _read_trial(run, folder, number, cursor, strict_artifacts=strict_artifacts)
+                if trial["proposal"] != proposal:
+                    raise StateError(f"Trial proposal differs from the batch plan: {folder}")
+            cursor = proposal["sobol_cursor_after"]
+            trials.append({**trial, "batch_sha256": digest})
+        previous_pending = any(t["result"] is None for t in trials[-size:])
+    if materialized:
+        raise StateError(f"Trial directories lack a batch plan: {sorted(materialized)}")
+    return trials
+
+
+def _scores(trials, *, use_raw=False):
     observations = []
     for trial in trials:
         proposal, result = trial["proposal"], trial["result"]
         if result is not None and result["normalized_rms"] is not None:
             plane = proposal["plane"]
             observations.append({"trial_number": proposal["trial_number"], "candidate_id": plane["candidate_id"],
-                                 "unit": plane["unit"], "normalized_rms": result["normalized_rms"]})
+                                 "unit": plane["raw_unit" if use_raw else "unit"],
+                                 "normalized_rms": result["normalized_rms"]})
     return observations
 
 
-def training_observations(trials):
+def training_observations(trials, *, use_raw=False):
     """Derive GP targets from the committed ledger at the current trial prefix."""
-    observed = _scores(trials)
+    observed = _scores(trials, use_raw=use_raw)
     if not observed:
         return []
     worst_rms = max(row["normalized_rms"] for row in observed)
@@ -417,7 +500,8 @@ def training_observations(trials):
                 or proposal.get("proposal_source") == "proposal_exhausted"):
             continue
         plane = proposal["plane"]
-        unit, candidate = plane.get("unit") or plane.get("raw_unit"), plane.get("candidate_id")
+        unit = plane.get("raw_unit") if use_raw else plane.get("unit") or plane.get("raw_unit")
+        candidate = plane.get("candidate_id")
         if not isinstance(unit, (list, tuple)) or len(unit) != 3 or not all(
                 _finite(value) and 0 <= value <= 1 for value in unit):
             continue
@@ -432,7 +516,9 @@ def training_observations(trials):
 
 
 def _ledger_summary(trials):
-    results = [trial["result"] for trial in trials if trial["result"] is not None]
+    committed = [trial for trial in trials if trial["result"] is not None]
+    pending = next((trial["proposal"]["trial_number"] for trial in trials if trial["result"] is None), None)
+    results = [trial["result"] for trial in committed]
     candidate_counts = {
         "cutter_candidate_count": sum(result["counts"]["cutter_launches"] > 0 for result in results),
         "heavy_candidate_count": sum(result["counts"]["heavy_launches"] > 0 for result in results),
@@ -444,21 +530,32 @@ def _ledger_summary(trials):
         **candidate_counts,
         **{key: sum(result["counts"][key] for result in results) for key in COUNT_FIELDS},
         "sobol_cursor": trials[-1]["proposal"]["sobol_cursor_after"] if trials else 0,
-        "latest_commit": trials[len(results) - 1]["commit_sha256"] if results else None,
-        "pending_trial": trials[-1]["proposal"]["trial_number"] if len(results) < len(trials) else None,
+        "latest_commit": committed[-1]["commit_sha256"] if committed else None,
+        "pending_trial": pending,
     }
 
 
-def _checkpoint(run, trials, status, reason=None):
+def _batch_summary(trials):
+    return {**_ledger_summary(trials),
+            "pending_trials": [t["proposal"]["trial_number"] for t in trials if t["result"] is None],
+            "trial_commits": {str(t["proposal"]["trial_number"]): t["commit_sha256"]
+                              for t in trials if t["result"] is not None},
+            "batch_plans": [t["batch_sha256"] for t in trials if t["proposal"]["batch_position"] == 1]}
+
+
+def _checkpoint(run, trials, status, reason=None, *, batched=False, running=()):
+    summary = {**_batch_summary(trials), "running_trials": sorted(running)} if batched else _ledger_summary(trials)
     data = {"schema_version": SCHEMA, "run_id": run.name, "status": status, "reason": reason,
-            "updated_at": utc_now(), **_ledger_summary(trials)}
+            "updated_at": utc_now(), **summary}
     atomic_json(run / "checkpoint.json", data, replace=True)
     return data
 
 
-def _check_checkpoint(run, saved, trials):
+def _check_checkpoint(run, saved, trials, *, batch_size=1):
     if saved.get("schema_version") != SCHEMA or saved.get("run_id") != run.name:
         raise StateError(f"Invalid checkpoint identity: {run}")
+    if batch_size > 1:
+        return _check_batch_checkpoint(run, saved, trials)
     expected = _ledger_summary(trials)
     prefix_size, done = saved.get("total_attempted"), saved.get("completed")
     if (type(prefix_size) is not int or type(done) is not int or not 0 <= done <= prefix_size <= len(trials)
@@ -474,17 +571,48 @@ def _check_checkpoint(run, saved, trials):
     return expected
 
 
+def _check_batch_checkpoint(run, saved, trials):
+    expected = _batch_summary(trials)
+    committed = saved.get("trial_commits")
+    count = saved.get("total_attempted")
+    running = saved.get("running_trials")
+    if (not isinstance(committed, dict) or type(count) is not int or not 0 <= count <= len(trials)
+            or not isinstance(running, list) or any(type(number) is not int for number in running)
+            or sorted(set(running)) != running or (running and saved.get("status") != "running")
+            or any(expected["trial_commits"].get(number) != digest for number, digest in committed.items())):
+        raise StateError(f"Invalid batched checkpoint: {run}")
+    prefix = [dict(trial) for trial in trials[:count]]
+    for trial in prefix:
+        if str(trial["proposal"]["trial_number"]) not in committed:
+            trial.update(result=None, commit_sha256=None)
+    summary = _batch_summary(prefix)
+    # Publication can be one batch plan or one result ahead of the checkpoint.
+    # A batch plan always becomes durable before any of its evaluations launch.
+    added = trials[count:]
+    new_commits = len(expected["trial_commits"]) - len(committed)
+    if (any(saved.get(key) != value for key, value in summary.items())
+            or not set(running).issubset(summary["pending_trials"])
+            or (prefix and prefix[-1]["proposal"]["batch_position"] != prefix[-1]["proposal"]["batch_size"])
+            or new_commits > 1
+            or (added and (summary["pending_trials"] or new_commits
+                           or len(added) != added[0]["proposal"]["batch_size"]))):
+        raise StateError(f"Checkpoint hashes or counters disagree with the durable batch ledger: {run}")
+    return {**expected, "running_trials": [number for number in running if number in expected["pending_trials"]]}
+
+
 def browse_run(run_dir, *, strict_artifacts=False):
     """Verify a snapshot of committed JSON and references using only the standard library."""
     run = _run_path(run_dir)
     manifest = _run_manifest(run)
+    plan = manifest["settings"]
+    batch_size = _batch_size(plan)
     checkpoint_path = ensure_inside(run, run / "checkpoint.json")
     # A writer can publish a new checkpoint between the reads. Retry that snapshot.
     for _ in range(3):
         saved = read_json(checkpoint_path)
-        trials = _read_trials(run, manifest["settings"]["max_attempts"], strict_artifacts=strict_artifacts)
+        trials = _read_trials(run, plan["max_attempts"], strict_artifacts=strict_artifacts, batch_size=batch_size)
         if saved == read_json(checkpoint_path):
-            checkpoint = {**saved, **_check_checkpoint(run, saved, trials)}
+            checkpoint = {**saved, **_check_checkpoint(run, saved, trials, batch_size=batch_size)}
             return {"run_dir": run, "manifest": manifest, "checkpoint": checkpoint, "trials": trials}
     raise StateError("Checkpoint changed during Browse. Refresh the results.")
 
@@ -492,7 +620,10 @@ def browse_run(run_dir, *, strict_artifacts=False):
 def _new_ledger(run, manifest):
     attempts = ensure_inside(run, run / "attempts")
     attempts.mkdir()
-    _checkpoint(run, [], "ready")
+    batched = _batch_size(manifest["settings"]) > 1
+    if batched:
+        ensure_inside(run, run / "batches").mkdir()
+    _checkpoint(run, [], "ready", batched=batched)
     manifest_path = run / "run_manifest.json"
     atomic_json(manifest_path, manifest)
     atomic_json(run / "RUN_COMMITTED", {"run_id": run.name, "manifest_sha256": sha256(manifest_path)})
@@ -592,51 +723,171 @@ def _evaluate(trial_dir, proposal, backend, manifest, *, resumed=False):
     return result
 
 
-def run_trials(run, manifest, backend, proposer, *, on_transition=None):
-    """Drive one new or pending trial at a time. Caller owns the writer lock."""
+def _stamp_proposal(run, proposal, number, seconds):
+    proposal.update(run_id=run.name, trial_number=number, step=number, created_at=utc_now(),
+                    candidate=proposal["plane"].get("candidate"), proposal_seconds=seconds)
+
+
+def _run_sequential(run, manifest, backend, proposer, trials, transition):
     plan = manifest["settings"]
-    saved = browse_run(run, strict_artifacts=True)
-    trials = saved["trials"]
-    _checkpoint(run, trials, "running")
+    use_raw = bool(plan.get("fixed_parameters"))
+    while len(trials) < plan["max_attempts"] or (trials and trials[-1]["result"] is None):
+        resumed = bool(trials and trials[-1]["result"] is None)
+        if resumed:
+            proposal = trials[-1]["proposal"]
+        else:
+            step = len(trials) + 1
+            cursor = trials[-1]["proposal"]["sobol_cursor_after"] if trials else 0
+            begin = time.monotonic()
+            proposal = proposer([trial["proposal"] for trial in trials], training_observations(trials, use_raw=use_raw),
+                                trial_number=step, sobol_cursor=cursor)
+            _stamp_proposal(run, proposal, step, time.monotonic() - begin)
+            _write_proposal(run, proposal)
+            trials.append({"proposal": proposal, "result": None, "commit_sha256": None})
+            _checkpoint(run, trials, "running")
+            transition("proposed", proposal)
+        folder = _attempt_path(run, proposal["trial_number"])
+        print(f"Trial {proposal['trial_number']}/{plan['max_attempts']}: {proposal.get('proposal_source')}", flush=True)
+        result = _evaluate(folder, proposal, backend, manifest, resumed=resumed)
+        transition("evaluated", proposal)
+        _commit(run, folder, result)
+        transition("committed", proposal)
+        trials[-1].update(result=result, commit_sha256=sha256(folder / "RESULT_COMMITTED"))
+        _checkpoint(run, trials, "running")
+
+
+def _propose_batch(run, plan, trials, proposer):
+    step = len(trials) + 1
+    batch = trials[-1]["proposal"]["batch_number"] + 1 if trials else 1
+    cursor = trials[-1]["proposal"]["sobol_cursor_after"] if trials else 0
+    size = min(_batch_size(plan), plan["max_attempts"] - len(trials))
+    sobol_remaining = plan.get("initial_sobol_attempts", 0) - len(trials)
+    if sobol_remaining > 0:
+        size = min(size, sobol_remaining)
+    begin = time.monotonic()
+    proposals = proposer([t["proposal"] for t in trials],
+                         training_observations(trials, use_raw=bool(plan.get("fixed_parameters"))),
+                         trial_number=step, sobol_cursor=cursor, batch_size=size)
+    elapsed = time.monotonic() - begin
+    if len(proposals) != size:
+        raise StateError(f"Expected {size} proposals for batch {batch}")
+    for position, proposal in enumerate(proposals, 1):
+        if (proposal.get("sobol_cursor_before") != cursor or type(proposal.get("sobol_cursor_after")) is not int
+                or proposal["sobol_cursor_after"] < cursor):
+            raise StateError(f"Invalid Sobol cursor in proposed batch {batch}")
+        cursor = proposal["sobol_cursor_after"]
+        _stamp_proposal(run, proposal, step + position - 1, elapsed if position == 1 else None)
+        proposal.update(batch_number=batch, batch_position=position, batch_size=size)
+    path = _batch_path(run, batch)
+    atomic_json(path, {"schema_version": SCHEMA, "run_id": run.name, "proposals": proposals})
+    digest = sha256(path)
+    trials.extend({"proposal": proposal, "result": None, "commit_sha256": None, "batch_sha256": digest}
+                  for proposal in proposals)
+    _checkpoint(run, trials, "running", batched=True)
+    return list(range(step, step + size))
+
+
+def _evaluate_batch(run, manifest, backend, trials, pending, transition, stop_event, *, resumed):
+    plan = manifest["settings"]
+    waiting = deque(pending)
+    active = {}
+    workers = min(plan.get("parallel_candidates", 1), len(waiting))
+    executor = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="bo-candidate")
+
+    def record(number, result, *, report_transition=True):
+        trial = trials[number - 1]
+        proposal = trial["proposal"]
+        folder = _attempt_path(run, number)
+        if report_transition:
+            transition("evaluated", proposal)
+        _commit(run, folder, result)
+        if report_transition:
+            transition("committed", proposal)
+        trial.update(result=result, commit_sha256=sha256(folder / "RESULT_COMMITTED"))
+        running = [n for n in active.values() if trials[n - 1]["result"] is None]
+        _checkpoint(run, trials, "running", batched=True, running=running)
+
+    try:
+        while waiting or active:
+            if stop_event.is_set():
+                raise KeyboardInterrupt
+            while waiting and len(active) < workers:
+                number = waiting.popleft()
+                proposal = trials[number - 1]["proposal"]
+                folder = _attempt_path(run, number)
+                if not folder.exists():
+                    _write_proposal(run, proposal)
+                print(f"Batch {proposal['batch_number']}, trial {number}/{plan['max_attempts']}: "
+                      f"{proposal.get('proposal_source')}", flush=True)
+                future = executor.submit(_evaluate, folder, proposal, backend, manifest, resumed=resumed)
+                active[future] = number
+            _checkpoint(run, trials, "running", batched=True, running=active.values())
+            done, _ = wait(active, return_when=FIRST_COMPLETED)
+            for future in sorted(done, key=active.__getitem__):
+                record(active[future], future.result())
+                del active[future]
+    except BaseException as exc:
+        stop_event.set()
+        executor.shutdown(wait=True, cancel_futures=True)
+        if isinstance(exc, (KeyboardInterrupt, Exception)):
+            # A signal can arrive after publishing a result but before its checkpoint.
+            trials[:] = browse_run(run, strict_artifacts=True)["trials"]
+            _checkpoint(run, trials, "running", batched=True)
+            completed = [(number, future) for future, number in active.items()
+                         if not future.cancelled() and future.exception() is None and trials[number - 1]["result"] is None]
+            active.clear()
+            for number, future in sorted(completed):
+                record(number, future.result(), report_transition=False)
+        raise
+    else:
+        executor.shutdown(wait=True)
+
+
+def _run_batches(run, manifest, backend, proposer, trials, transition, stop_event):
+    plan = manifest["settings"]
+    pending = [t["proposal"]["trial_number"] for t in trials if t["result"] is None]
+    while pending or len(trials) < plan["max_attempts"]:
+        if stop_event.is_set():
+            raise KeyboardInterrupt
+        resumed = bool(pending)
+        if not resumed:
+            pending = _propose_batch(run, plan, trials, proposer)
+            for number in pending:
+                transition("proposed", trials[number - 1]["proposal"])
+        _evaluate_batch(run, manifest, backend, trials, pending, transition, stop_event, resumed=resumed)
+        pending = []
+
+
+def run_trials(run, manifest, backend, proposer, *, batch_proposer=None, stop_event=None, on_transition=None):
+    """Drive the frozen sequential or batch plan. Caller owns the writer lock."""
+    plan = manifest["settings"]
+    batched = _batch_size(plan) > 1
+    trials = browse_run(run, strict_artifacts=True)["trials"]
+    _checkpoint(run, trials, "running", batched=batched)
     transition = on_transition or (lambda *_: None)
     try:
-        while len(trials) < plan["max_attempts"] or (trials and trials[-1]["result"] is None):
-            resumed = bool(trials and trials[-1]["result"] is None)
-            if resumed:
-                proposal = trials[-1]["proposal"]
-            else:
-                step = len(trials) + 1
-                cursor = trials[-1]["proposal"]["sobol_cursor_after"] if trials else 0
-                begin = time.monotonic()
-                proposal = proposer([trial["proposal"] for trial in trials], training_observations(trials),
-                                    trial_number=step, sobol_cursor=cursor)
-                proposal.update(run_id=run.name, trial_number=step, step=step, created_at=utc_now(),
-                                candidate=proposal["plane"].get("candidate"), proposal_seconds=time.monotonic() - begin)
-                _write_proposal(run, proposal)
-                trials.append({"proposal": proposal, "result": None, "commit_sha256": None})
-                _checkpoint(run, trials, "running")
-                transition("proposed", proposal)
-            folder = _attempt_path(run, proposal["trial_number"])
-            print(f"Trial {proposal['trial_number']}/{plan['max_attempts']}: {proposal.get('proposal_source')}",
-                  flush=True)
-            result = _evaluate(folder, proposal, backend, manifest, resumed=resumed)
-            transition("evaluated", proposal)
-            _commit(run, folder, result)
-            transition("committed", proposal)
-            trials[-1].update(result=result, commit_sha256=sha256(folder / "RESULT_COMMITTED"))
-            _checkpoint(run, trials, "running")
+        if batched:
+            _run_batches(run, manifest, backend, batch_proposer, trials, transition,
+                         stop_event if stop_event is not None else Event())
+        else:
+            _run_sequential(run, manifest, backend, proposer, trials, transition)
     except KeyboardInterrupt:
         latest = browse_run(run, strict_artifacts=True)["trials"]
-        _checkpoint(run, latest, "interrupted", "operator_interrupt")
+        _checkpoint(run, latest, "interrupted", "operator_interrupt", batched=batched)
         raise
     except Exception as exc:
         latest = browse_run(run, strict_artifacts=True)["trials"]
-        _checkpoint(run, latest, "blocked", str(exc))
+        _checkpoint(run, latest, "blocked", str(exc), batched=batched)
         raise
     count = len(_scores(trials))
-    checkpoint = _checkpoint(run, trials, "finished", "budget_exhausted")
-    print(f"Budget exhausted. Observed {count} of {len(trials)} trials "
-          f"(GP minimum {plan['min_valid_observations']}).", flush=True)
+    fixed_plane = _all_parameters_fixed(plan)
+    reason = "fixed_parameters_evaluated" if fixed_plane else "budget_exhausted"
+    checkpoint = _checkpoint(run, trials, "finished", reason, batched=batched)
+    if fixed_plane:
+        print(f"Fixed-parameter evaluation finished. Observed {count} of {len(trials)} trials.", flush=True)
+    else:
+        print(f"Budget exhausted. Observed {count} of {len(trials)} trials "
+              f"(GP minimum {plan['min_valid_observations']}).", flush=True)
     return checkpoint
 
 
@@ -663,23 +914,25 @@ def _worker(request_path, lock_descriptor):
         raise StateError("File or runtime fingerprint changed between launch and startup")
 
     # Import only in the dedicated BO process, before starting any cutter or solver.
-    import torch
-    from botorch.acquisition.analytic import LogExpectedImprovement
-    from botorch.fit import fit_gpytorch_mll
-    from botorch.models import SingleTaskGP
-    from botorch.optim import optimize_acqf
-    from gpytorch.mlls import ExactMarginalLogLikelihood
+    if not _all_parameters_fixed(plan):
+        import torch
+        from botorch.acquisition.analytic import LogExpectedImprovement
+        from botorch.fit import fit_gpytorch_mll
+        from botorch.models import SingleTaskGP
+        from botorch.optim import optimize_acqf
+        from gpytorch.mlls import ExactMarginalLogLikelihood
 
-    if not all((LogExpectedImprovement, fit_gpytorch_mll, SingleTaskGP, optimize_acqf,
-                ExactMarginalLogLikelihood)):
-        raise StateError("Required BoTorch/GPyTorch API is unavailable")
-    torch.set_num_threads(plan["threads"])
-    torch.set_num_interop_threads(1)
+        if not all((LogExpectedImprovement, fit_gpytorch_mll, SingleTaskGP, optimize_acqf,
+                    ExactMarginalLogLikelihood)):
+            raise StateError("Required BoTorch/GPyTorch API is unavailable")
+        torch.set_num_threads(plan["threads"])
+        torch.set_num_interop_threads(1)
     from functools import partial
     from plane_cut_bayesian_optimization_backend import CampaignBackend
-    from plane_cut_bayesian_optimization_proposals import PlaneGeometry, propose
+    from plane_cut_bayesian_optimization_proposals import PlaneGeometry, propose, propose_batch
 
-    backend = CampaignBackend(plan, Path(request["cwd"]) / "evaluation")
+    stop_event = Event() if _batch_size(plan) > 1 else None
+    backend = CampaignBackend(plan, Path(request["cwd"]) / "evaluation", stop_event=stop_event)
     inspection = dict(backend.inspect())
     mesh = inspection.pop("mesh")
     geometry = PlaneGeometry(mesh["vertices"], mesh["faces"], inspection["input_manifest"], plan["u_bounds"],
@@ -694,7 +947,20 @@ def _worker(request_path, lock_descriptor):
         if any(manifest[key] != request[key] for key in ("settings", "files", "runtime")) or manifest["inspection"] != inspection:
             raise StateError("Evaluation environment or frozen numerical conditions changed. Resume stopped.")
     print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
-    run_trials(run, manifest, backend, partial(propose, plan, geometry))
+    try:
+        run_trials(run, manifest, backend, partial(propose, plan, geometry),
+                   batch_proposer=partial(propose_batch, plan, geometry), stop_event=stop_event)
+    except KeyboardInterrupt:
+        saved = browse_run(run, strict_artifacts=True)
+        checkpoint = saved["checkpoint"]
+        if checkpoint["status"] == "interrupted":
+            for trial in saved["trials"]:
+                if trial["result"] is None:
+                    proposal = trial["proposal"]
+                    backend.certify_interruption(_attempt_path(run, proposal["trial_number"]), proposal)
+            atomic_json(run / "PAUSE_QUIESCENT", {"run_id": run.name, "host": socket.gethostname(),
+                        "checkpoint_sha256": sha256(run / "checkpoint.json"), "created_at": utc_now()}, replace=True)
+        raise
 
 
 if __name__ == "__main__":

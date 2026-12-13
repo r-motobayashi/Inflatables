@@ -6,6 +6,8 @@ from fractions import Fraction
 from itertools import product
 import math
 
+import numpy as np
+
 
 def _finite_float(value, name):
     try:
@@ -97,8 +99,10 @@ def resolve_plane_grid(grid, input_manifest):
     if not isinstance(offset, dict) or set(offset) != {"mode", "values"}:
         raise ValueError("grid.offset requires mode and values")
     mode = offset["mode"]
-    if mode not in ("bbox_fraction", "input_length"):
-        raise ValueError("grid.offset.mode must be bbox_fraction or input_length")
+    if mode not in ("bbox_fraction", "input_length", "projection_fraction"):
+        raise ValueError("grid.offset.mode must be bbox_fraction, input_length or projection_fraction")
+    projected = mode == "projection_fraction"
+    offset_key = "u" if projected else "d"
     phi = _decimal_axis(grid["phi_deg"], "phi_deg")
     psi = _decimal_axis(grid["psi_deg"], "psi_deg")
     offsets = _decimal_axis(offset["values"], "offset.values")
@@ -107,54 +111,83 @@ def resolve_plane_grid(grid, input_manifest):
     center, length = _center_and_length(input_manifest)
     exact_length = Fraction(length)
     count = len(phi) * len(psi) * len(offsets)
-    offset_pairs = [_offsets(Fraction(value), mode, exact_length) for value in offsets]
     input_unit = input_manifest.get("input_unit") or "unspecified"
+    offset_axis = {"mode": mode, "values": [float(value) for value in offsets],
+                   "decimal_values": [str(value) for value in offsets]}
+    if projected:
+        if any(not 0 <= value <= 1 for value in offsets):
+            raise ValueError("grid.offset.values for projection_fraction must be between 0 and 1")
+        from inverse_design_batch_inputs import read_msh22
+        from plane_cut_bayesian_optimization_proposals import _unit_normal
+
+        mesh = read_msh22(input_manifest["original_mesh"])
+        centered = mesh.vertices[np.unique(mesh.faces)] - center
+        offset_axis["unit"] = "dimensionless"
+    else:
+        offset_pairs = [_offsets(Fraction(value), mode, exact_length) for value in offsets]
+        offset_axis.update(values_input=[pair[0] for pair in offset_pairs],
+                           values_over_L_input=[pair[1] for pair in offset_pairs],
+                           unit="L_input" if mode == "bbox_fraction" else input_unit)
     axes = {
         "phi_deg": [float(value) for value in phi],
         "psi_deg": [float(value) for value in psi],
         "phi_deg_decimal_values": [str(value) for value in phi],
         "psi_deg_decimal_values": [str(value) for value in psi],
-        "offset": {
-            "mode": mode, "values": [float(value) for value in offsets],
-            "decimal_values": [str(value) for value in offsets],
-            "values_input": [pair[0] for pair in offset_pairs],
-            "values_over_L_input": [pair[1] for pair in offset_pairs],
-            "unit": "L_input" if mode == "bbox_fraction" else input_unit,
-        },
+        "offset": offset_axis,
     }
     angle_grid = tuple(tuple(map(Fraction, axis)) for axis in (phi, psi, offsets))
+    offset_origin = Fraction(1, 2) if projected else 0
     classes = {}
     points = []
     for i, j, k in product(range(len(phi)), range(len(psi)), range(len(offsets))):
         representative, sign = _angular_representative(
-            angle_grid[0][i], angle_grid[1][j], angle_grid[2][k])
-        d_input, d_fraction = offset_pairs[k]
+            angle_grid[0][i], angle_grid[1][j], angle_grid[2][k] - offset_origin)
+        physical = {} if projected else dict(zip(("d_input", "d_over_L_input"), offset_pairs[k]))
         entry = {
             "grid_index": [i, j, k], "phi_deg": axes["phi_deg"][i],
-            "psi_deg": axes["psi_deg"][j], "d": axes["offset"]["values"][k],
-            "d_input": d_input, "d_over_L_input": d_fraction,
-            "requested_decimal": {"phi_deg": str(phi[i]), "psi_deg": str(psi[j]), "d": str(offsets[k])},
+            "psi_deg": axes["psi_deg"][j], offset_key: offset_axis["values"][k],
+            **physical,
+            "requested_decimal": {"phi_deg": str(phi[i]), "psi_deg": str(psi[j]), offset_key: str(offsets[k])},
             "raw_to_angular_sign": sign,
         }
         points.append(entry)
         classes.setdefault(representative, []).append(entry)
 
     explicit, diagnostics = [], []
+    projection_frames = {}
     for index, (angular, points_in_class) in enumerate(sorted(classes.items())):
         angle_phi, angle_psi, offset = angular
-        d_input, d_fraction = _offsets(offset, mode, exact_length)
         label = f"plane_grid_{index:06d}"
-        normal = _normal(angle_phi, angle_psi)
+        if projected:
+            angles = (angle_phi, angle_psi)
+            if angles not in projection_frames:
+                normal_vector = _unit_normal(_normal(*angles))
+                projection = np.einsum("ij,j->i", centered, normal_vector)
+                low, high = float(projection.min()), float(projection.max())
+                projection_frames[angles] = (normal_vector.tolist(), low, high - low)
+            normal, low, width = projection_frames[angles]
+            u = float(offset + offset_origin)
+            d_input = _finite_float(low + u * width, "projection offset in input units")
+            d_fraction = _finite_float(d_input / length, "projection offset as a fraction of L_input")
+            if width == 0:
+                diagnostics.append({"code": "zero_projection_width", "angular_label": label,
+                                    "requested_decimal": points_in_class[0]["requested_decimal"]})
+            for entry in points_in_class:
+                sign = entry["raw_to_angular_sign"]
+                entry.update(d_input=sign * d_input or 0.0, d_over_L_input=sign * d_fraction or 0.0)
+        else:
+            normal = _normal(angle_phi, angle_psi)
+            d_input, d_fraction = _offsets(offset, mode, exact_length)
         point = [_finite_float(c + d_input*n, f"{label} point") for c, n in zip(center, normal)]
         spec = {"label": label, "point": point, "normal": normal}
         explicit.append(spec)
         representative = {
             "phi_deg": float(angle_phi), "psi_deg": float(angle_psi),
-            "d": float(offset), "d_input": d_input, "d_over_L_input": d_fraction,
+            offset_key: float(offset + offset_origin), "d_input": d_input, "d_over_L_input": d_fraction,
         }
         for entry in points_in_class:
             entry.update(angular_label=label, angular_representative=representative)
-        if offset and (not d_input or not d_fraction):
+        if not projected and offset and (not d_input or not d_fraction):
             diagnostics.append({
                 "code": "offset_conversion_underflow", "angular_label": label,
                 "d_input": d_input, "d_over_L_input": d_fraction,
@@ -170,7 +203,8 @@ def resolve_plane_grid(grid, input_manifest):
 
 def _sort_display_point(entry):
     angles = entry["requested_decimal"]
-    return (*(Decimal(angles[key]) for key in ("phi_deg", "psi_deg", "d")), *entry["grid_index"])
+    offset_key = "u" if "u" in angles else "d"
+    return (*(Decimal(angles[key]) for key in ("phi_deg", "psi_deg", offset_key)), *entry["grid_index"])
 
 
 def _plane_offset(plane, center):
@@ -222,6 +256,7 @@ def bind_plane_grid(resolved_grid, catalog):
 
     rows = []
     diagnostics = list(resolved_grid["diagnostics"]) + list(catalog["diagnostics"])
+    offset_key = "u" if resolved_grid["axes"]["offset"]["mode"] == "projection_fraction" else "d"
     for cid, row in catalog_candidates.items():
         entries = points_by_candidate[cid]
         display = min(entries, key=_sort_display_point)
@@ -232,7 +267,7 @@ def bind_plane_grid(resolved_grid, catalog):
         actual = actual_offsets[cid]
         rows.append({
             "candidate_id": cid, "display_grid_index": display["grid_index"],
-            "display_grid": {key: display[key] for key in ("phi_deg", "psi_deg", "d", "d_input", "d_over_L_input")},
+            "display_grid": {key: display[key] for key in ("phi_deg", "psi_deg", offset_key, "d_input", "d_over_L_input")},
             "plane": row["plane"], "canonical_plane": row["canonical_plane"],
             "canonical_plane_exact": row["canonical_plane_exact"],
             "cutter_d_input": actual, "cutter_d_over_L_input": actual / length,

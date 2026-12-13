@@ -9,6 +9,9 @@ if [[ $prefix != "$PWD/.venv" ]]; then
 fi
 export PYTHON_EXECUTABLE="$prefix/bin/python"
 
+# Miyabi's oneAPI headers can shadow the TBB bundled with MeshFEM.
+unset CPATH CPLUS_INCLUDE_PATH C_INCLUDE_PATH
+
 cmake -S . -B build-miyabi -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_PREFIX_PATH="$prefix" \

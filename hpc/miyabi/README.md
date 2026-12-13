@@ -1,5 +1,7 @@
 # 非対称ひょうたんのグリッド探索を Miyabi-C で実行する
 
+ベイズ最適化の投入と結果回収には [平面切断BOの手順](README-BO.md) を使います。
+
 本番ジョブ `hpc/miyabi/grid-all.pbs` は、非対称ひょうたんの `examples/asymmetric_gourd.msh` と `experiments/plane_cut_grid_settings.example.json` を使います。格子点7,581個から重複を除いた3,234候補の切断と境界補正 `qem-flip` を行い、事前検査を通った候補の逆設計と製作用SVGの生成、比較レポートの作成までを順に進めます。1候補に割り当てるスレッド数は1です。
 
 この手順は Mac から Ipomoea-01 にファイルを転送し、Miyabi-C のログインノードで `/common1` から `/work` に展開する構成です。計算ジョブと環境は Miyabi の `/work` に置きます。[Ipomoea-01 のアクセス表](https://www.cc.u-tokyo.ac.jp/supercomputer/ipomoea01/service/access.php) · [Miyabi のファイルシステム](https://www.cc.u-tokyo.ac.jp/public/VOL27/No1/90_202501-all.pdf)

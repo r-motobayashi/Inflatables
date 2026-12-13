@@ -7,11 +7,13 @@ from io import StringIO
 import json
 import math
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import tempfile
 
 _AXIS = {"phi_deg": "方位角 φ（度）", "psi_deg": "仰角 ψ（度）", "u": "投影内の相対位置 u"}
+_SYMBOL = dict(zip(_AXIS, ("φ", "ψ", "u")))
 _COMPARISON_KEYS = (
     "original_mesh_sha256", "common_transform", "domain", "cutter", "constraints",
     "batch", "evaluation", "quality_policy", "execution", "environment", "reuse",
@@ -30,19 +32,33 @@ def _observed(result):
     return None
 
 
+def _saved_settings(saved):
+    return (saved.get("manifest") or {}).get("settings") or {}
+
+
+def _fixed_label(values):
+    return " · ".join(f"{_SYMBOL[name]} = {values[name]:g}{'°' if name.endswith('_deg') else ''}"
+                      for name in _AXIS if name in values)
+
+
 def trial_rows(saved):
     """Use the adopted objective and preserve pending, rejected and failed rows."""
     rows = []
-    uses_imputation = (saved.get("manifest") or {}).get("training_policy") == "worst_observed_rms"
+    parameters = _saved_settings(saved).get("fixed_parameters") or {}
+    uses_imputation = (len(parameters) < len(_AXIS)
+                       and (saved.get("manifest") or {}).get("training_policy") == "worst_observed_rms")
     if uses_imputation:
         from plane_cut_bayesian_optimization import training_observations
 
-        gp_targets = {item["trial_number"]: item for item in training_observations(saved["trials"])}
+        gp_targets = {item["trial_number"]: item
+                      for item in training_observations(saved["trials"], use_raw=bool(parameters))}
     checkpoint = saved.get("checkpoint") or {}
+    status = checkpoint.get("status")
+    running_trials = set(checkpoint.get("running_trials") or ()) if status == "running" else set()
     for trial in saved["trials"]:
         proposal, result = trial["proposal"], trial["result"]
         plane = proposal.get("plane") or {}
-        angles = plane.get("canonical") or {}
+        angles = {**(plane.get("raw") or {}), **parameters} if parameters else plane.get("canonical") or {}
         result = result or {}
         scored = result.get("row") or {}
         references = result.get("references") or {}
@@ -57,10 +73,16 @@ def trial_rows(saved):
             "gp_training_imputed": gp_target["imputed"] if gp_target is not None else None,
         } if uses_imputation else {}
         committed = trial["result"] is not None
-        pending_status = ("pending" if checkpoint.get("status") not in ("interrupted", "blocked")
-                          else checkpoint["status"])
+        batch = {key: proposal[key] for key in ("batch_number", "batch_position", "batch_size") if key in proposal}
+        if status in ("interrupted", "blocked"):
+            pending_status = status
+        elif batch:
+            pending_status = "running" if proposal["trial_number"] in running_trials else "queued"
+        else:
+            pending_status = "pending"
         rows.append({
             "trial_number": proposal["trial_number"],
+            **batch,
             "phi_deg": angles.get("phi_deg"),
             "psi_deg": angles.get("psi_deg"),
             "u": angles.get("u"),
@@ -114,14 +136,17 @@ def _resolved_comparison_conditions(saved):
     frozen = inspection.get("comparison_conditions") or {}
     signature = frozen.get("group_signature") or {}
     input_manifest = inspection.get("input_manifest") or {}
-    settings = manifest.get("settings") or {}
+    settings = _saved_settings(saved)
     campaign = inspection.get("resolved_campaign_config") or {}
     bounds = settings.get("u_bounds")
+    domain = {"phi_deg": [0, 360], "psi_deg": [0, 90], "u": bounds,
+              "symmetry": "upper_hemisphere"} if bounds is not None else None
+    if domain is not None and settings.get("fixed_parameters"):
+        domain["fixed_parameters"] = settings["fixed_parameters"]
     return {
         "original_mesh_sha256": input_manifest.get("mesh_sha256"),
         "common_transform": input_manifest.get("common_transform"),
-        "domain": {"phi_deg": [0, 360], "psi_deg": [0, 90], "u": bounds,
-                   "symmetry": "upper_hemisphere"} if bounds is not None else None,
+        "domain": domain,
         "cutter": frozen.get("cutter"),
         "constraints": {"geometry": campaign.get("constraints"), "K": settings.get("target_part_count")}
         if campaign.get("constraints") is not None else None,
@@ -138,7 +163,10 @@ def _resolved_comparison_conditions(saved):
 
 def comparison_ledger(saved):
     """Return machine-readable trial costs without filling unknown times or launches."""
-    config = saved["manifest"].get("settings") or {}
+    config = _saved_settings(saved)
+    all_fixed = len(config.get("fixed_parameters") or {}) == len(_AXIS)
+    batch_size = config.get("batch_size", 1)
+    acquisition = "qLogEI" if batch_size > 1 else "LogEI"
     return {
         "schema_version": 1,
         "method": "BO",
@@ -146,8 +174,9 @@ def comparison_ledger(saved):
         "conditions": _resolved_comparison_conditions(saved),
         "declaration": {"seed": config.get("seed"), "budget": config.get("max_attempts"),
                         "initial_sobol_attempts": config.get("initial_sobol_attempts"),
+                        "batch_size": batch_size, "parallel_candidates": config.get("parallel_candidates", 1),
                         "training_policy": saved["manifest"].get("training_policy"),
-                        "algorithm": "scrambled Sobol, SingleTaskGP, LogEI"},
+                        "algorithm": "fixed parameters" if all_fixed else f"scrambled Sobol, SingleTaskGP, {acquisition}"},
         "checkpoint": saved.get("checkpoint"),
         "trials": trial_rows(saved),
     }
@@ -238,14 +267,14 @@ def compare_ledgers(reference, other, *, budget):
             "complete_history": complete, "history": history, "summaries": summaries}
 
 
-def inspect_grid_reference(experiment_dir, report_path):
+def inspect_grid_reference(experiment_dir, report_path, *, allow_relocation=False):
     """Inspect an explicitly supplied committed legacy report without inferring trial order."""
     from plane_cut_grid_search import load_grid_report
 
     experiment, report_path = (Path(value).expanduser() for value in (experiment_dir, report_path))
     if not experiment.is_absolute() or not report_path.is_absolute():
         raise ValueError("旧グリッドの実験と確定レポートを、どちらも絶対パスで指定してください。")
-    report = load_grid_report(experiment, report_path)
+    report = load_grid_report(experiment, report_path, allow_relocation=allow_relocation)
     manifest = report["input_manifest"]
     conditions = {
         "original_mesh_sha256": manifest.get("mesh_sha256"),
@@ -346,10 +375,156 @@ def prediction_choices(saved, *, through_step):
     ]
 
 
-def _prediction_figure(saved, through_step, fit_trial, axes, fixed_normalized):
+def _log_ei_surface(section, acquisition):
+    """Reconstruct BoTorch's analytic LogEI from the saved marginal moments."""
+    if (not isinstance(acquisition, dict) or acquisition.get("type") != "LogExpectedImprovement"
+            or acquisition.get("q") != 1
+            or acquisition.get("maximize") is not True or not _finite_number(acquisition.get("best_f"))):
+        return None
+
+    import numpy as np
+
+    try:
+        from scipy.special import erfc, erfcx
+
+        mean = np.asarray(section["mean_rms"], dtype=np.float64)
+        std = np.asarray(section["std_rms"], dtype=np.float64)
+    except (ImportError, TypeError, ValueError, OverflowError):
+        return None
+    shape = (len(section["x_values"]),)
+    if "y_values" in section:
+        shape = (len(section["y_values"]), *shape)
+    if (mean.shape != shape or std.shape != mean.shape
+            or not np.isfinite(mean).all() or not np.isfinite(std).all() or np.any(std < 0)):
+        return None
+
+    # The fitted objective is -RMS. BoTorch floors the posterior variance at 1e-12.
+    sigma = np.maximum(std, 1e-6)
+    with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+        improvement = (-mean - acquisition["best_f"]) / sigma
+        log_density = -0.5 * np.square(improvement) - 0.5 * math.log(2 * math.pi)
+        log_scaled_ei = np.empty_like(improvement)
+        direct = improvement > -1
+        z = improvement[direct]
+        log_scaled_ei[direct] = np.log(np.exp(log_density[direct]) + 0.5 * z * erfc((-2**-0.5) * z))
+
+        # In the negative tail the two terms of EI nearly cancel. Evaluate the
+        # difference in log space, then use its leading asymptote in the far tail.
+        tail = ~direct & (improvement > -1e6)
+        t = -improvement[tail]
+        log_ratio = np.log(t * erfcx(2**-0.5 * t)) + 0.5 * math.log(math.pi / 2)
+        log_scaled_ei[tail] = log_density[tail] + np.log(-np.expm1(log_ratio))
+        far_tail = ~(direct | tail)
+        log_scaled_ei[far_tail] = log_density[far_tail] - 2 * np.log(-improvement[far_tail])
+        values = log_scaled_ei + np.log(sigma)
+    return values.tolist() if np.isfinite(values).all() else None
+
+
+def _training_points(trained, trials, bounds, fixed_parameters):
+    points = []
+    for item in trained:
+        trial = trials[item["trial_number"]]
+        unit = item.get("unit")
+        if bounds is not None and unit is not None:
+            low, high = bounds
+            coords = {"phi_deg": 360 * unit[0], "psi_deg": 90 * unit[1], "u": low + (high - low) * unit[2]}
+        else:
+            plane = trial["proposal"].get("plane") or {}
+            coords = plane.get("raw" if fixed_parameters else "canonical") or {}
+        coords = {**coords, **fixed_parameters}
+        if not all(_finite_number(coords.get(name)) for name in _AXIS):
+            continue
+        imputed = item.get("imputed") is True
+        rms = item.get("normalized_rms")
+        if rms is None and not imputed:
+            rms = _observed(trial.get("result") or {})
+        if _finite_number(rms):
+            points.append((item["trial_number"], coords, rms, imputed))
+    return points
+
+
+def _prediction_surfaces(selected, series, points, title):
     import plotly.graph_objects as go
     from plotly.subplots import make_subplots
 
+    x_axis, y_axis, fixed = (selected[key] for key in ("x_name", "y_name", "fixed_name"))
+    fixed_value = selected["fixed_value"]
+    x_values, y_values = selected["x_values"], selected["y_values"]
+    groups = {}
+    for number, coords, rms, imputed in points:
+        on_slice = math.isclose(coords[fixed], fixed_value, rel_tol=0, abs_tol=1e-10)
+        groups.setdefault((imputed, on_slice), []).append((number, coords, rms))
+    two_rows = len(series) == 3
+    figure = make_subplots(
+        rows=2 if two_rows else 1, cols=2,
+        specs=[[{}, {}], [{}, None]] if two_rows else [[{}, {}]],
+        horizontal_spacing=.21, vertical_spacing=.19,
+        subplot_titles=[label for label, _ in series],
+    )
+    for (row, col), (label, values) in zip(((1, 1), (1, 2), (2, 1)), series):
+        cell = figure.get_subplot(row, col)
+        bottom, top = cell.yaxis.domain
+        figure.add_trace(go.Heatmap(
+            x=x_values, y=y_values, z=values, colorscale="Jet",
+            colorbar={"x": cell.xaxis.domain[1] + .01, "xpad": 0, "thickness": 12,
+                      "y": (top + bottom) / 2, "len": .9 * (top - bottom)},
+            hovertemplate=f"%{{x}} · %{{y}} · {label} %{{z:.5g}}<extra></extra>",
+        ), row=row, col=col)
+        for (imputed, on_slice), points in sorted(groups.items()):
+            kind = "補完RMS" if imputed else "観測RMS"
+            location = "断面上" if on_slice else "断面外（投影）"
+            symbol = "x" if imputed else "diamond"
+            figure.add_trace(go.Scatter(
+                x=[coords[x_axis] for _, coords, _ in points], y=[coords[y_axis] for _, coords, _ in points], mode="markers",
+                marker={"symbol": symbol if on_slice else symbol + "-open", "size": 9,
+                        "color": "#ff9e38" if imputed else "white",
+                        "line": {"color": "#182237", "width": 1.3}},
+                name=f"{kind} · {location}", showlegend=(row, col) == (1, 1),
+                text=[f"試行 {number} · {kind} {rms:.5g} · {_AXIS[fixed]} {coords[fixed]:.5g}"
+                      for number, coords, rms in points],
+                hovertemplate="%{text}<extra>%{fullData.name}</extra>",
+            ), row=row, col=col)
+        figure.update_xaxes(title_text=_AXIS[x_axis], row=row, col=col)
+        figure.update_yaxes(title_text=_AXIS[y_axis], row=row, col=col)
+    figure.update_layout(title=title,
+                         height=800 if two_rows else 475, template="plotly_white", legend={"orientation": "h"})
+    return figure
+
+
+def _prediction_curves(curve, series, points, title):
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+
+    x_axis = curve["x_name"]
+    figure = make_subplots(rows=len(series), cols=1, shared_xaxes=True, vertical_spacing=.08)
+    for row, (label, values) in enumerate(series, 1):
+        figure.add_trace(go.Scatter(
+            x=curve["x_values"], y=values, mode="lines", name=label, showlegend=False,
+            hovertemplate=f"%{{x:.5g}} · {label} %{{y:.5g}}<extra></extra>",
+        ), row=row, col=1)
+        figure.update_yaxes(title_text=label, row=row, col=1)
+    for imputed, symbol, color, label in [(False, "diamond", "#182237", "観測RMS"),
+                                           (True, "x", "#e07116", "補完RMS")]:
+        samples = [point for point in points if point[3] == imputed]
+        if samples:
+            figure.add_trace(go.Scatter(
+                x=[coords[x_axis] for _, coords, _, _ in samples],
+                y=[rms for _, _, rms, _ in samples], mode="markers", name=label,
+                marker={"symbol": symbol, "size": 9, "color": color},
+                text=[f"試行 {number}" for number, _, _, _ in samples],
+                hovertemplate="%{text} · %{x:.5g} · %{y:.5g}<extra>%{fullData.name}</extra>",
+            ), row=1, col=1)
+    figure.update_xaxes(title_text=_AXIS[x_axis], row=len(series), col=1)
+    figure.update_layout(title=title, height=300 + 145 * len(series), template="plotly_white",
+                         legend={"orientation": "h"})
+    return figure
+
+
+def _prediction_figure(saved, through_step, fit_trial, axes, fixed_normalized):
+    settings = _saved_settings(saved)
+    fixed_parameters = settings.get("fixed_parameters") or {}
+    if len(fixed_parameters) == len(_AXIS):
+        return None, "全パラメータを固定したため、指定した平面を1回評価します。"
     choices = dict(prediction_choices(saved, through_step=through_step))
     if not choices:
         latest = next((trial["proposal"] for trial in reversed(saved["trials"])
@@ -362,71 +537,42 @@ def _prediction_figure(saved, through_step, fit_trial, axes, fixed_normalized):
     if fit_trial not in choices:
         return None, "選択した番号に保存済みGP予測はありません。"
     prediction = choices[fit_trial]
-    selected = next((section for section in prediction["sections"]
-                     if (section["x_name"], section["y_name"]) == tuple(axes)
-                     and section["fixed_normalized"] == fixed_normalized), None)
-    if selected is None:
-        return None, "選択した断面の予測配列は保存されていません。"
-    x_axis, y_axis, fixed = (selected[key] for key in ("x_name", "y_name", "fixed_name"))
-    fixed_value = selected["fixed_value"]
-    x_values, y_values = selected["x_values"], selected["y_values"]
-    fit_through = prediction["fit_through_trial"]
+    fixed_parameters = prediction.get("fixed_parameters") or fixed_parameters
+    curve = prediction.get("curve")
+    sections = prediction.get("sections", [])
+    if curve is not None:
+        selected = curve
+        fixed_parameters = curve["fixed_parameters"]
+        heading = _fixed_label(fixed_parameters)
+    else:
+        selected = next((section for section in sections if fixed_parameters or (
+            (section["x_name"], section["y_name"]) == tuple(axes)
+            and section["fixed_normalized"] == fixed_normalized)), None)
+        if selected is None:
+            return None, "選択した断面の予測配列は保存されていません。"
+        heading = _fixed_label({selected["fixed_name"]: selected["fixed_value"]})
     trials = {trial["proposal"]["trial_number"]: trial for trial in saved["trials"]}
     model = trials[fit_trial]["proposal"].get("model") or {}
+    log_ei = _log_ei_surface(selected, model.get("log_ei") or {})
     trained = model.get("training_observations", [])
-    settings = (saved.get("manifest") or {}).get("settings") or {}
-    bounds = settings.get("u_bounds")
-    groups = {}
-    for item in trained:
-        trial = trials[item["trial_number"]]
-        unit = item.get("unit")
-        if bounds is not None and unit is not None:
-            low, high = bounds
-            coords = {"phi_deg": 360 * unit[0], "psi_deg": 90 * unit[1], "u": low + (high - low) * unit[2]}
-        else:
-            coords = (trial["proposal"].get("plane") or {}).get("canonical") or {}
-        if not all(_finite_number(coords.get(name)) for name in (x_axis, y_axis, fixed)):
-            continue
-        imputed = item.get("imputed") is True
-        rms = item.get("normalized_rms")
-        if rms is None and not imputed:
-            rms = _observed(trial.get("result") or {})
-        if not _finite_number(rms):
-            continue
-        on_slice = math.isclose(coords[fixed], fixed_value, rel_tol=0, abs_tol=1e-10)
-        groups.setdefault((imputed, on_slice), []).append((item["trial_number"], coords, rms))
-    figure = make_subplots(rows=1, cols=2, horizontal_spacing=.17,
-                           subplot_titles=("RMSの予測平均", "潜在関数の標準偏差"))
-    for col, key in enumerate(("mean_rms", "std_rms"), 1):
-        figure.add_trace(go.Heatmap(
-            x=x_values, y=y_values, z=selected[key], colorscale="Viridis" if col == 1 else "Cividis",
-            colorbar={"x": .43 if col == 1 else 1.02, "len": .72},
-            hovertemplate="%{x} · %{y} · %{z:.5g}<extra></extra>",
-        ), row=1, col=col)
-        for (imputed, on_slice), points in sorted(groups.items()):
-            kind = "補完RMS" if imputed else "観測RMS"
-            location = "断面上" if on_slice else "断面外（投影）"
-            symbol = "x" if imputed else "diamond"
-            figure.add_trace(go.Scatter(
-                x=[coords[x_axis] for _, coords, _ in points], y=[coords[y_axis] for _, coords, _ in points], mode="markers",
-                marker={"symbol": symbol if on_slice else symbol + "-open", "size": 9,
-                        "color": "#ff9e38" if imputed else "white",
-                        "line": {"color": "#182237", "width": 1.3}},
-                name=f"{kind} · {location}", showlegend=col == 1,
-                text=[f"試行 {number} · {kind} {rms:.5g} · {_AXIS[fixed]} {coords[fixed]:.5g}"
-                      for number, coords, rms in points],
-                hovertemplate="%{text}<extra>%{fullData.name}</extra>",
-            ), row=1, col=col)
-        figure.update_xaxes(title_text=_AXIS[x_axis], row=1, col=col)
-        figure.update_yaxes(title_text=_AXIS[y_axis], row=1, col=col)
-    figure.update_layout(title=f"{_AXIS[fixed]} = {fixed_value:.5g} · 試行 {fit_through} までの学習",
-                         template="plotly_white", legend={"orientation": "h"})
+    points = _training_points(trained, trials, settings.get("u_bounds"), fixed_parameters)
+    series = [("RMSの予測平均", selected["mean_rms"]), ("潜在関数の標準偏差", selected["std_rms"])]
+    batched = settings.get("batch_size", 1) > 1
+    if log_ei is not None:
+        series.append(("候補1点のLogEI" if batched else "獲得関数（LogEI）", log_ei))
+    title = f"{heading} · 試行 {prediction['fit_through_trial']} までの学習"
+    figure = (_prediction_curves(selected, series, points, title) if curve is not None
+              else _prediction_surfaces(selected, series, points, title))
     imputed_count = prediction.get("imputed_count", sum(item.get("imputed") is True for item in trained))
     observed_count = prediction.get("observed_count", prediction["observation_count"] - imputed_count)
     note = f"学習観測 {observed_count} 件"
     if "imputed_count" in prediction or imputed_count:
         note += f"、補完した学習点 {imputed_count} 件"
     note += f"。 モデル参照 {escape(str(prediction['model_ref']))}。"
+    if log_ei is None:
+        note += " LogEIは保存情報から復元できません。"
+    elif batched:
+        note += " LogEIの図は候補1点の値です。バッチ提案の qLogEI は候補の組に対する値です。"
     return figure, note
 
 
@@ -457,10 +603,11 @@ def plots_page(saved, *, through_step, fit_trial=None, axes=("phi_deg", "psi_deg
     prediction, note = _prediction_figure(saved, through_step, fit_trial, axes, fixed_normalized)
     parts = [_plotly_html(history, first=True, height=350),
              _plotly_html(scatter, first=False, height=530), f"<p>{note}</p>"]
+    height = 955
     if prediction is not None:
-        parts.append(_plotly_html(prediction, first=False, height=475))
-    return {"page": _page(*parts, title="平面切断BOの履歴"),
-            "height": 1450 if prediction is not None else 955}
+        parts.append(_plotly_html(prediction, first=False, height=prediction.layout.height))
+        height += prediction.layout.height + 20
+    return {"page": _page(*parts, title="平面切断BOの履歴"), "height": height}
 
 
 def _selection(saved, trial_number):
@@ -495,7 +642,8 @@ def candidate_page(saved, *, trial_number, coordinates="design", surface_mode="m
     _check_paths(saved["run_dir"], [report_dir])
     for ref in row.get("part_references", []):
         _check_paths(saved["run_dir"], [ref.get(key) for key in (
-            "artifact_dir", "source_dir", "shape_path", "input_info_path", "reference_target_path",
+            "artifact_dir", "source_dir", "shape_path", "input_info_path", "input_target_path",
+            "design_target_path", "reference_target_path", "status_path", "pipeline_result_path",
         )])
     manifest = saved["manifest"]["inspection"]["input_manifest"]
     loaded = load_saved_references(row, report_dir=report_dir, input_manifest=manifest)
@@ -532,14 +680,23 @@ def candidate_page(saved, *, trial_number, coordinates="design", surface_mode="m
             "height": 800 if details else 675}
 
 
-def export_selected(saved, *, trial_number):
+def export_selected(saved, *, trial_number, output_root=None):
     """Validate and zip one existing SVG selection with the committed evidence."""
     from plane_cut_grid_search_export import export_fabrication_zip
 
     trial, result, row = _selection(saved, trial_number)
     run = Path(saved["run_dir"])
-    output = run / "exports"
-    _check_paths(run, [output, result["references"].get("report_dir")])
+    archive = "recorded_run_dir" in saved
+    if output_root is None and not archive:
+        output = run / "exports"
+        _check_paths(run, [output])
+    else:
+        sibling = run.with_name(f"{run.name}_exports")
+        output = Path(output_root) if output_root is not None else sibling
+        if output != sibling:
+            raise ValueError("書き出し先は保存済みBOフォルダと並ぶ専用フォルダを指定してください。")
+        _check_paths(run.parent, [output])
+    _check_paths(run, [result["references"].get("report_dir")])
     if "fabrication_parts" not in row:
         return {"path": None, "fabrication_complete": False,
                 "fabrication_reasons": [{"message": "この比較行に固定済みの製作証拠がありません。"}]}
@@ -551,7 +708,8 @@ def export_selected(saved, *, trial_number):
         ])
     # Candidate rank fields belong to a one-candidate comparison, not to the BO ledger.
     export_row = {key: value for key, value in row.items() if key not in ("observed_rank", "verified_rank")}
-    return export_fabrication_zip(export_row, output_root=output, metadata={
+    relocation = {"source_relocation": (saved["recorded_run_dir"], run)} if archive else {}
+    return export_fabrication_zip(export_row, output_root=output, **relocation, metadata={
         "bo_run_id": saved["manifest"]["run_id"], "bo_trial_number": trial_number,
         "bo_plane": trial["proposal"]["plane"], "accepted_rms": _observed(result),
         "bo_references": result["references"],
@@ -561,11 +719,12 @@ def export_selected(saved, *, trial_number):
     })
 
 
-def comparison_page(saved, *, budget, ledger_path=None, grid_experiment=None, grid_report=None):
+def comparison_page(saved, *, budget, ledger_path=None, grid_experiment=None, grid_report=None,
+                    allow_grid_relocation=False):
     if ledger_path is not None and (grid_experiment is not None or grid_report is not None):
         raise ValueError("比較台帳、または旧グリッドの実験とレポートの組を指定してください。")
     other = (load_comparison_ledger(ledger_path) if ledger_path is not None else
-             inspect_grid_reference(grid_experiment, grid_report))
+             inspect_grid_reference(grid_experiment, grid_report, allow_relocation=allow_grid_relocation))
     comparison = compare_ledgers(comparison_ledger(saved), other, budget=budget)
     if comparison["history"]:
         history = _history_figure(comparison["history"])
@@ -577,7 +736,7 @@ def comparison_page(saved, *, budget, ledger_path=None, grid_experiment=None, gr
 
 def isolated_display(run_dir, operation, **options):
     """Keep plotting and native-viewer imports out of the notebook process."""
-    from plane_cut_bayesian_optimization import browse_run, ensure_inside, isolated_environment
+    from plane_cut_bayesian_optimization import browse_run, ensure_inside
 
     saved = browse_run(run_dir)
     run = Path(saved["run_dir"])
@@ -585,10 +744,28 @@ def isolated_display(run_dir, operation, **options):
     interpreter = settings["campaign_config"]["python_executable"]
     runtime = run / "runtime"
     ensure_inside(run, runtime)
+    args = [operation, str(run), json.dumps(options)]
+    return _display_worker(interpreter, args, runtime, settings["threads"])
+
+
+def isolated_archive_display(run_dir, operation, *, original_mesh=None, **options):
+    """Use the local Jupyter Python and leave the downloaded run read-only."""
+    # The child opens and validates the downloaded archive. Keep even temporary
+    # configuration and bytecode away from the download and HPC runner paths.
+    args = ["--archive", operation, str(run_dir), json.dumps({
+        "original_mesh": str(original_mesh) if original_mesh is not None else None,
+        "options": options,
+    })]
+    return _display_worker(sys.executable, args, Path("/tmp").resolve(), 1)
+
+
+def _display_worker(interpreter, args, runtime, threads):
+    from plane_cut_bayesian_optimization_state import isolated_environment
+
     with tempfile.TemporaryDirectory(prefix="display_", dir=runtime) as scratch:
-        env = isolated_environment(Path(scratch), settings["threads"], native=True)
+        env = isolated_environment(Path(scratch), threads, native=True)
         proc = subprocess.run(
-            [interpreter, "-B", str(Path(__file__).resolve()), operation, str(run), json.dumps(options)],
+            [interpreter, "-B", str(Path(__file__).resolve()), *args],
             cwd=scratch, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
             encoding="utf-8", check=False, timeout=180,
         )
@@ -641,17 +818,47 @@ def _ranked_trial_rows(rows, *, by_accuracy):
     return [{"精度順位": ranks.get(row["trial_number"]), **row} for row in rows]
 
 
+def _prediction_options(settings):
+    parameters = settings.get("fixed_parameters") or {}
+    free = tuple(name for name in _AXIS if name not in parameters)
+    if not parameters:
+        choices = [("φ–ψ", ("phi_deg", "psi_deg")), ("φ–u", ("phi_deg", "u")), ("ψ–u", ("psi_deg", "u"))]
+        slices = settings.get("prediction_slices", [.25, .5, .75])
+        return choices, [(str(value), value) for value in slices]
+    axis_label = "–".join(_SYMBOL[name] for name in free) or "全変数固定"
+    return [(axis_label, free)], [(_fixed_label(parameters), None)]
+
+
 def notebook_controls(settings_path):
     """Construct explicit operation controls. No actions run when this is displayed."""
+    return _notebook_controls(settings_path=settings_path)
+
+
+def archive_notebook_controls(run_path="", *, original_mesh=None):
+    """Construct the saved-only browser for a downloaded run."""
+    return _notebook_controls(archive=True, run_path=run_path, original_mesh=original_mesh)
+
+
+def _notebook_controls(*, settings_path=None, archive=False, run_path="", original_mesh=None):
     from IPython.display import HTML, clear_output, display
     import ipywidgets as widgets
-    from plane_cut_bayesian_optimization import browse_run, launch_run, preview
+
+    if archive:
+        from plane_cut_bayesian_optimization_archive import open_archive
+    else:
+        from plane_cut_bayesian_optimization import browse_run, launch_run, preview
 
     def field(description, **kwargs):
         return widgets.Text(description=description, layout={"width": "100%"}, **kwargs)
 
-    config = field("設定JSON", value=str(settings_path))
-    run_dir = field("BO run", placeholder="再開・閲覧するBO runの絶対パス")
+    run_dir = field("BO run", value=str(run_path), placeholder=(
+        "ダウンロードした bo_… フォルダの絶対パス" if archive else "再開・閲覧するBO runの絶対パス"
+    ))
+    if archive:
+        mesh_path = field("元のメッシュ", value=str(original_mesh) if original_mesh is not None else "",
+                          placeholder="任意：Miyabiで使った .msh のMac上の絶対パス")
+    else:
+        config = field("設定JSON", value=str(settings_path))
     fit_width = {"width": "100%", "max_width": "100%", "min_width": "0"}
     run_output, plot_output, view_output, svg_output, compare_output = (
         widgets.Output(layout=fit_width) for _ in range(5)
@@ -663,10 +870,9 @@ def notebook_controls(settings_path):
     selector = widgets.Dropdown(description="試行・候補", options=[("未選択", None)])
     step = widgets.IntSlider(description="表示上限", min=0, max=0, value=0, continuous_update=False)
     fit_step = widgets.Dropdown(description="GPのfit", options=[("最新", None)])
-    section = widgets.Dropdown(description="GP断面", options=[
-        ("φ–ψ", ("phi_deg", "psi_deg")), ("φ–u", ("phi_deg", "u")), ("ψ–u", ("psi_deg", "u")),
-    ])
-    fixed = widgets.Dropdown(description="固定位置", options=[(str(x), x) for x in (.25, .5, .75)], value=.5)
+    default_axes, default_slices = _prediction_options({})
+    section = widgets.Dropdown(description="GP断面", options=default_axes)
+    fixed = widgets.Dropdown(description="固定位置", options=default_slices, value=.5)
     coordinates = widgets.Dropdown(description="座標", options=[("設計座標", "design"), ("入力座標", "input")])
     surface = widgets.Dropdown(description="表示面", options=[
         ("中央面", "mid_surface"), ("上下膜", "both"), ("上膜", "upper"), ("下膜", "lower"),
@@ -700,16 +906,23 @@ def notebook_controls(settings_path):
         plan = preview(config.value)
         state["preview"] = plan
         settings = plan["settings"]
+        parameters = settings.get("fixed_parameters") or {}
+        all_fixed = len(parameters) == len(_AXIS)
         packages = (plan["runtime"] or {}).get("packages", {})
         show_table(
             [{"元MSH": settings["original_mesh"], "BO専用出力": settings["output_root"],
               "試行予算": settings["max_attempts"], "初期Sobol": settings["initial_sobol_attempts"],
+              "バッチサイズ": settings.get("batch_size", 1),
+              "候補の同時実行数": settings.get("parallel_candidates", 1),
+              "候補あたりのスレッド数": settings.get("threads"),
+              "固定パラメータ": _fixed_label(parameters) or "なし",
               "GP開始の最低観測数": settings["min_valid_observations"], "期待パーツ数": settings["target_part_count"],
               "BO Python": settings["runtime_python"], "評価Python": settings["evaluation_python"]}],
             "実行条件",
         )
         show_table([{"BO設定": settings, "実効の計算・評価設定": plan["resolved"]}], "設定の詳細")
-        print("BO依存", {name: packages.get(name) for name in ("botorch", "torch", "gpytorch", "numpy")})
+        required = ("numpy",) if all_fixed else ("botorch", "torch", "gpytorch", "numpy")
+        print("BO依存", {name: packages.get(name) for name in required})
         if plan["dependency_errors"]:
             print("BO用Pythonで不足", ", ".join(plan["dependency_errors"]))
 
@@ -726,6 +939,17 @@ def notebook_controls(settings_path):
             raise ValueError("再開するBO runの絶対パスを指定してください。")
         state["active_worker"] = launch_run(config.value, run_dir=run_dir.value.strip() if resume else None)
         run_dir.value = str(state["active_worker"]["run_dir"])
+
+    def stop():
+        active = state["active_worker"]
+        if active is None or active["process"].poll() is not None:
+            raise RuntimeError("このNotebookから起動した実行中のBOプロセスはありません。")
+        if not (Path(active["run_dir"]) / "RUN_COMMITTED").is_file():
+            raise RuntimeError("再開用の試行台帳を準備中です。準備が済んだら Stop を押してください。")
+        if not active.get("stop_requested"):
+            active["process"].send_signal(signal.SIGINT)
+            active["stop_requested"] = True
+        print("停止を要求しました。停止処理が終わったら、同じrunを Resume で再開できます。")
 
     def update_fits(_=None):
         saved = state["browse"]
@@ -756,19 +980,37 @@ def notebook_controls(settings_path):
         selector.options = [("未選択", None)]
         trial_table.value = ""
         sort_trials.disabled = True
-        saved = browse_run(run_dir.value.strip())
+        if archive:
+            selected_mesh = mesh_path.value.strip() or None
+            saved = open_archive(run_dir.value.strip(), original_mesh=selected_mesh)
+            state["archive_mesh"] = selected_mesh
+        else:
+            saved = browse_run(run_dir.value.strip())
         state["browse"] = saved
         rows = trial_rows(saved)
         step.max = max((row["trial_number"] for row in rows if row["committed"]), default=0)
         step.value = step.max
-        config = saved["manifest"].get("settings", {})
-        slices = config.get("prediction_slices", [.25, .5, .75])
-        fixed.options = [(str(x), x) for x in slices]
-        fixed.value = min(slices, key=lambda value: abs(value - .5))
+        settings = _saved_settings(saved)
+        options, positions = _prediction_options(settings)
+        current_axis = section.value
+        section.options = options
+        if current_axis in [value for _, value in options]:
+            section.value = current_axis
+        section.description = "GP曲線" if len(section.value) == 1 else "GP断面"
+        section.disabled = len(options) == 1
+        fixed.options = positions
+        fixed.disabled = bool(settings.get("fixed_parameters"))
+        fixed.description = "固定値" if fixed.disabled else "固定位置"
+        if not fixed.disabled:
+            fixed.value = min((value for _, value in positions), key=lambda value: abs(value - .5))
+        fit_step.disabled = not section.value
         update_fits()
         show_table([saved["checkpoint"]], "チェックポイント")
-        if saved["manifest"].get("training_policy") == "worst_observed_rms":
-            print("normalized_rms は観測RMSです。gp_training_rms は現在の確定試行から作る学習用RMSです。"
+        if settings.get("batch_size", 1) > 1:
+            print("state の queued は待機中、running は実行中、finished は結果確定済みです。"
+                  " Browse results を押すと状態を読み直します。")
+        if saved["manifest"].get("training_policy") == "worst_observed_rms" and not fit_step.disabled:
+            print("normalized_rms は観測RMSです。gp_training_rms は現在の確定試行から作る次回学習用RMSです。"
                   " gp_training_imputed が「はい」の行には、現在の最大観測RMSを表示します。")
         sort_trials.disabled = not rows
         update_trial_table()
@@ -777,7 +1019,11 @@ def notebook_controls(settings_path):
         saved = state["browse"]
         if saved is None:
             raise ValueError("Browse results でBO runを選択してください。")
-        value = isolated_display(saved["run_dir"], operation, **options)
+        if archive:
+            value = isolated_archive_display(saved["run_dir"], operation,
+                                             original_mesh=state["archive_mesh"], **options)
+        else:
+            value = isolated_display(saved["run_dir"], operation, **options)
         if "page" in value:
             display(HTML(iframe_html(value["page"], title=title, height=value["height"])))
         return value
@@ -802,6 +1048,21 @@ def notebook_controls(settings_path):
         else:
             show_table(result["fabrication_reasons"], "製作用SVGを出力できない理由")
 
+    def show_svg_status():
+        saved = state["browse"]
+        if saved is None:
+            raise ValueError("Browse results でBO runを選択してください。")
+        trial, _, row = _selection(saved, chosen())
+        show_table([{"試行": trial["proposal"]["trial_number"], "候補ID": row["candidate_id"],
+                     "Miyabiでの完備判定": row.get("fabrication_complete")}], "選択候補の製作用SVG")
+        if row.get("fabrication_reasons"):
+            show_table(row["fabrication_reasons"], "保存された製作の診断")
+        diagnostics = trial.get("artifact_diagnostics")
+        if diagnostics:
+            print("コピーしたファイルの診断")
+            for item in diagnostics:
+                print(item)
+
     def show_comparison():
         selection = {"budget": compare_budget.value}
         if compare_ledger.value.strip():
@@ -819,32 +1080,55 @@ def notebook_controls(settings_path):
 
     step.observe(update_fits, names="value")
     sort_trials.observe(update_trial_table, names="value")
+    browse_button = button("Browse results", run_output, browse)
+    if archive:
+        header = [run_dir, mesh_path, browse_button]
+    else:
+        header = [config, run_dir, widgets.HBox([
+            button("Setup / Preview", run_output, show_preview),
+            button("Run", run_output, lambda: start(resume=False), style="primary"),
+            button("Resume", run_output, lambda: start(resume=True)),
+            browse_button,
+            button("Stop", run_output, stop, style="warning"),
+        ], layout={"flex_flow": "row wrap"})]
+    candidate_actions = [button("選択候補の3Dを表示", view_output, show_candidate),
+                         button("Export selected", svg_output, export)]
+    if archive:
+        candidate_actions.insert(1, button("製作用SVGの状態", svg_output, show_svg_status))
     return widgets.VBox([
-        config, run_dir,
-        widgets.HBox([button("Setup / Preview", run_output, show_preview),
-                      button("Run", run_output, lambda: start(resume=False), style="primary"),
-                      button("Resume", run_output, lambda: start(resume=True)),
-                      button("Browse results", run_output, browse)]),
+        *header,
         run_output, sort_trials, trial_table,
         widgets.HBox([step, fit_step, section, fixed], layout={"flex_flow": "row wrap"}),
         button("履歴・断面を表示", plot_output, show_plots), plot_output,
         widgets.HBox([selector, coordinates, surface], layout={"flex_flow": "row wrap"}),
         widgets.HBox([original, target]),
-        widgets.HBox([button("選択候補の3Dを表示", view_output, show_candidate),
-                      button("Export selected", svg_output, export)]), view_output, svg_output,
+        widgets.HBox(candidate_actions), view_output, svg_output,
         compare_ledger, grid_experiment, grid_report, compare_budget,
         button("保存済み結果を比較", compare_output, show_comparison), compare_output,
     ], layout=fit_width)
 
 def _main():
-    from plane_cut_bayesian_optimization import browse_run
-
     operations = {"plots": plots_page, "candidate": candidate_page, "export": export_selected,
                   "comparison": comparison_page}
-    operation, run_dir, options = sys.argv[1:]
+    archive = sys.argv[1] == "--archive"
+    operation, run_dir, raw_options = sys.argv[2 if archive else 1:]
     try:
-        saved = browse_run(run_dir)
-        value = operations[operation](saved, **json.loads(options))
+        options = json.loads(raw_options)
+        if archive:
+            from plane_cut_bayesian_optimization_archive import open_archive
+
+            saved = open_archive(run_dir, original_mesh=options["original_mesh"])
+            options = options["options"]
+            if operation == "export":
+                run = Path(saved["run_dir"])
+                options["output_root"] = run.with_name(f"{run.name}_exports")
+            elif operation == "comparison":
+                options["allow_grid_relocation"] = True
+        else:
+            from plane_cut_bayesian_optimization import browse_run
+
+            saved = browse_run(run_dir)
+        value = operations[operation](saved, **options)
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, ImportError) as error:
         print(json.dumps({"ok": False, "message": str(error)}, ensure_ascii=False))
     else:

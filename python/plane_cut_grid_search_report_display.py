@@ -1,7 +1,7 @@
 """Japanese notebook labels for saved grid reports."""
 from __future__ import annotations
 
-from plane_cut_grid_search_visualization import _STYLES, ranking_rows
+from plane_cut_grid_search_visualization import _STYLES, offset_symbol, ranking_rows
 
 
 _GROUP_COLUMNS = {
@@ -168,6 +168,7 @@ _REASON = {
     "binary64_plane_alias": "浮動小数点への丸めにより同じ切断面になりました",
     "offset_conversion_underflow": "オフセットの単位換算で値が小さすぎて 0 になりました",
     "offset_resolution_loss": "数値の丸めによりオフセットに差が生じました",
+    "zero_projection_width": "この法線方向への投影範囲の幅が 0 です",
     "cutter_interrupted": "切断を中断しました",
     "cutter_process_failed": "切断プロセスに失敗しました",
     "boundary_repair_interrupted": "切断境界の補正を中断しました",
@@ -327,9 +328,14 @@ def _display_rows(rows, columns):
 
 def report_tables_ja(report):
     """Format the saved report's group, candidate, and reference tables."""
+    offset = report.get("grid", {}).get("axes", {}).get("offset", {})
+    columns = _CANDIDATE_COLUMNS
+    if offset_symbol(offset) == "u":
+        columns = {("u" if key == "d" else key): ("オフセット u（投影範囲の比）" if key == "d" else label)
+                   for key, label in columns.items()}
     return (
         _display_rows(report["groups"], _GROUP_COLUMNS),
-        _display_rows(ranking_rows(report), _CANDIDATE_COLUMNS),
+        _display_rows(ranking_rows(report), columns),
         _display_rows(report.get("reference_rows", []), _REFERENCE_COLUMNS),
     )
 

@@ -1,15 +1,83 @@
 """Saved-campaign contracts exercised without a cutter or solver."""
 
+from concurrent.futures import ThreadPoolExecutor
 import copy
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
+from threading import Barrier, Event
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 import plane_cut_bayesian_optimization_backend as backend
-from plane_cut_bayesian_optimization_state import StateError, atomic_json, sha256
+from plane_cut_bayesian_optimization_state import StateError, atomic_json, read_json, sha256
+
+
+class CampaignCancellation(unittest.TestCase):
+    def test_concurrent_trial_workers_have_separate_runtime_directories(self):
+        barrier = Barrier(2, timeout=5)
+        plan = {"campaign_config": {"python_executable": sys.executable}}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            evaluator = backend.CampaignBackend(plan, root / "runtime", stop_event=Event())
+
+            def complete(command, *, cwd, env, **kwargs):
+                barrier.wait()
+                request = Path(command[-1])
+                stage = read_json(request)["stage"]
+                atomic_json(cwd / "receipt.json", {"request_sha256": sha256(request), "stage": stage,
+                            "status": "returned", "value": {"home": env["HOME"], "tmp": env["TMPDIR"]}})
+                return Mock(returncode=0, poll=Mock(return_value=0))
+
+            with patch.object(backend.subprocess, "Popen", side_effect=complete), ThreadPoolExecutor(2) as executor:
+                futures = []
+                for number in (1, 2):
+                    stage = root / f"trial_{number:04d}"
+                    stage.mkdir()
+                    request = {"trial_number": number, "stage": "prepare"}
+                    futures.append(executor.submit(evaluator._invoke, stage, request))
+                results = [future.result(timeout=5) for future in futures]
+            for key in ("home", "tmp"):
+                self.assertNotEqual(results[0][key], results[1][key])
+                self.assertTrue(all(Path(result[key]).is_dir() for result in results))
+
+    def test_threaded_stop_reaps_the_cooperatively_stopped_worker(self):
+        event = Event()
+        plan = {"campaign_config": {"python_executable": sys.executable}}
+        evaluator = backend.CampaignBackend(plan, Path(tempfile.gettempdir()), stop_event=event)
+        program = """
+import signal, sys
+signal.signal(signal.SIGINT, lambda *_: sys.exit(42))
+print('ready', flush=True)
+while True:
+    signal.pause()
+"""
+        with ThreadPoolExecutor(max_workers=1) as executor, subprocess.Popen(
+            [sys.executable, "-B", "-c", program], stdout=subprocess.PIPE, text=True, start_new_session=True,
+        ) as worker:
+            try:
+                self.assertEqual(worker.stdout.readline(), "ready\n")
+                future = executor.submit(evaluator._wait_worker, worker)
+                event.set()
+                with self.assertRaises(KeyboardInterrupt):
+                    future.result(timeout=5)
+                self.assertEqual(worker.returncode, 42)
+            finally:
+                if worker.poll() is None:
+                    worker.kill()
+
+    def test_stop_prevents_creating_another_stage(self):
+        event = Event()
+        event.set()
+        plan = {"campaign_config": {"python_executable": sys.executable}}
+        with tempfile.TemporaryDirectory() as runtime:
+            directory = Path(runtime).resolve()
+            evaluator = backend.CampaignBackend(plan, directory, stop_event=event)
+            with self.assertRaises(KeyboardInterrupt):
+                evaluator._new_stage(directory, {"prepare": []}, {"stage": "prepare"})
+            self.assertEqual(list(directory.iterdir()), [])
 
 
 class CampaignContract(unittest.TestCase):

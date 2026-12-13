@@ -1,0 +1,38 @@
+#!/bin/bash
+#PBS -N grid-all-u
+#PBS -q regular-c
+#PBS -l select=1
+#PBS -l walltime=48:00:00
+#PBS -j oe
+#PBS -S /bin/bash
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from the Inflatables directory}"
+
+if [[ -z ${MIYABI_EXPERIMENT:-} ]]; then
+    export MIYABI_INPUT="${MIYABI_INPUT:-experiments/plane_cut_grid_u_settings.example.json}"
+fi
+
+python="$PWD/.venv/bin/python"
+if [[ -x $python && ( -z ${MIYABI_EXPERIMENT:-} || -z ${MIYABI_INPUT:-} ) ]]; then
+    "$python" - "${MIYABI_EXPERIMENT:-}" "${MIYABI_INPUT:-}" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+experiment, settings = sys.argv[1:]
+path = Path(experiment).expanduser() / "experiment_config.json" if experiment else Path(settings).expanduser()
+try:
+    with path.open(encoding="utf-8") as stream:
+        config = json.load(stream)
+    if experiment:
+        config = config["settings"]
+    mode = config["grid"]["offset"]["mode"]
+except (OSError, ValueError, KeyError, TypeError) as error:
+    raise SystemExit(f"Cannot read u-grid configuration {path}: {error}") from error
+if mode != "projection_fraction":
+    raise SystemExit(f"grid-all-u.pbs requires grid.offset.mode=projection_fraction: {path}")
+PY
+fi
+
+exec /bin/bash hpc/miyabi/grid-all.pbs

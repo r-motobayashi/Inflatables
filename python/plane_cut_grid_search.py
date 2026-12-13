@@ -367,10 +367,11 @@ def create_grid_report(experiment_dir, *, evaluation_overrides=None):
                   "reference_rows": [row for cid, row in by_id.items() if cid not in grid_ids],
                   "interpretation": comparison["interpretation"]}
         summary = report_dir / "grid_summary.csv"
+        offset_key = "u" if grid["axes"]["offset"]["mode"] == "projection_fraction" else "d"
         _write_csv(summary, [{**r, **r["display_grid"],
                               "diagnostic_partial_normalized_rms": r["normalized_rms"] if not r["observed_eligible"] else None,
                               "normalized_rms": r["normalized_rms"] if r["observed_eligible"] else None} for r in rows],
-                   ["candidate_id", "comparison_group", "phi_deg", "psi_deg", "d", "d_input", "d_over_L_input",
+                   ["candidate_id", "comparison_group", "phi_deg", "psi_deg", offset_key, "d_input", "d_over_L_input",
                     "K", "observed_eligible", "verified_eligible", "observed_rank", "verified_rank", "coverage_input",
                     "normalized_rms", "diagnostic_partial_normalized_rms", "cut", "boundary_repair",
                     "comparison_target_source", "precheck", "execution",

@@ -193,12 +193,16 @@ def offset_unit_ja(unit):
     return {"L_input": "入力の対角長の比", "unspecified": "単位未指定"}.get(unit, unit)
 
 
-def _hover(row, point, state, *, color_value=None, representative=None, offset_unit):
+def offset_symbol(offset):
+    return "u" if offset.get("mode") == "projection_fraction" else "d"
+
+
+def _hover(row, point, state, *, color_value=None, representative=None, offset_key, unit_suffix):
     from plane_cut_grid_search_report_display import localize_reason, localize_status
 
     fields = [
         ("候補ID", row["candidate_id"]),
-        ("設定値", f"φ={point['phi_deg']}°, ψ={point['psi_deg']}°, d={point['d']} [{offset_unit}]"),
+        ("設定値", f"φ={point['phi_deg']}°, ψ={point['psi_deg']}°, {offset_key}={point[offset_key]}{unit_suffix}"),
         ("状態", _STYLES[state][0]), ("比較グループ", row["comparison_group"]),
         ("正規化 RMS", color_value),
         ("暫定順位（Observed）", row["observed_rank"] if color_value is not None else None),
@@ -206,7 +210,9 @@ def _hover(row, point, state, *, color_value=None, representative=None, offset_u
     ]
     if representative is not None:
         fields.append(("代表点", f"φ={representative['phi_deg']}°, ψ={representative['psi_deg']}°, "
-                                   f"d={representative['d']} [{offset_unit}]"))
+                                   f"{offset_key}={representative[offset_key]}{unit_suffix}"))
+    if offset_key == "u":
+        fields.append(("対応する d / L_input", point.get("d_over_L_input")))
     fields += [("評価範囲の面積比", row.get("coverage_input")),
                ("設計の収束", localize_status(row.get("optimization_quality"))),
                ("診断理由", " / ".join(localize_reason(reason) for reason in row["reasons"]) or "—")]
@@ -257,7 +263,8 @@ def build_grid_figures(report, *, comparison_group, offset_index):
     color_values = {cid: row["normalized_rms"] for cid, row in rows.items()
                     if row["comparison_group"] == comparison_group and row["normalized_rms"] is not None}
     color_axis = _color_axis(list(color_values.values()))
-    offset_unit = offset_unit_ja(offset["unit"])
+    offset_key = offset_symbol(offset)
+    unit_suffix = f" [{offset_unit_ja(offset['unit'])}]" if offset_key == "d" else ""
     metadata = {name: report.get(name) for name in ("experiment_id", "report_id", "comparison_sha256", "grid_sha256")}
     metadata.update(comparison_group=comparison_group, offset_index=offset_index, offset=offsets[offset_index],
                     offset_mode=offset["mode"])
@@ -274,14 +281,16 @@ def build_grid_figures(report, *, comparison_group, offset_index):
         if colored:
             marker.update(color=[color_values[r["candidate_id"]] for r in members], coloraxis="coloraxis")
         scatter.add_trace(go.Scatter3d(
-            x=[r["phi_deg"] for r in members], y=[r["psi_deg"] for r in members], z=[r["d"] for r in members],
+            x=[r["phi_deg"] for r in members], y=[r["psi_deg"] for r in members],
+            z=[r[offset_key] for r in members],
             mode="markers", name=label, marker=marker,
-            text=[_hover(r, r, state, color_value=color_values.get(r["candidate_id"]), offset_unit=offset_unit) for r in members],
+            text=[_hover(r, r, state, color_value=color_values.get(r["candidate_id"]),
+                         offset_key=offset_key, unit_suffix=unit_suffix) for r in members],
             hovertemplate="%{text}<extra></extra>",
         ))
     scatter.update_layout(title="切断面のパラメータ空間", meta=metadata, coloraxis=color_axis, scene={
         "xaxis_title": "方位角 φ（度）", "yaxis_title": "仰角 ψ（度）",
-        "zaxis_title": f"オフセット d [{offset_unit}]",
+        "zaxis_title": f"オフセット {offset_key}{unit_suffix}",
     })
     _place_legend_below_plot(scatter, 520)
 
@@ -298,7 +307,7 @@ def build_grid_figures(report, *, comparison_group, offset_index):
         state = ("alias" if alias else row["state"] if row["comparison_group"] == comparison_group else "other_group")
         value = None if alias else color_values.get(cid)
         description = _hover(row, point, state, color_value=value, representative=row if alias else None,
-                             offset_unit=offset_unit)
+                             offset_key=offset_key, unit_suffix=unit_suffix)
         if value is not None:
             z[j][i], text[j][i] = value, description
         if value is None or state != "ranked":
@@ -317,7 +326,7 @@ def build_grid_figures(report, *, comparison_group, offset_index):
         ))
     offset_label = offset.get("decimal_values", offsets)[offset_index]
     heatmap.update_layout(
-        title=f"オフセット断面（番号 {offset_index}、d = {offset_label} [{offset_unit}]）",
+        title=f"オフセット断面（番号 {offset_index}、{offset_key} = {offset_label}{unit_suffix}）",
         meta=metadata, coloraxis=color_axis,
         xaxis={"title": "方位角 φ（度）", "tickmode": "array", "tickvals": list(range(len(phi))),
                "ticktext": axes.get("phi_deg_decimal_values", [str(x) for x in phi]),

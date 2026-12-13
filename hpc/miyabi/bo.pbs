@@ -1,0 +1,39 @@
+#!/bin/bash
+#PBS -N plane-cut-bo
+#PBS -q regular-c
+#PBS -l select=1
+#PBS -l walltime=48:00:00
+#PBS -j oe
+#PBS -S /bin/bash
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from the Inflatables checkout}"
+: "${PBS_JOBID:?Submit with qsub}"
+
+launcher=${MIYABI_BO_RUNNER_PYTHON:-"$PWD/.venv/bin/python"}
+if [[ ! -x $launcher || ! -f hpc/miyabi/bo.py ]]; then
+    printf 'Use the compiled Inflatables checkout and its Miyabi native Python.\n' >&2
+    exit 2
+fi
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 GIT_OPTIONAL_LOCKS=0
+ulimit -c 0
+
+if [[ -n ${MIYABI_BO_RUN:-} ]]; then
+    if [[ -n ${MIYABI_BO_SETTINGS:-}${MIYABI_BO_SETTINGS_SHA256:-}${MIYABI_BO_PYTHON:-}${MIYABI_BO_EVALUATION_PYTHON:-}${MIYABI_BO_CUTTER:-}${MIYABI_BO_OUTPUT_ROOT:-} ]]; then
+        printf 'Resume uses the frozen settings. Pass only MIYABI_BO_RUN for the input.\n' >&2
+        exit 2
+    fi
+    input=(--run "$MIYABI_BO_RUN")
+else
+    input=(--settings "${MIYABI_BO_SETTINGS:?Set the transferred BO JSON path}" \
+           --settings-sha256 "${MIYABI_BO_SETTINGS_SHA256:?Set the Mac BO JSON SHA-256}")
+    if [[ -n ${MIYABI_BO_PYTHON:-} ]]; then input+=(--bo-python "$MIYABI_BO_PYTHON"); fi
+    if [[ -n ${MIYABI_BO_EVALUATION_PYTHON:-} ]]; then input+=(--evaluation-python "$MIYABI_BO_EVALUATION_PYTHON"); fi
+    if [[ -n ${MIYABI_BO_CUTTER:-} ]]; then input+=(--cutter "$MIYABI_BO_CUTTER"); fi
+    if [[ -n ${MIYABI_BO_OUTPUT_ROOT:-} ]]; then input+=(--output-root "$MIYABI_BO_OUTPUT_ROOT"); fi
+fi
+if [[ ${MIYABI_BO_CHECK_ONLY:-0} == 1 ]]; then input+=(--check-only); fi
+
+exec "$launcher" -B -s hpc/miyabi/bo.py "${input[@]}" \
+    --walltime-seconds "${MIYABI_BO_WALLTIME_SECONDS:-172800}" \
+    --stop-reserve-seconds "${MIYABI_BO_STOP_RESERVE_SECONDS:-3600}"

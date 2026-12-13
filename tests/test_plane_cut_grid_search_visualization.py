@@ -107,6 +107,31 @@ class ReportVisualizationTests(unittest.TestCase):
             self.assertEqual(document["layout"]["meta"]["offset_index"], 1)
 
     @unittest.skipUnless(importlib.util.find_spec("plotly"), "optional Plotly dependency unavailable")
+    def test_projection_fraction_uses_u_in_figures_and_tables(self):
+        from plane_cut_grid_search_report_display import report_tables_ja
+
+        report = report_fixture()
+        report["groups"] = []
+        grid = report["grid"]
+        grid["axes"]["offset"] = {"mode": "projection_fraction", "values": [.25, .75], "unit": "dimensionless"}
+        for point in [*grid["grid_points"], *(row["display_grid"] for row in report["rows"])]:
+            point["u"] = {-1: .25, 4: .75}[point.pop("d")]
+            point["d_over_L_input"] = .02
+        figures = vis.build_grid_figures(report, comparison_group="G1", offset_index=0)
+        self.assertEqual(figures["scatter"].layout.scene.zaxis.title.text, "オフセット u")
+        self.assertEqual({z for trace in figures["scatter"].data for z in trace.z}, {.25, .75})
+        heatmap = figures["heatmap"]
+        self.assertEqual(heatmap.data[0].z, ([.2, None, None, None], [None, None, None, None]))
+        self.assertIn("u = 0.25", heatmap.layout.title.text)
+        self.assertIn("u=0.25", heatmap.data[0].text[0][0])
+        self.assertIn("対応する d / L_input 0.02", heatmap.data[0].text[0][0])
+        alias = next(trace for trace in heatmap.data if trace.name == "同じ平面の格子点")
+        self.assertIn("代表点 φ=0°, ψ=0°, u=0.25", alias.text[0])
+        _, candidates, _ = report_tables_ja(report)
+        self.assertEqual(candidates[0]["オフセット u（投影範囲の比）"], .25)
+        self.assertNotIn("オフセット d（指定単位）", candidates[0])
+
+    @unittest.skipUnless(importlib.util.find_spec("plotly"), "optional Plotly dependency unavailable")
     def test_all_unrun_group_has_markers_and_no_color_scale(self):
         figures = vis.build_grid_figures(report_fixture(), comparison_group="G3", offset_index=1)
         self.assertFalse(figures["scatter"].layout.coloraxis.showscale)

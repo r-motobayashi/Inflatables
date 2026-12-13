@@ -15,6 +15,8 @@ sys.path.insert(0, str(ROOT / "python"))
 
 from cut_configuration_candidates import build_candidate_catalog, describe_input, prepare_candidate
 from inverse_design_batch import default_config
+from inverse_design_batch_inputs import read_msh22
+from plane_cut_bayesian_optimization_proposals import PlaneGeometry
 from plane_cut_grid_search_grid import bind_plane_grid, resolve_plane_grid
 
 
@@ -68,6 +70,35 @@ class PlaneGridTests(unittest.TestCase):
         self.assertEqual(grid["unique_candidate_count"], 2)
         self.assertEqual({row["cutter_d_input"] for row in grid["candidates"]}, {-0.25, 0.25})
         self.assertEqual({row["display_grid"]["d_input"] for row in grid["candidates"]}, {0.25})
+
+    def test_projection_grid_places_the_same_planes_as_bo(self):
+        path = ROOT / "examples/asymmetric_gourd.msh"
+        mesh = read_msh22(path)
+        info = describe_input(dict(self.config, original_mesh=str(path)))
+        geometry = PlaneGeometry(mesh.vertices, mesh.faces, info, [0.05, 0.95])
+        grid = self.bind(settings([0, 45, 225], [-45, 0, 45], [0.2, 0.5, 0.8], "projection_fraction"), info)
+        explicit = {plane["label"]: plane for plane in grid["explicit"]}
+        self.assertEqual(grid["axes"]["offset"]["values"], [0.2, 0.5, 0.8])
+        for point in grid["grid_points"]:
+            plane = geometry.from_angles(point["phi_deg"], point["psi_deg"], point["u"])
+            spec = explicit[point["angular_label"]]
+            self.assertEqual(spec["point"], plane["point"])
+            self.assertEqual(spec["normal"], plane["normal"])
+            self.assertEqual(point["d_input"], point["raw_to_angular_sign"] * plane["d"])
+        for row in grid["candidates"]:
+            self.assertEqual(set(row["display_grid"]), {"phi_deg", "psi_deg", "u", "d_input", "d_over_L_input"})
+
+    def test_projection_fraction_reflects_u_for_opposite_normals(self):
+        grid = self.bind(settings([0, 180], [0], [0.25, 0.75], "projection_fraction"))
+        forward_low, forward_high, backward_low, backward_high = grid["grid_points"]
+        self.assertEqual(grid["unique_candidate_count"], 2)
+        self.assertEqual(forward_low["candidate_id"], backward_high["candidate_id"])
+        self.assertEqual(forward_high["candidate_id"], backward_low["candidate_id"])
+        self.assertNotEqual(forward_low["candidate_id"], backward_low["candidate_id"])
+        self.assertEqual(forward_low["d_input"], -backward_high["d_input"])
+        self.assertEqual(backward_high["positive_maps_to"], "negative")
+        with self.assertRaisesRegex(ValueError, "must be between 0 and 1"):
+            self.bind(settings([0], [0], [1.1], "projection_fraction"))
 
     def test_poles_cardinal_normals_and_negative_zero(self):
         grid = self.bind(settings([-0.0, 42, 360], [-90, 90], [-0.0]))
