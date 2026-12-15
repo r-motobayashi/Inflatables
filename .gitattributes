@@ -1,0 +1,2 @@
+# Strip notebook outputs when staging; leave working-tree notebooks unchanged.
+*.ipynb filter=nbstripout
