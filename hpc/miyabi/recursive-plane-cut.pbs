@@ -1,0 +1,32 @@
+#!/bin/bash
+#PBS -N recursive-plane-cut
+#PBS -q regular-c
+#PBS -l select=1
+#PBS -l walltime=48:00:00
+#PBS -j oe
+#PBS -S /bin/bash
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from the Inflatables checkout}"
+: "${PBS_JOBID:?Submit with qsub}"
+
+launcher=${MIYABI_RECURSIVE_PYTHON:-"$PWD/.venv/bin/python"}
+[[ -x "$launcher" && -f python/recursive_plane_cut_cli.py ]]
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 GIT_OPTIONAL_LOCKS=0
+ulimit -c 0
+
+wall=${MIYABI_RECURSIVE_WALLTIME_SECONDS:-172800}
+reserve=${MIYABI_RECURSIVE_STOP_RESERVE_SECONDS:-3600}
+[[ $wall =~ ^[1-9][0-9]*$ && $reserve =~ ^[1-9][0-9]*$ && $wall -gt $reserve ]]
+job_seconds=$((wall - reserve))
+stop_file="$PWD/recursive-cut-stop-${PBS_JOBID}"
+if [[ -n ${MIYABI_RECURSIVE_RUN:-} ]]; then
+    [[ -z ${MIYABI_RECURSIVE_CONFIG:-} ]]
+    args=(resume --run-dir "$MIYABI_RECURSIVE_RUN")
+elif [[ ${MIYABI_RECURSIVE_CHECK_ONLY:-0} == 1 ]]; then
+    exec "$launcher" -B -s python/recursive_plane_cut_cli.py preflight --config "${MIYABI_RECURSIVE_CONFIG:?Set recursive JSON path}"
+else
+    args=(run --config "${MIYABI_RECURSIVE_CONFIG:?Set recursive JSON path}")
+fi
+
+exec "$launcher" -B -s python/recursive_plane_cut_cli.py "${args[@]}" --job-seconds "$job_seconds" --stop-file "$stop_file"

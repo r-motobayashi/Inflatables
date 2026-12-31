@@ -14,6 +14,7 @@ import tempfile
 
 _AXIS = {"phi_deg": "方位角 φ（度）", "psi_deg": "仰角 ψ（度）", "u": "投影内の相対位置 u"}
 _SYMBOL = dict(zip(_AXIS, ("φ", "ψ", "u")))
+_FINAL_BO_FIT = "final_bo"
 _COMPARISON_KEYS = (
     "original_mesh_sha256", "common_transform", "domain", "cutter", "constraints",
     "batch", "evaluation", "quality_policy", "execution", "environment", "reuse",
@@ -74,6 +75,8 @@ def trial_rows(saved):
         } if uses_imputation else {}
         committed = trial["result"] is not None
         batch = {key: proposal[key] for key in ("batch_number", "batch_position", "batch_size") if key in proposal}
+        stage = {key: proposal[key] for key in ("stage", "region_id", "grid_level", "mh_step", "mh_start_trial")
+                 if key in proposal}
         if status in ("interrupted", "blocked"):
             pending_status = status
         elif batch:
@@ -82,6 +85,7 @@ def trial_rows(saved):
             pending_status = "pending"
         rows.append({
             "trial_number": proposal["trial_number"],
+            **stage,
             **batch,
             "phi_deg": angles.get("phi_deg"),
             "psi_deg": angles.get("psi_deg"),
@@ -167,16 +171,25 @@ def comparison_ledger(saved):
     all_fixed = len(config.get("fixed_parameters") or {}) == len(_AXIS)
     batch_size = config.get("batch_size", 1)
     acquisition = "qLogEI" if batch_size > 1 else "LogEI"
+    grid_budget = (config.get("local_grid") or {}).get("max_attempts", 0)
+    mh_budget = (config.get("mh") or {}).get("max_attempts", 0)
+    budget = config.get("max_attempts")
+    algorithm = "fixed parameters" if all_fixed else f"scrambled Sobol, SingleTaskGP, {acquisition}"
+    if grid_budget:
+        algorithm += ", automatically selected local grid"
+    if mh_budget:
+        algorithm += ", independent-proposal Metropolis–Hastings"
     return {
         "schema_version": 1,
-        "method": "BO",
+        "method": "BO + Grid" if grid_budget else "BO + MH" if mh_budget else "BO",
         "run": str(saved["run_dir"]),
         "conditions": _resolved_comparison_conditions(saved),
-        "declaration": {"seed": config.get("seed"), "budget": config.get("max_attempts"),
+        "declaration": {"seed": config.get("seed"),
+                        "budget": budget + grid_budget + mh_budget if budget is not None else None,
                         "initial_sobol_attempts": config.get("initial_sobol_attempts"),
                         "batch_size": batch_size, "parallel_candidates": config.get("parallel_candidates", 1),
                         "training_policy": saved["manifest"].get("training_policy"),
-                        "algorithm": "fixed parameters" if all_fixed else f"scrambled Sobol, SingleTaskGP, {acquisition}"},
+                        "algorithm": algorithm},
         "checkpoint": saved.get("checkpoint"),
         "trials": trial_rows(saved),
     }
@@ -323,6 +336,49 @@ def _history_figure(history):
     return figure
 
 
+def _bo_batch_figure(rows, through_step):
+    """Show the observed partition objective at the end of each BO batch."""
+    import plotly.graph_objects as go
+
+    batches = {}
+    for row in rows:
+        if (row.get("stage", "bo") == "bo" and row["committed"]
+                and row["trial_number"] <= through_step and "batch_number" in row):
+            batches.setdefault(row["batch_number"], []).append(row)
+
+    numbers = sorted(batches)
+    best, history = None, []
+    for number in numbers:
+        for row in batches[number]:
+            if row["observed"] and (best is None or row["normalized_rms"] < best):
+                best = row["normalized_rms"]
+        history.append(best)
+
+    measured = [row for number in numbers for row in batches[number] if row["observed"]]
+    figure = go.Figure()
+    figure.add_scatter(
+        x=[row["batch_number"] for row in measured], y=[row["normalized_rms"] for row in measured],
+        customdata=[row["trial_number"] for row in measured], mode="markers",
+        marker={"color": "#df762b", "size": 8}, name="各候補の実測RMS",
+        hovertemplate="バッチ %{x} · 試行 %{customdata}<br>全体RMS %{y:.8g}<extra></extra>",
+    )
+    figure.add_scatter(
+        x=numbers, y=history, mode="lines+markers", connectgaps=False,
+        line={"color": "#155c9c", "width": 2}, marker={"symbol": "circle-open", "size": 13},
+        name="その時点までの最良RMS",
+        hovertemplate="バッチ %{x}<br>最良の全体RMS %{y:.8g}<extra></extra>",
+    )
+    figure.update_layout(
+        title="BOのバッチごとの全体RMSの推移", template="plotly_white",
+        xaxis={"title": "BOバッチ番号", "dtick": 1, "range": [.5, max(numbers, default=1) + .5]},
+        yaxis={"title": "全体の正規化RMS"}, legend={"orientation": "h"},
+    )
+    if not measured:
+        figure.add_annotation(text="表示範囲にObserved適格なBO候補がありません。",
+                              x=.5, y=.5, xref="paper", yref="paper", showarrow=False)
+    return figure
+
+
 def _scatter_figure(rows, through_step):
     import plotly.graph_objects as go
 
@@ -333,12 +389,16 @@ def _scatter_figure(rows, through_step):
     visible = [row for row in rows if row["trial_number"] <= through_step and row["committed"]]
     plottable = [row for row in visible if all(_finite_number(row.get(key)) for key in _AXIS)]
     figure = go.Figure()
-    for label, symbol, predicate in [
+    styles = [
         ("Verified", "diamond", lambda row: row["verified"]),
         ("Observed（暫定）", "circle", lambda row: row["observed"] and not row["verified"]),
         ("Observed非適格", "x", lambda row: not row["observed"]),
-    ]:
-        group = [row for row in plottable if predicate(row)]
+    ]
+    phases = [("BO", "bo"), ("MH", "mh")] if any(row.get("stage") == "mh" for row in plottable) else [("", None)]
+    groups = [(" ".join(filter(None, (phase, label))), symbol,
+               [row for row in plottable if predicate(row) and (stage is None or row.get("stage", "bo") == stage)])
+              for phase, stage in phases for label, symbol, predicate in styles]
+    for label, symbol, group in groups:
         if not group:
             continue
         marker = {"symbol": symbol, "size": 6}
@@ -355,7 +415,7 @@ def _scatter_figure(rows, through_step):
         )
     figure.update_layout(
         title=f"切断面のパラメータ空間 · 試行 {through_step} まで", template="plotly_white",
-        coloraxis={"colorscale": "Viridis", "cmin": low, "cmax": high, "colorbar": {"title": "正規化RMS"}},
+        coloraxis={"colorscale": "Jet", "cmin": low, "cmax": high, "colorbar": {"title": "正規化RMS"}},
         scene={f"{axis}axis": {"title": label} for axis, label in zip("xyz", _AXIS.values())},
         legend={"orientation": "h"},
     )
@@ -367,12 +427,17 @@ def _scatter_figure(rows, through_step):
 
 def prediction_choices(saved, *, through_step):
     """List saved fits that were produced no later than the selected trial."""
-    return [
+    choices = [
         (trial["proposal"]["trial_number"], trial["proposal"]["predictions"])
         for trial in saved["trials"]
         if trial["proposal"].get("predictions")
         and trial["proposal"]["predictions"]["fit_through_trial"] <= through_step
     ]
+    final_fit = (saved.get("grid") or saved.get("mh") or {}).get("final_fit") or {}
+    prediction = final_fit.get("predictions")
+    if prediction and prediction["fit_through_trial"] <= through_step:
+        choices.append((_FINAL_BO_FIT, prediction))
+    return choices
 
 
 def _log_ei_surface(section, acquisition):
@@ -454,14 +519,15 @@ def _prediction_surfaces(selected, series, points, title):
     for number, coords, rms, imputed in points:
         on_slice = math.isclose(coords[fixed], fixed_value, rel_tol=0, abs_tol=1e-10)
         groups.setdefault((imputed, on_slice), []).append((number, coords, rms))
-    two_rows = len(series) == 3
+    cells = ((1, 1), (1, 2), (2, 1), (2, 2))
+    two_rows = len(series) > 2
     figure = make_subplots(
         rows=2 if two_rows else 1, cols=2,
-        specs=[[{}, {}], [{}, None]] if two_rows else [[{}, {}]],
+        specs=[[{}, {}], [{}, {} if len(series) == 4 else None]] if two_rows else [[{}, {}]],
         horizontal_spacing=.21, vertical_spacing=.19,
         subplot_titles=[label for label, _ in series],
     )
-    for (row, col), (label, values) in zip(((1, 1), (1, 2), (2, 1)), series):
+    for (row, col), (label, values) in zip(cells, series):
         cell = figure.get_subplot(row, col)
         bottom, top = cell.yaxis.domain
         figure.add_trace(go.Heatmap(
@@ -533,7 +599,7 @@ def _prediction_figure(saved, through_step, fit_trial, axes, fixed_normalized):
         reason = model.get("fit_reason") or latest.get("proposal_source")
         note = f"（直近の記録 {escape(str(reason))}）" if reason else ""
         return None, f"表示範囲に保存されたGP予測がありません。学習点不足やfitの状態は試行記録から確認できます。{note}"
-    fit_trial = max(choices) if fit_trial is None else fit_trial
+    fit_trial = next(reversed(choices)) if fit_trial is None else fit_trial
     if fit_trial not in choices:
         return None, "選択した番号に保存済みGP予測はありません。"
     prediction = choices[fit_trial]
@@ -552,7 +618,10 @@ def _prediction_figure(saved, through_step, fit_trial, axes, fixed_normalized):
             return None, "選択した断面の予測配列は保存されていません。"
         heading = _fixed_label({selected["fixed_name"]: selected["fixed_value"]})
     trials = {trial["proposal"]["trial_number"]: trial for trial in saved["trials"]}
-    model = trials[fit_trial]["proposal"].get("model") or {}
+    if fit_trial == _FINAL_BO_FIT:
+        model = (saved.get("grid") or saved.get("mh"))["final_fit"].get("model") or {}
+    else:
+        model = trials[fit_trial]["proposal"].get("model") or {}
     log_ei = _log_ei_surface(selected, model.get("log_ei") or {})
     trained = model.get("training_observations", [])
     points = _training_points(trained, trials, settings.get("u_bounds"), fixed_parameters)
@@ -560,13 +629,23 @@ def _prediction_figure(saved, through_step, fit_trial, axes, fixed_normalized):
     batched = settings.get("batch_size", 1) > 1
     if log_ei is not None:
         series.append(("候補1点のLogEI" if batched else "獲得関数（LogEI）", log_ei))
-    title = f"{heading} · 試行 {prediction['fit_through_trial']} までの学習"
+    label = ""
+    if fit_trial == _FINAL_BO_FIT:
+        label = "MH候補選定時 · " if saved.get("mh") else "グリッド範囲選定時 · "
+        if saved.get("mh") and curve is None and saved["mh"].get("rms_scale") is not None:
+            scale, center = saved["mh"]["rms_scale"], saved["mh"]["rms_center"]
+            log_density = [[(center - rms) / scale if scale else 0.0 for rms in row]
+                            for row in selected["mean_rms"]]
+            series.append(("MHの対数密度（正規化定数を除く）", log_density))
+    title = f"{heading} · {label}試行 {prediction['fit_through_trial']} までの学習"
     figure = (_prediction_curves(selected, series, points, title) if curve is not None
               else _prediction_surfaces(selected, series, points, title))
     imputed_count = prediction.get("imputed_count", sum(item.get("imputed") is True for item in trained))
     observed_count = prediction.get("observed_count", prediction["observation_count"] - imputed_count)
     note = f"学習観測 {observed_count} 件"
-    if "imputed_count" in prediction or imputed_count:
+    if (saved.get("manifest") or {}).get("training_policy") == "observed_only":
+        note += "（有効な実測RMSのみ）"
+    elif "imputed_count" in prediction or imputed_count:
         note += f"、補完した学習点 {imputed_count} 件"
     note += f"。 モデル参照 {escape(str(prediction['model_ref']))}。"
     if log_ei is None:
@@ -598,16 +677,163 @@ def plots_page(saved, *, through_step, fit_trial=None, axes=("phi_deg", "psi_deg
     latest = max((row["trial_number"] for row in rows), default=0)
     if type(through_step) is not int or not 0 <= through_step <= latest:
         raise ValueError(f"試行番号の上限は 0–{latest} の範囲で指定してください。")
-    history = _history_figure({"BO": best_so_far(rows, through_step=through_step)})
+    stage = _saved_settings(saved)
+    method = "BO + MH" if stage.get("mh") is not None else (
+        "BO + グリッド" if any(row.get("stage") == "grid" for row in rows) else "BO")
+    history = _history_figure({method: best_so_far(rows, through_step=through_step)})
     scatter = _scatter_figure(rows, through_step)
     prediction, note = _prediction_figure(saved, through_step, fit_trial, axes, fixed_normalized)
-    parts = [_plotly_html(history, first=True, height=350),
-             _plotly_html(scatter, first=False, height=530), f"<p>{note}</p>"]
+    parts = [_plotly_html(history, first=True, height=350)]
     height = 955
+    recursive_mh = stage.get("mh") is not None and "recursive" in stage
+    if recursive_mh:
+        parts.append(_plotly_html(_bo_batch_figure(rows, through_step), first=False, height=350))
+        height += 350
+    parts.append(_plotly_html(scatter, first=False, height=530))
+    if recursive_mh:
+        mh_rows = [row for row in rows if row.get("stage") == "mh" and row["committed"]
+                   and row["trial_number"] <= through_step]
+        if mh_rows:
+            mh_scatter = _scatter_figure(mh_rows, through_step)
+            mh_scatter.update_layout(title=f"MHのみの切断面のパラメータ空間 · 試行 {through_step} まで")
+            parts.append(_plotly_html(mh_scatter, first=False, height=530))
+            height += 530
+        else:
+            parts.append("<p>表示範囲に確定済みのMH候補がありません。</p>")
+            height += 50
+    parts.append(f"<p>{note}</p>")
     if prediction is not None:
         parts.append(_plotly_html(prediction, first=False, height=prediction.layout.height))
         height += prediction.layout.height + 20
     return {"page": _page(*parts, title="平面切断BOの履歴"), "height": height}
+
+
+def _grid_points(rows, region_id=None):
+    return [row for row in rows if row.get("stage") == "grid"
+            and (region_id is None or row.get("region_id") == region_id)
+            and all(_finite_number(row[key]) for key in _AXIS)]
+
+
+def _grid_slices(rows, region_id=None):
+    # Collapse equivalent displayed values that differ only by floating-point conversion.
+    counts = {}
+    for row in _grid_points(rows, region_id):
+        u = round(row["u"], 12)
+        counts[u] = counts.get(u, 0) + 1
+    return counts
+
+
+def _region_rectangles(regions, u, region_id):
+    """Project stored outer bounds onto the active slice, splitting the azimuth seam."""
+    rectangles = []
+    for region in regions:
+        if region_id is not None and region.get("region_id") != region_id:
+            continue
+        bounds = region.get("bounds") or {}
+        if not all(isinstance(bounds.get(axis), (list, tuple)) and len(bounds[axis]) == 2
+                   and all(_finite_number(v) for v in bounds[axis]) for axis in _AXIS):
+            continue
+        if not bounds["u"][0] - 1e-10 <= u <= bounds["u"][1] + 1e-10:
+            continue
+        lower, upper = bounds["phi_deg"]
+        first, last = lower % 360, lower % 360 + upper - lower
+        intervals = ([(0, 360)] if upper - lower >= 360 else
+                     [(first, 360), (0, last - 360)] if last > 360 else [(first, last)])
+        rectangles.extend((x0, x1, *bounds["psi_deg"]) for x0, x1 in intervals)
+    return rectangles
+
+
+def _grid_map(saved, *, region_id=None, u=None, show_bo=True):
+    import plotly.graph_objects as go
+    from plane_cut_grid_search_visualization import _color_axis
+
+    plan = saved.get("grid") or {}
+    regions = plan.get("regions") or []
+    rows = trial_rows(saved)
+    counts = _grid_slices(rows, region_id)
+    if not counts:
+        return None
+    if u is None:
+        u = max(sorted(counts), key=counts.get)
+    if not _finite_number(u) or round(u, 12) not in counts:
+        raise ValueError("保存済みグリッドにある u の断面を指定してください。")
+    u = round(u, 12)
+    selected = [row for row in _grid_points(rows, region_id) if round(row["u"], 12) == u]
+    measured = [row for row in selected if row["observed"]]
+    failed = [row for row in selected if row["committed"] and not row["observed"]]
+    unmeasured = [row for row in selected if not row["committed"]]
+    boxes = _region_rectangles(regions, u, region_id)
+    xs = sorted({row["phi_deg"] for row in selected})
+    ys = sorted({row["psi_deg"] for row in selected})
+    figure = go.Figure()
+
+    def hover(row):
+        rms = row["normalized_rms"]
+        diagnostic = "<br>".join(escape(str(reason)) for reason in row["reasons"])
+        return (f"試行 {row['trial_number']} · φ {row['phi_deg']:.9g}° · ψ {row['psi_deg']:.9g}° · u {row['u']:.9g}"
+                + (f"<br>実測RMS {rms:.9g}" if rms is not None else "")
+                + (f"<br>{diagnostic}" if diagnostic else ""))
+
+    def points(group, name, marker):
+        if group:
+            figure.add_scatter(x=[row["phi_deg"] for row in group], y=[row["psi_deg"] for row in group],
+                               mode="markers", name=name, marker=marker, text=[hover(row) for row in group],
+                               hovertemplate="%{text}<extra>%{fullData.name}</extra>")
+
+    # Very sparse adaptive grids can have a large Cartesian product of coordinates.
+    # Their colored measured samples still render with the same scale.
+    if measured and len(xs) * len(ys) <= 100_000:
+        x_key, y_key = ({value: index for index, value in enumerate(axis)} for axis in (xs, ys))
+        z = [[None] * len(xs) for _ in ys]
+        sample_labels = [[None] * len(xs) for _ in ys]
+        for row in measured:
+            x, y = x_key[row["phi_deg"]], y_key[row["psi_deg"]]
+            z[y][x], sample_labels[y][x] = row["normalized_rms"], hover(row)
+        figure.add_heatmap(x=xs, y=ys, z=z, text=sample_labels, coloraxis="coloraxis",
+                           connectgaps=False, zsmooth=False, hoverongaps=False, opacity=.7,
+                           hovertemplate="%{text}<extra></extra>")
+    points(measured, "グリッド実測RMS", {"symbol": "square", "size": 8,
+           "color": [row["normalized_rms"] for row in measured], "coloraxis": "coloraxis",
+           "line": {"color": "#253343", "width": .8}})
+    points(failed, "評価失敗・Observed非適格", {"symbol": "x", "size": 10, "color": "#ad301e"})
+    points(unmeasured, "未確定・未評価", {"symbol": "circle-open", "size": 9, "color": "#606c79"})
+    if show_bo:
+        bo = [row for row in rows if row.get("stage", "bo") == "bo" and row["observed"]
+              and all(_finite_number(row[key]) for key in _AXIS)
+              and (region_id is None or any(x0 <= row["phi_deg"] <= x1 and y0 <= row["psi_deg"] <= y1
+                                            for x0, x1, y0, y1 in boxes))]
+        on_slice = [row for row in bo if round(row["u"], 12) == u]
+        off_slice = [row for row in bo if round(row["u"], 12) != u]
+        points(on_slice, "BO実測点（断面上）", {"symbol": "diamond-open", "size": 10, "color": "#152c41"})
+        points(off_slice, "BO実測点（断面外から投影）", {"symbol": "diamond-open", "size": 8, "color": "#879eb0"})
+    for x0, x1, y0, y1 in boxes:
+        figure.add_shape(type="rect", x0=x0, x1=x1, y0=y0, y1=y1,
+                         line={"color": "#3d5068", "width": 1.4, "dash": "dot"}, layer="above")
+    label = "全エリア" if region_id is None else f"エリア {region_id}"
+    all_grid_rms = [row["normalized_rms"] for row in rows if row.get("stage") == "grid" and row["observed"]]
+    figure.update_layout(title=f"グリッドの実測RMS · {label} · u = {u:.9g}", height=590,
+                         xaxis={"title": _AXIS["phi_deg"], "range": [0, 360]} if region_id is None else
+                               {"title": _AXIS["phi_deg"]},
+                         yaxis={"title": _AXIS["psi_deg"], "range": [0, 90]} if region_id is None else
+                               {"title": _AXIS["psi_deg"]},
+                         coloraxis=_color_axis(all_grid_rms), template="plotly_white", legend={"orientation": "h"},
+                         meta={"region_id": region_id, "u": u, "measured": len(measured), "failed": len(failed),
+                               "unmeasured": len(unmeasured)})
+    return figure
+
+
+def grid_results_page(saved, *, region_id=None, u=None, show_bo=True):
+    """Display individual grid evaluations and the saved search enclosure on a u slice."""
+    figure = _grid_map(saved, region_id=region_id, u=u, show_bo=show_bo)
+    title = "グリッドの実測RMS"
+    if figure is None:
+        return {"page": _page("<p>表示できるグリッド試行はありません。</p>", title=title), "height": 90}
+    counts = figure.layout.meta
+    note = (f"<p>断面内の実測 {counts['measured']} 件 · 非適格 {counts['failed']} 件 · "
+            f"未確定 {counts['unmeasured']} 件。点線は選択エリアの外接範囲です。"
+            " 色はグリッドの全実測結果で共通です。空白は実測RMSがない位置です。</p>")
+    return {"page": _page(note, _plotly_html(figure, first=True, height=figure.layout.height), title=title),
+            "height": figure.layout.height + 65}
 
 
 def _selection(saved, trial_number):
@@ -860,8 +1086,8 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
     else:
         config = field("設定JSON", value=str(settings_path))
     fit_width = {"width": "100%", "max_width": "100%", "min_width": "0"}
-    run_output, plot_output, view_output, svg_output, compare_output = (
-        widgets.Output(layout=fit_width) for _ in range(5)
+    run_output, plot_output, grid_output, view_output, svg_output, compare_output = (
+        widgets.Output(layout=fit_width) for _ in range(6)
     )
     sort_trials = widgets.Dropdown(description="並べ替え", disabled=True, options=[
         ("試行番号順", "trial"), ("精度順（RMSが小さい順）", "accuracy"),
@@ -873,6 +1099,10 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
     default_axes, default_slices = _prediction_options({})
     section = widgets.Dropdown(description="GP断面", options=default_axes)
     fixed = widgets.Dropdown(description="固定位置", options=default_slices, value=.5)
+    grid_region = widgets.Dropdown(description="エリア", options=[("全エリア", None)])
+    grid_slice = widgets.Dropdown(description="グリッド u", options=[("未選択", None)])
+    grid_bo = widgets.Checkbox(description="BO実測点を重ねる", value=True, indent=False)
+    grid_summary = widgets.HTML(layout=fit_width)
     coordinates = widgets.Dropdown(description="座標", options=[("設計座標", "design"), ("入力座標", "input")])
     surface = widgets.Dropdown(description="表示面", options=[
         ("中央面", "mid_surface"), ("上下膜", "both"), ("上膜", "upper"), ("下膜", "lower"),
@@ -921,7 +1151,13 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
             "実行条件",
         )
         show_table([{"BO設定": settings, "実効の計算・評価設定": plan["resolved"]}], "設定の詳細")
+        if local_grid := settings.get("local_grid"):
+            show_table([local_grid], "グリッド探索設定")
+        if mh := settings.get("mh"):
+            show_table([mh], "MH探索設定")
         required = ("numpy",) if all_fixed else ("botorch", "torch", "gpytorch", "numpy")
+        if settings.get("mh") is not None:
+            required += ("emcee",)
         print("BO依存", {name: packages.get(name) for name in required})
         if plan["dependency_errors"]:
             print("BO用Pythonで不足", ", ".join(plan["dependency_errors"]))
@@ -956,7 +1192,9 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
         if saved is not None:
             selected = fit_step.value
             fits = prediction_choices(saved, through_step=step.value)
-            fit_step.options = [("最新", None), *[(str(number), number) for number, _ in fits]]
+            final_label = "MH候補選定時" if saved.get("mh") else "グリッド範囲選定時"
+            fit_step.options = [("最新", None), *[(final_label if number == _FINAL_BO_FIT else str(number),
+                                                    number) for number, _ in fits]]
             if selected in dict(fits):
                 fit_step.value = selected
 
@@ -973,10 +1211,68 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
         selector.value = selected
         trial_table.value = _table_html(rows, "全試行の台帳")
 
+    def update_grid_slices(_=None):
+        saved = state["browse"]
+        counts = _grid_slices(trial_rows(saved), grid_region.value) if saved is not None else {}
+        selected = grid_slice.value
+        grid_slice.options = ([(f"{value:.8g}（{count} 点）", value) for value, count in sorted(counts.items())]
+                              or [("未選択", None)])
+        if counts:
+            grid_slice.value = selected if selected in counts else max(sorted(counts), key=counts.get)
+        grid_plot.disabled = not counts
+
+    def show_grid_summary(saved, rows):
+        grid = saved.get("grid")
+        mh = saved.get("mh")
+        grid_controls.layout.display = "" if grid is not None else "none"
+        grid_plot.layout.display = "" if grid is not None else "none"
+        if mh is not None:
+            grid_panel.layout.display = ""
+            winner = next((row for row in rows if row["trial_number"] == mh["best_trial_number"]), None)
+            best_button.disabled = winner is None
+            summary = {"状態": mh["status"], "出発点の試行番号": mh["start_trial_numbers"],
+                       "計画したMH候補": mh["planned"], "確定済みMH候補": mh["completed"],
+                       "MH提案数": mh["proposed_transitions"], "MH採択数": mh["accepted_transitions"],
+                       "BOの最良試行": mh["bo_best_trial_number"], "MHの最良試行": mh["mh_best_trial_number"]}
+            if winner is not None:
+                summary.update({"最良試行": winner["trial_number"], "最良の実測RMS": winner["normalized_rms"]})
+            grid_summary.value = _table_html([summary], "MH探索・最良平面")
+            return
+        grid_panel.layout.display = "" if grid is not None else "none"
+        if grid is None:
+            grid_summary.value = ""
+            best_button.disabled = True
+            return
+        prediction = grid.get("prediction") or {}
+        threshold = prediction.get("threshold_rms")
+        winner = next((row for row in rows if row["trial_number"] == grid.get("best_trial_number")
+                       and row["observed"]), None)
+        best_button.disabled = winner is None
+        region_rows = [{"エリア": r.get("region_id"), "予算": r.get("budget"), "各軸の点数": r.get("axis_counts"),
+                        "実測中心の試行番号": r.get("measured_centers"), "外接範囲": r.get("bounds")}
+                       for r in (grid.get("regions") or [])]
+        summary = {"状態": grid.get("status"), "予測RMSの最小値": prediction.get("min_rms"),
+                   "予測RMSの95パーセンタイル": prediction.get("percentile_95_rms"),
+                   "予測RMSの閾値": threshold, "選定セル数": prediction.get("selected_cells"),
+                   "計画したグリッド点": grid.get("planned"), "確定済みグリッド点": grid.get("completed"),
+                   "BOの最良試行": grid.get("bo_best_trial_number"),
+                   "グリッドの最良試行": grid.get("grid_best_trial_number")}
+        if winner is not None:
+            label = "採用平面" if (saved.get("checkpoint") or {}).get("status") == "finished" else "現時点の最良平面"
+            summary.update({label: winner["trial_number"], "最良の実測RMS": winner["normalized_rms"],
+                            "最良平面のパラメータ": {k: winner[k] for k in _AXIS}})
+        grid_summary.value = _table_html([summary], "グリッド探索・最良平面") + _table_html(region_rows, "エリアの計画")
+        selected = grid_region.value
+        ids = [row["エリア"] for row in region_rows if type(row["エリア"]) is int]
+        grid_region.options = [("全エリア", None), *[(f"エリア {region_id}", region_id) for region_id in ids]]
+        grid_region.value = selected if selected in ids else None
+        update_grid_slices()
+
     def browse():
-        for output in (plot_output, view_output, svg_output, compare_output):
+        for output in (plot_output, grid_output, view_output, svg_output, compare_output):
             output.clear_output()
         state["browse"] = None
+        grid_panel.layout.display = "none"
         selector.options = [("未選択", None)]
         trial_table.value = ""
         sort_trials.disabled = True
@@ -1014,6 +1310,7 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
                   " gp_training_imputed が「はい」の行には、現在の最大観測RMSを表示します。")
         sort_trials.disabled = not rows
         update_trial_table()
+        show_grid_summary(saved, rows)
 
     def show_page(operation, title, **options):
         saved = state["browse"]
@@ -1032,6 +1329,9 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
         show_page("plots", "BO履歴・パラメータ・GP断面", through_step=step.value,
                   fit_trial=fit_step.value, axes=section.value, fixed_normalized=fixed.value)
 
+    def show_grid():
+        show_page("grid", "グリッドの実測RMS", region_id=grid_region.value, u=grid_slice.value, show_bo=grid_bo.value)
+
     def chosen():
         if selector.value is None:
             raise ValueError("対象の試行・候補を明示的に選択してください。")
@@ -1040,6 +1340,14 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
     def show_candidate():
         show_page("candidate", "選択候補の保存形状", trial_number=chosen(), coordinates=coordinates.value,
                   surface_mode=surface.value, show_original=original.value, show_part_targets=target.value)
+
+    def show_best():
+        saved = state["browse"] or {}
+        number = (saved.get("grid") or saved.get("mh") or {}).get("best_trial_number")
+        if number is None:
+            raise ValueError("採点を確定した最良平面がありません。")
+        selector.value = number
+        show_candidate()
 
     def export():
         result = show_page("export", "SVG ZIP", trial_number=chosen())
@@ -1080,6 +1388,7 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
 
     step.observe(update_fits, names="value")
     sort_trials.observe(update_trial_table, names="value")
+    grid_region.observe(update_grid_slices, names="value")
     browse_button = button("Browse results", run_output, browse)
     if archive:
         header = [run_dir, mesh_path, browse_button]
@@ -1095,11 +1404,22 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
                          button("Export selected", svg_output, export)]
     if archive:
         candidate_actions.insert(1, button("製作用SVGの状態", svg_output, show_svg_status))
+    best_button = button("最良平面の3Dを表示", view_output, show_best)
+    best_button.disabled = True
+    grid_plot = button("グリッド断面を表示", grid_output, show_grid)
+    grid_plot.disabled = True
+    grid_controls = widgets.HBox([grid_region, grid_slice, grid_bo], layout={"flex_flow": "row wrap"})
+    grid_panel = widgets.VBox([
+        grid_summary,
+        grid_controls,
+        widgets.HBox([grid_plot, best_button], layout={"flex_flow": "row wrap"}),
+        grid_output,
+    ], layout={**fit_width, "display": "none"})
     return widgets.VBox([
         *header,
         run_output, sort_trials, trial_table,
         widgets.HBox([step, fit_step, section, fixed], layout={"flex_flow": "row wrap"}),
-        button("履歴・断面を表示", plot_output, show_plots), plot_output,
+        button("履歴・断面を表示", plot_output, show_plots), plot_output, grid_panel,
         widgets.HBox([selector, coordinates, surface], layout={"flex_flow": "row wrap"}),
         widgets.HBox([original, target]),
         widgets.HBox(candidate_actions), view_output, svg_output,
@@ -1109,7 +1429,7 @@ def _notebook_controls(*, settings_path=None, archive=False, run_path="", origin
 
 def _main():
     operations = {"plots": plots_page, "candidate": candidate_page, "export": export_selected,
-                  "comparison": comparison_page}
+                  "comparison": comparison_page, "grid": grid_results_page}
     archive = sys.argv[1] == "--archive"
     operation, run_dir, raw_options = sys.argv[2 if archive else 1:]
     try:

@@ -556,6 +556,26 @@ def _fit_proposal(settings, observations, observed_mask, fixed_unit, active, pro
         proposal["fit_elapsed_seconds"] = time.monotonic() - started
 
 
+def fit_final_bo(settings, observations, *, through_trial, plan_file="grid_plan.json"):
+    """Fit the terminal BO model and save the same sections used during BO."""
+    if len(observations) < settings["min_valid_observations"]:
+        return None, None
+    trial_number = through_trial + 1
+    fixed_unit = {}
+    active = _active_axes(fixed_unit)
+    proposal = {"seeds": {key: _seed(settings["seed"], key, trial_number) for key in ("fit", "acquisition")},
+                "diagnostics": {"observed_count": len(observations), "imputed_count": 0}}
+    gp = _fit_proposal(settings, observations, np.ones(len(observations), dtype=bool), fixed_unit, active, proposal, None)
+    predictions = None
+    if gp is not None:
+        try:
+            predictions = _predictions(gp, settings, len(observations), 0, trial_number, active, fixed_unit)
+            predictions["model_ref"] = f"{plan_file}#/final_fit/model"
+        except (ArithmeticError, RuntimeError, ValueError) as error:
+            proposal["diagnostics"]["prediction_reason"] = f"{type(error).__name__}: {error}"
+    return gp, {**proposal, "predictions": predictions}
+
+
 def propose(settings, geometry, prior_proposals, observations, *, trial_number, sobol_cursor,
             sobol_draw=None, fit_gp=None, _batch=None):
     """Select one trial and return its JSON-compatible proposal and model evidence.

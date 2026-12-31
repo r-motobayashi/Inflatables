@@ -1,28 +1,55 @@
-# 平面切断BOを Miyabi-C で実行する
+# 平面切断のBO・局所グリッド探索を Miyabi-C で実行する
 
-`hpc/miyabi/bo.pbs` は `PlaneCutBayesianOptimization.ipynb` と同じコントローラーで、候補提案、切断、逆設計、RMS評価、GP予測、製作用SVGの保存を行います。`fixed_parameters` を含む探索条件、乱数シード、評価条件はMacで編集したJSONから読み込みます。
+`hpc/miyabi/bo.pbs` は `PlaneCutBayesianOptimization.ipynb` と同じコントローラーを使います。まず実測RMSを使うバッチBOで有望な範囲を絞り、次にその範囲で局所グリッド探索を行います。両段階で同じ切断、逆設計、RMS評価、製作用SVG保存の処理を使います。
 
-## 逐次BOとバッチBOの設定
+## 二段階探索の設定
 
-既定は `batch_size: 1`、`parallel_candidates: 1` で、候補1件の結果を使って次の1件を提案します。バッチBOでは `batch_size` 件までをまとめて提案し、そのうち最大 `parallel_candidates` 件を同時に評価します。1バッチの結果がすべて確定したら、次の候補の提案に進みます。`max_attempts` は候補の総数で、残りの試行予算が少ない場合は最後のバッチが小さくなります。
+バッチBOの後にMH法で候補を選ぶ手順は [BO＋MHの実行手順](README-BO-MH.md) を参照してください。
 
-たとえば1ノード内で4候補を並列評価する場合は、設定JSONに次の項目を入れます。
+付属の `experiments/plane_cut_bayesian_optimization_settings.example.json` では、方位角・仰角・切断位置 `u` の3変数を探索します。`local_grid` を設定する場合は `fixed_parameters` を空のオブジェクトにします。次の例は設定JSONの関連項目を抜粋したものです。
 
 ```json
 {
+  "fixed_parameters": {},
+  "max_attempts": 100,
   "batch_size": 4,
   "parallel_candidates": 4,
-  "threads": 4
+  "threads": 4,
+  "local_grid": {
+    "alpha": 0.2,
+    "angle_radius_degrees": 15.0,
+    "u_radius": 0.05,
+    "max_attempts": 36,
+    "parallel_candidates": 4,
+    "max_centers": 3,
+    "min_points_per_region": 2,
+    "prediction_resolution": 11
+  }
 }
 ```
 
-`threads` は1候補あたりのスレッド数です。上の例では最大16スレッド分のCPU割り当てが必要です。候補を同時に評価すると、逆設計のメモリ使用量も重なります。Macのノートブックでも同じ設定項目を使います。同時に走る候補数は、そのバッチの件数と `parallel_candidates` の小さい方が上限です。
+| 設定 | 意味 |
+| --- | --- |
+| `max_attempts` | BOで試す候補数の上限。失敗した候補も数えます |
+| `batch_size` | BOで一度に提案する候補数の上限 |
+| `parallel_candidates` | BOで同時に評価する候補数の上限 |
+| `threads` | 両段階における1候補あたりのスレッド数 |
+| `local_grid.alpha` | 粗い格子で、予測平均RMSの最小値から95パーセンタイルまでの幅のうち、どこまでを有望領域に含めるか |
+| `local_grid.angle_radius_degrees`、`local_grid.u_radius` | 実測上位の平面を中心とする近傍の法線角度差と `u` の差の上限 |
+| `local_grid.max_attempts` | 局所グリッドで新たに評価する候補数の上限 |
+| `local_grid.parallel_candidates` | 局所グリッドで同時に評価する候補数の上限 |
+| `local_grid.max_centers`、`local_grid.min_points_per_region` | 実測RMSから選ぶ近傍の中心数の上限と、予算配分時に各領域へ先に割り当てる点数 |
+| `local_grid.prediction_resolution` | グリッド領域の選定に使う粗い予測格子の解像度 |
+
+BOでは現行の `Observed` 条件を満たす実測RMSを使い、バッチが確定するごとにGPを更新します。失敗した候補は台帳に残し、学習と領域選定から除外します。BO終了後は、予測平均RMSが低いセルと実測上位点の近傍の和集合を作り、評価予算をエリアへ配分します。最終結果は、BOとグリッドの有効な実測RMSが最小の平面です。
+
+上の例では各段階とも最大16スレッド分のCPU割り当てが必要です。BOとグリッドは順番に走るので、起動時には両段階の必要スレッド数の大きい方をCPU割り当てと照合します。同時に評価する候補が増えると、逆設計用のメモリ使用量も重なります。BOだけを実行する設定では `local_grid` を省略します。
 
 ## セットアップ済みで設定JSONだけを変更する場合
 
-バッチBOを使うには、Miyabi-Cの作業ディレクトリにもバッチ対応版のソースが必要です。旧版で開始したrunを引き続き実行する場合は、そのrunを開始したバージョンの作業ディレクトリを残します。
+二段階探索を使うには、Miyabi-Cの作業ディレクトリにも対応版のソースが必要です。旧版で開始したrunは、そのrunを開始したバージョンの作業ディレクトリから再開します。
 
-試行数、`fixed_parameters`、乱数シード、評価条件などを変更したら、既存の `WORK` とビルド環境を使って新しいrunを投入できます。アーカイブの作り直し、再展開、再ビルドは不要です。ここでは同じ設定ファイル名と出力先を使うため、先行ジョブの終了を `qstat` で確認してから更新します。
+試行数、並列数、乱数シード、評価条件などを変更したら、既存の `WORK` とビルド環境を使って新しいrunを投入できます。先行ジョブの終了を `qstat` で確認してから、設定ファイルを更新します。
 
 MacのInflatables直下で設定を保存してから実行します。`MIYABI_USER` は利用者IDです。
 
@@ -53,7 +80,7 @@ cd "$WORK" &&
 
 ## 1. 初回セットアップ用のアーカイブをMacから転送する
 
-バッチ対応版の `results-miyabi/inflatables-bo-miyabi-c-batch.tar.gz` には、既定が逐次BOの設定例が入っています。そのまま使う場合は、展開時の `ARCHIVE` にこのアーカイブのファイル名を、投入時の `SETTINGS` に `experiments/plane_cut_bayesian_optimization_settings.example.json` を指定します。`shasum -a 256 "$SETTINGS"` で投入に使う値を確認します。編集済みの設定を一緒に転送する場合は下の手順で梱包します。
+`results-miyabi/inflatables-bo-miyabi-c-bo-grid.tar.gz` には、バッチBOと局所グリッド探索を有効にした設定例が入っています。設定例を使う場合は、展開時の `ARCHIVE` にこのアーカイブのファイル名を、投入時の `SETTINGS` に `experiments/plane_cut_bayesian_optimization_settings.example.json` を指定します。`shasum -a 256 "$SETTINGS"` で投入に使う値を確認します。編集済みの設定を一緒に転送する場合は、下の手順で梱包します。
 
 Inflatablesの直下から実行します。すでに使っている設定JSONがある場合は、そのパスを `SETTINGS` に指定します。
 
@@ -148,6 +175,15 @@ qsub -W "group_list=$PROJECT" -q debug-c -l walltime=00:30:00 \
 qsub -W "group_list=$PROJECT" -v "$BO_INPUT" hpc/miyabi/bo.pbs
 ```
 
+局所グリッドの並列候補数を投入時に変更する場合は、新規ジョブの `-v` に `MIYABI_BO_GRID_PARALLEL_CANDIDATES` を追加します。たとえば局所グリッドだけを最大8候補並列にするコマンドは次のとおりです。必要なCPUスレッド数は `threads=4` なら最大32です。同じ値で事前検査するときは、検査ジョブの `-v` にもこの指定を入れます。
+
+```bash
+qsub -W "group_list=$PROJECT" \
+  -v "$BO_INPUT,MIYABI_BO_GRID_PARALLEL_CANDIDATES=8" hpc/miyabi/bo.pbs
+```
+
+この指定は、転送したJSONの `local_grid.parallel_candidates` の上書きとして、そのジョブの `effective_settings.json` と設定記録に保存されます。再開時には確定済みの設定が適用されます。
+
 `qstat` でジョブの状態を確認できます。`results-miyabi/bo-jobs/<ジョブID>/job.log` の `run_dir` にrunの保存先、`controller_log` に試行の進捗ログ、`portable_run` に転送できる状態に達したrunのパスが出ます。同じジョブフォルダの `effective_settings.json` と `settings_receipt.json` には、実行時の設定とMacの設定のSHA-256が保存されます。
 
 実行中に手動で一時停止する場合は、`job.log` の `controller_log=` に示されるログに試行番号が出たことを確認し、作業ディレクトリから停止を要求します。以下の `JOB_ID` は本番ジョブのIDです。
@@ -184,4 +220,4 @@ scp -r "$MIYABI_USER@ipomoea01.cc.u-tokyo.ac.jp:$RUN_NAME" "$DOWNLOAD/" &&
   printf '%s\n' "$DOWNLOAD/$RUN_NAME"
 ```
 
-Macで [PlaneCutBayesianOptimizationReadOnly.ipynb](../../python/Demos/PlaneCutBayesianOptimizationReadOnly.ipynb) を開き、操作セルを実行します。**BO run** にダウンロードしたフォルダの絶対パスを入力し、**Browse results** を押します。試行台帳と精度順位、バッチ番号、RMS履歴、保存済みGPの予測平均・標準偏差・候補1点のLogEI、候補の3D形状と製作用SVGを表示できます。元形状はrunに同梱したメッシュから表示します。**Export selected** で選んだ候補のSVGをrunの隣にZIPとして出力できます。
+Macで [PlaneCutBOGridSearchReadOnly.ipynb](../../python/Demos/PlaneCutBOGridSearchReadOnly.ipynb) を開き、操作セルを実行します。**BO run** にダウンロードしたフォルダの絶対パスを入力し、**Browse results** を押します。BOのGP予測平均・標準偏差・候補1点のLogEI、グリッドの実測RMSカラーマップ、試行台帳、最終候補の3D形状を確認できます。元形状はrunに同梱したメッシュから表示します。**Export selected** で選んだ候補のSVGをrunの隣にZIPとして出力できます。

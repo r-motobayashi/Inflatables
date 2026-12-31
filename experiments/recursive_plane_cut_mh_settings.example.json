@@ -1,0 +1,16 @@
+{
+  "target_mesh": "../examples/asymmetric_gourd.msh",
+  "single_cut_config": "plane_cut_bayesian_optimization_mh_settings.example.json",
+  "output_root": "recursive_cut_mh_results",
+  "rms_threshold": 0.01,
+  "min_global_improvement": 0.0,
+  "max_parts": 8,
+  "max_depth": 4,
+  "max_total_candidate_attempts": 3000,
+  "max_total_inverse_design_launches": null,
+  "max_wall_time_seconds": null,
+  "max_parallel_part_searches": 1,
+  "max_parallel_mh_candidates": 90,
+  "seed": 42,
+  "allow_partial_search_adoption": false
+}

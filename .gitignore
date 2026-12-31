@@ -15,3 +15,4 @@ results*
 /experiments/plane_cut_bayesian_optimization_settings.example.json
 
 experiments/plane_cut_grid_settings.example.json
+/experiments/recursive_cut_mh_results/

@@ -1,4 +1,4 @@
-"""Run the shared Bayesian search controller inside one Miyabi-C PBS job."""
+"""Run the shared plane-cut BO controller in a Miyabi-C PBS job."""
 
 from __future__ import annotations
 
@@ -29,6 +29,8 @@ from plane_cut_bayesian_optimization_state import (
 
 SETTINGS_PATHS = ("original_mesh", "campaign_template", "runtime_python", "evaluation_python",
                   "cutter_executable", "output_root")
+GRID_PARALLEL_SETTING = "local_grid.parallel_candidates"
+MH_PARALLEL_SETTING = "mh.parallel_candidates"
 NATIVE_CHECK = """
 from inverse_design_batch_pipeline import _native_modules
 _native_modules()
@@ -51,6 +53,14 @@ if value != 3.0:
 BO_BATCH_CHECK = """
 from botorch.acquisition.logei import qLogExpectedImprovement
 from botorch.sampling.normal import SobolQMCNormalSampler
+"""
+BO_MH_CHECK = """
+import numpy as np
+from emcee import EnsembleSampler
+from emcee.moves import MHMove
+move = MHMove(lambda coords, rng: (rng.uniform(size=coords.shape), np.zeros(len(coords))))
+sampler = EnsembleSampler(1, 3, lambda coords: np.zeros(len(coords)), moves=move, vectorize=True)
+next(sampler.sample([[0.5, 0.5, 0.5]], iterations=1, store=False, skip_initial_state_check=True))
 """
 
 
@@ -80,6 +90,14 @@ def _prepare_settings(source, expected_sha256, overrides, job_dir):
         if not isinstance(value, str) or not value:
             raise StateError(f"The transferred settings must identify {key}")
         effective[key] = str(_absolute(value, base))
+    for key, label in ((GRID_PARALLEL_SETTING, "grid"), (MH_PARALLEL_SETTING, "MH")):
+        workers = overrides.get(key)
+        if workers is not None:
+            phase = key.split(".")[0]
+            options = raw.get(phase)
+            if not isinstance(options, dict):
+                raise StateError(f"A PBS {label} concurrency override requires a {phase} settings object")
+            effective[phase] = {**options, "parallel_candidates": workers}
     settings = job_dir / "effective_settings.json"
     atomic_json(settings, effective)
     atomic_json(job_dir / "settings_receipt.json", {
@@ -118,10 +136,17 @@ def _check_allocation(plan, walltime):
     if allocated and allocated.isdecimal() and int(allocated) > 0:
         usable_cpus = min(usable_cpus, int(allocated))
     batch_size = plan.get("batch_size", 1)
-    workers = min(plan.get("parallel_candidates", 1), batch_size, plan.get("max_attempts", batch_size))
+    bo_workers = min(plan.get("parallel_candidates", 1), batch_size, plan.get("max_attempts", batch_size))
+    phase, workers = "BO", bo_workers
+    for key, name in (("local_grid", "Local grid"), ("mh", "MH")):
+        options = plan.get(key)
+        if options is not None:
+            phase_workers = min(options["parallel_candidates"], options["max_attempts"])
+            if phase_workers > workers:
+                phase, workers = name, phase_workers
     threads = plan["threads"]
     if workers * threads > usable_cpus:
-        raise StateError(f"BO needs {workers} candidate workers × {threads} threads, "
+        raise StateError(f"{phase} needs {workers} candidate workers × {threads} threads, "
                          f"exceeding the PBS CPU allocation ({usable_cpus})")
 
 
@@ -184,6 +209,8 @@ def _check_bo_runtime(plan, job_dir):
     code = "import numpy" if all_fixed else BO_CHECK
     if plan.get("batch_size", 1) > 1 and not all_fixed:
         code += BO_BATCH_CHECK
+    if plan.get("mh") is not None:
+        code += BO_MH_CHECK
     result = subprocess.run([plan["runtime_python"], "-B", "-s", "-c", code], env=env, cwd=runtime,
                             capture_output=True, text=True, timeout=120)
     if result.returncode:
@@ -259,6 +286,7 @@ def run_job(args, job_dir):
         settings = _resume_settings(run) if run else _prepare_settings(args.settings, args.settings_sha256, {
             "runtime_python": args.bo_python, "evaluation_python": args.evaluation_python,
             "cutter_executable": args.cutter, "output_root": args.output_root,
+            GRID_PARALLEL_SETTING: args.grid_parallel_candidates, MH_PARALLEL_SETTING: args.mh_parallel_candidates,
         }, job_dir)
         effective = preview(settings)
         plan = effective["settings"]
@@ -307,13 +335,20 @@ def main():
     parser.add_argument("--evaluation-python")
     parser.add_argument("--cutter")
     parser.add_argument("--output-root")
+    parser.add_argument("--grid-parallel-candidates", type=int, help="Override local grid concurrency for a new run")
+    parser.add_argument("--mh-parallel-candidates", type=int, help="Override MH evaluation concurrency for a new run")
     parser.add_argument("--check-only", action="store_true", help="Check the inputs, native imports and allocation without creating a BO run")
     parser.add_argument("--walltime-seconds", type=int, required=True)
     parser.add_argument("--stop-reserve-seconds", type=int, required=True)
     args = parser.parse_args()
     if args.settings and not re.fullmatch(r"[0-9a-fA-F]{64}", args.settings_sha256 or ""):
         parser.error("--settings requires the SHA-256 of the transferred Mac file")
-    if args.run and any((args.settings_sha256, args.bo_python, args.evaluation_python, args.cutter, args.output_root)):
+    if args.grid_parallel_candidates is not None and args.grid_parallel_candidates < 1:
+        parser.error("--grid-parallel-candidates requires a positive integer")
+    if args.mh_parallel_candidates is not None and args.mh_parallel_candidates < 1:
+        parser.error("--mh-parallel-candidates requires a positive integer")
+    if args.run and (any((args.settings_sha256, args.bo_python, args.evaluation_python, args.cutter, args.output_root))
+                     or args.grid_parallel_candidates is not None or args.mh_parallel_candidates is not None):
         parser.error("Resume uses the frozen settings without overrides")
     if not 0 < args.stop_reserve_seconds < args.walltime_seconds <= 48 * 3600:
         parser.error("Need 0 < stop reserve < declared walltime <= 48 hours")

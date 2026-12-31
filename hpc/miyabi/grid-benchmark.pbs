@@ -1,0 +1,95 @@
+#!/bin/bash
+#PBS -N grid-benchmark
+#PBS -q short-c
+#PBS -l select=1
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -S /bin/bash
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit from the Inflatables directory}"
+job_dir="$PWD/results-miyabi/jobs/${PBS_JOBID:?Submit with qsub}"
+mkdir -p "$(dirname "$job_dir")"
+mkdir "$job_dir"
+printf 'Benchmark log: %s/job.log\n' "$job_dir"
+exec > "$job_dir/job.log" 2>&1
+printf 'job=%s host=%s started=%s\n' "$PBS_JOBID" "$(hostname)" "$(date -u +%FT%TZ)"
+
+export PYTHONPATH="$PWD/hpc/miyabi:$PWD/python:$PWD/3rdparty/MeshFEM/python"
+export PYTHONUNBUFFERED=1 MPLBACKEND=Agg MPLCONFIGDIR="$job_dir/matplotlib"
+export MESHFEM_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir "$MPLCONFIGDIR"
+
+.venv/bin/python - "$job_dir" "${MIYABI_CANDIDATE_WORKERS:-16}" <<'PY'
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+from grid_all import check_design_dependencies
+from grid_parallel import CHECKPOINT_CANDIDATES
+from plane_cut_grid_search import experiment_progress, prepare_experiment
+
+job_dir = Path(sys.argv[1])
+workers = int(sys.argv[2])
+if not 1 <= workers <= 112:
+    raise SystemExit("Set MIYABI_CANDIDATE_WORKERS to 1 through 112 for one Miyabi-C node")
+
+# Leave time before the PBS limit for the runner to interrupt and save work.
+deadline = time.monotonic() + 7 * 3600 + 50 * 60
+check_design_dependencies()
+prepared = prepare_experiment("hpc/miyabi/gourd-benchmark.json", checkpoint_candidates=CHECKPOINT_CANDIDATES)
+experiment = prepared["experiment_dir"]
+accepted_ids = sorted(row["candidate_id"] for row in prepared["candidates"] if row["precheck"] == "accepted")
+print(f"experiment={experiment} accepted={len(accepted_ids)} requested_workers={workers}")
+if prepared["budget_exceeded"] or len(accepted_ids) < workers:
+    raise SystemExit("Preparation rejected the budget or yielded fewer candidates than requested workers")
+
+stop_after = int(deadline - time.monotonic())
+if stop_after < 1:
+    raise SystemExit("Preparation used the design time budget")
+started = time.monotonic()
+run = subprocess.run([sys.executable, "hpc/miyabi/grid_parallel.py", experiment,
+                      "--workers", str(workers), "--stop-after", str(stop_after)])
+elapsed = time.monotonic() - started
+
+progress = experiment_progress(experiment)
+active = set()
+peak = returned = fully_selected = failed = interrupted = 0
+with Path(progress["events_path"]).open(encoding="utf-8") as stream:
+    for line in stream:
+        event = json.loads(line)
+        if event["event"] == "candidate_started":
+            active.add(event["candidate_id"])
+            peak = max(peak, len(active))
+        elif event["event"] == "candidate_finished":
+            active.discard(event["candidate_id"])
+            execution = event["execution"]
+            returned += execution == "returned"
+            fully_selected += execution == "returned" and not event["missing_ids"]
+            interrupted += execution == "interrupted"
+            failed += execution not in ("returned", "interrupted")
+
+summary = {
+    "requested_workers": workers,
+    "peak_active_workers": peak,
+    "accepted_candidates": len(accepted_ids),
+    "accepted_ids_sha256": hashlib.sha256("\n".join(accepted_ids).encode()).hexdigest(),
+    "returned_candidates": returned,
+    "fully_selected_candidates": fully_selected,
+    "failed_workers": failed,
+    "interrupted_workers": interrupted,
+    "unfinished_worker_events": len(active),
+    "selected_parts": progress["selected_parts"],
+    "design_seconds": round(elapsed, 2),
+    "returned_candidates_per_hour": round(3600 * returned / elapsed, 2),
+    "runner_exit_code": run.returncode,
+    "experiment_dir": experiment,
+}
+report = json.dumps(summary, indent=2)
+(job_dir / "benchmark.json").write_text(report + "\n", encoding="utf-8")
+print(report)
+raise SystemExit(run.returncode if run.returncode >= 0 else 128 - run.returncode)
+PY

@@ -2,8 +2,10 @@
 
 import copy
 from functools import partial
+from importlib.util import find_spec
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -99,11 +101,16 @@ class ControllerTest(unittest.TestCase):
         self.assertEqual(complete["heavy_candidate_count"], 3)
         self.assertEqual(complete["part_launches"], 6)
 
-    def batch_fixture(self):
+    def batch_fixture(self, **settings):
         run = self.root / ("bo_" + "c" * 32)
         run.mkdir()
-        plan = {**self.manifest["settings"], "max_attempts": 5, "batch_size": 3, "parallel_candidates": 2}
-        manifest = {**self.manifest, "run_id": run.name, "settings": plan}
+        plan = {**self.manifest["settings"], "max_attempts": 5, "batch_size": 3, "parallel_candidates": 2,
+                **settings}
+        mesh = self.directory / "sample.msh"
+        mesh.write_text("mock input mesh", encoding="utf-8")
+        inspection = {**self.manifest["inspection"], "input_manifest": {
+            "original_mesh": str(mesh), "mesh_sha256": sha256(mesh)}}
+        manifest = {**self.manifest, "run_id": run.name, "settings": plan, "inspection": inspection}
         _new_ledger(run, manifest)
         proposed = []
 
@@ -193,6 +200,163 @@ class ControllerTest(unittest.TestCase):
         data["proposals"][0]["plane"]["candidate_id"] = "changed"
         atomic_json(path, data, replace=True)
         with self.assertRaisesRegex(StateError, "Checkpoint hashes"):
+            browse_run(run)
+
+    def test_observed_only_bo_then_grid_resume_does_not_replan(self):
+        run, manifest, choose, proposed = self.batch_fixture(max_attempts=4, batch_size=2,
+            local_grid={"max_attempts": 3, "parallel_candidates": 1})
+        planned_from = []
+        baseline = self.backend.evaluate
+
+        def evaluate(trial_dir, proposal):
+            result = baseline(trial_dir, proposal)
+            number = proposal["trial_number"]
+            if number == 2:
+                result["row"].update(observed_eligible=False, normalized_rms=1e-9)
+            if number == 7:
+                result["row"]["normalized_rms"] = 1.0
+            return result
+
+        def planner(observations, prior):
+            planned_from.append(([row["trial_number"] for row in observations], len(prior)))
+            return {"regions": [{"region_id": 1, "budget": 3}], "reason": None, "proposals": [
+                {"proposal_source": "local_grid", "region_id": 1,
+                 "plane": {"candidate_id": f"grid-{n}", "unit": [n/10, .6, .5], "geometry_status": "ready"}}
+                for n in range(5, 8)]}
+
+        def interrupt(transition, proposal):
+            if transition == "committed" and proposal["trial_number"] == 5:
+                raise KeyboardInterrupt
+
+        self.backend.evaluate = evaluate
+        with writer_lock(self.root):
+            with self.assertRaises(KeyboardInterrupt):
+                run_trials(run, manifest, self.backend, None, batch_proposer=choose,
+                           grid_planner=planner, on_transition=interrupt)
+            paused = browse_run(run)
+            self.assertEqual(paused["checkpoint"]["pending_trials"], [6, 7])
+            self.assertEqual(paused["checkpoint"]["stage"], "grid")
+            self.assertEqual(paused["grid"]["status"], "interrupted")
+            self.assertEqual(paused["grid"]["best_trial_number"], 5)
+            digest = sha256(run / "grid_plan.json")
+            run_trials(run, manifest, self.backend, None, batch_proposer=choose, grid_planner=planner)
+            self.assertEqual(sha256(run / "grid_plan.json"), digest)
+        self.assertEqual(proposed, [(1, 2, []), (3, 2, [1])])
+        self.assertEqual(planned_from, [([1, 3, 4], 4)])
+        final = browse_run(run, strict_artifacts=True)
+        self.assertEqual(final["checkpoint"]["completed"], 7)
+        self.assertEqual(final["checkpoint"]["sobol_cursor"], 4)
+        self.assertEqual(final["grid"]["best_trial_number"], 6)
+        self.assertEqual(final["grid"]["bo_best_trial_number"], 4)
+        self.assertCountEqual(self.backend.launches, list(range(1, 8)))
+        from plane_cut_bayesian_optimization_archive import bundle_original_mesh, open_archive
+
+        with writer_lock(self.root):
+            bundle_original_mesh(run)
+        downloaded = self.directory / "download" / run.name
+        shutil.copytree(run, downloaded)
+        viewed = open_archive(downloaded)
+        self.assertEqual(viewed["grid"], final["grid"])
+        self.assertEqual(viewed["run_dir"], downloaded)
+
+    @unittest.skipUnless(find_spec("emcee"), "MH tests require emcee in the BO environment")
+    def test_mh_uses_observed_bo_starts_and_resumes_saved_parallel_evaluations(self):
+        import numpy as np
+
+        from plane_cut_bayesian_optimization_archive import bundle_original_mesh, open_archive
+        from plane_cut_bayesian_optimization_mh import plan_mh
+
+        options = {"max_attempts": 3, "top_start_points": 1, "parallel_candidates": 2}
+        run, manifest, choose, _ = self.batch_fixture(max_attempts=4, batch_size=2, parallel_candidates=1,
+                                                      seed=5, mh=options)
+        plan = manifest["settings"]
+        stop, first_mh_started = Event(), Event()
+        starts = []
+
+        class Geometry:
+            def from_unit(self, unit):
+                return {"candidate_id": f"mh-{tuple(unit)}", "unit": unit, "geometry_status": "ready"}
+
+            def duplicate(self, plane, prior):
+                return next((proposal for proposal in prior if plane["unit"] == proposal["plane"]["unit"]), None)
+
+        class GP:
+            def posterior(self, points):
+                values = np.asarray(points)[:, 0]
+                return -.1 - values ** 2, np.zeros(len(values))
+
+        class InterruptedBackend(MockBackend):
+            def evaluate(self, trial_dir, proposal):
+                number = proposal["trial_number"]
+                if number == 5:
+                    first_mh_started.set()
+                    if not stop.wait(timeout=5):
+                        raise AssertionError("MH evaluations did not overlap")
+                    raise KeyboardInterrupt
+                if number == 6 and not first_mh_started.wait(timeout=5):
+                    raise AssertionError("MH evaluations did not overlap")
+                result = super().evaluate(trial_dir, proposal)
+                if number == 4:
+                    result["row"]["observed_eligible"] = False
+                return result
+
+        def planner(observations, prior):
+            starts.append([row["trial_number"] for row in observations])
+            draft = plan_mh(Geometry(), plan, observations, prior, GP(), stop_event=stop)
+            self.assertEqual(draft, plan_mh(Geometry(), plan, observations, prior, GP(), stop_event=stop))
+            return draft
+
+        def pause(transition, proposal):
+            if transition == "committed" and proposal["trial_number"] == 6:
+                raise KeyboardInterrupt
+
+        with writer_lock(self.root):
+            with self.assertRaises(KeyboardInterrupt):
+                run_trials(run, manifest, InterruptedBackend(), None, batch_proposer=choose,
+                           mh_planner=planner, stop_event=stop, on_transition=pause)
+            paused = browse_run(run, strict_artifacts=True)
+            self.assertEqual(paused["checkpoint"]["pending_trials"], [5, 7])
+            self.assertEqual(paused["mh"]["start_trial_numbers"], [3])
+            self.assertEqual(paused["mh"]["completed"], 1)
+            digest = sha256(run / "mh_plan.json")
+            run_trials(run, manifest, self.backend, None, batch_proposer=choose, mh_planner=planner)
+            self.assertEqual(sha256(run / "mh_plan.json"), digest)
+            bundle_original_mesh(run)
+
+        self.assertEqual(starts, [[1, 2, 3]])
+        self.assertCountEqual(self.backend.launches, [5, 7])
+        final = browse_run(run, strict_artifacts=True)
+        self.assertEqual(final["checkpoint"]["reason"], "bo_mh_completed")
+        self.assertEqual(final["mh"]["best_trial_number"], 7)
+        self.assertEqual(final["checkpoint"]["sobol_cursor"], 4)
+        downloaded = self.directory / "download" / run.name
+        shutil.copytree(run, downloaded)
+        self.assertEqual(open_archive(downloaded)["mh"], final["mh"])
+
+    def test_grid_plan_written_before_start_is_recoverable_and_verified(self):
+        run, manifest, choose, _ = self.batch_fixture(max_attempts=2, batch_size=1,
+            local_grid={"max_attempts": 1, "parallel_candidates": 1})
+        from plane_cut_bayesian_optimization import _publish_batch
+
+        def planner(observations, prior):
+            return {"regions": [], "proposals": [{"proposal_source": "local_grid", "plane": {
+                "candidate_id": "grid-1", "unit": [.5, .5, .5], "geometry_status": "ready"}}]}
+
+        def interrupt(run_dir, trials, proposals):
+            if proposals[0]["stage"] == "grid":
+                raise PowerLoss
+            return _publish_batch(run_dir, trials, proposals)
+
+        with writer_lock(self.root):
+            with patch("plane_cut_bayesian_optimization._publish_batch", side_effect=interrupt):
+                with self.assertRaises(PowerLoss):
+                    run_trials(run, manifest, self.backend, None, batch_proposer=choose, grid_planner=planner)
+            self.assertEqual(browse_run(run)["grid"]["planned"], 1)
+            run_trials(run, manifest, self.backend, None, batch_proposer=choose, grid_planner=None)
+        self.assertEqual(browse_run(run)["grid"]["completed"], 1)
+        path = run / "grid_plan.json"
+        atomic_json(path, {**read_json(path), "regions": [{"region_id": 3}]}, replace=True)
+        with self.assertRaisesRegex(StateError, "grid plan disagrees"):
             browse_run(run)
 
     def test_all_failed_keeps_budget_and_history(self):

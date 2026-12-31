@@ -37,6 +37,28 @@ def trial(index, rms=None, *, verified=False, failed=False, pending=False):
 
 
 class HistoryDisplayTests(unittest.TestCase):
+    def test_recursive_mh_plots_use_committed_global_scores_and_actual_batch_numbers(self):
+        saved = {"manifest": {"settings": {"recursive": {}, "mh": {"max_attempts": 3}}},
+                 "trials": [trial(1, failed=True), trial(2, .3), trial(3, .2), trial(4, failed=True),
+                            trial(5, .1), trial(6, .15), trial(7, failed=True), trial(8, pending=True)]}
+        for entry, batch in zip(saved["trials"], (1, 2, 2, 3, 4, 5, 5, 5)):
+            entry["proposal"].update(batch_number=batch, stage="bo" if batch < 5 else "mh")
+            if entry["result"]:
+                entry["result"]["row"]["local_normalized_rms"] = .001
+        rows = display.trial_rows(saved)
+        batch = display._bo_batch_figure(rows, through_step=4)
+        self.assertEqual(list(batch.data[1].y), [None, .2, .2])
+        with patch.object(display, "_plotly_html", return_value="") as render:
+            display.plots_page(saved, through_step=8)
+        history, batch, scatter, mh = [call.args[0] for call in render.call_args_list]
+        self.assertEqual(history.layout.title.text, "Observedの最良値の推移")
+        self.assertEqual(list(batch.data[0].x), [2, 2, 4])
+        self.assertEqual(list(batch.data[0].y), [.3, .2, .1])
+        self.assertEqual(list(batch.data[1].y), [None, .2, .2, .1])
+        self.assertEqual(scatter.layout.coloraxis.cmax, .3)
+        self.assertEqual(mh.layout.coloraxis.cmin, .15)
+        self.assertEqual([x for trace in mh.data for x in trace.x], [120, 140])
+
     def test_batch_rows_distinguish_running_queued_and_out_of_order_results(self):
         saved = {"checkpoint": {"status": "running", "running_trials": [1]},
                  "manifest": {"settings": {"batch_size": 3, "parallel_candidates": 2}}, "run_dir": "/run",
@@ -248,6 +270,78 @@ class ComparisonDisplayTests(unittest.TestCase):
         settings["fixed_parameters"] = {"phi_deg": 45}
         constrained = display._resolved_comparison_conditions(saved)["domain"]
         self.assertEqual(constrained, {**legacy, "fixed_parameters": {"phi_deg": 45}})
+
+
+class TwoStageDisplayTests(unittest.TestCase):
+    def setUp(self):
+        region = {"region_id": 1, "budget": 4, "axis_counts": {"phi_deg": 2, "psi_deg": 1, "u": 2},
+                  "bounds": {"phi_deg": [350, 380], "psi_deg": [20, 40], "u": [.3, .7]}}
+        self.saved = {"checkpoint": {"status": "finished"}, "run_dir": Path("/download/bo_two_stage"),
+                      "manifest": {"training_policy": "observed_only", "settings": {"u_bounds": [.05, .95],
+                                   "local_grid": {"max_attempts": 4}, "max_attempts": 2}},
+                      "grid": {"regions": [region], "best_trial_number": 3, "status": "finished"},
+                      "trials": [trial(1, .20), trial(2, failed=True), trial(3, .05), trial(4, failed=True),
+                                 trial(5, pending=True), trial(6, .30)]}
+        for entry, phi, u in zip(self.saved["trials"][2:], (350, 355, 5, 10), (.4, .4, .4, .6)):
+            proposal = entry["proposal"]
+            proposal.update(stage="grid", region_id=1)
+            proposal["plane"]["canonical"].update(phi_deg=phi, u=u)
+
+    def test_grid_uses_actual_rms_and_separates_failed_and_unmeasured_points(self):
+        figure = display._grid_map(self.saved, region_id=1, u=.4, show_bo=True)
+        layers = {item.name: item for item in figure.data if item.type == "scatter"}
+        self.assertEqual(layers["グリッド実測RMS"].marker.color, (.05,))
+        self.assertEqual(layers["評価失敗・Observed非適格"].x, (355,))
+        self.assertEqual(layers["未確定・未評価"].x, (5,))
+        self.assertEqual(figure.layout.coloraxis.cmax, .30)
+        self.assertEqual([(shape.x0, shape.x1) for shape in figure.layout.shapes], [(350, 360), (0, 20)])
+        heatmap = next(layer for layer in figure.data if layer.type == "heatmap")
+        self.assertEqual(heatmap.z[0], [None, .05, None])
+        self.assertFalse(heatmap.connectgaps)
+        self.assertEqual(display._grid_slices(display.trial_rows(self.saved)), {.4: 3, .6: 1})
+
+    def test_last_bayesian_fit_is_available_even_with_grid_trials_in_the_ledger(self):
+        section = {"x_name": "phi_deg", "y_name": "psi_deg", "fixed_name": "u", "fixed_value": .5,
+                   "fixed_normalized": .5, "x_values": [0, 360], "y_values": [0, 90],
+                   "mean_rms": [[.1, .2], [.2, .3]], "std_rms": [[.02, .01], [.02, .03]]}
+        self.saved["grid"]["final_fit"] = {
+            "predictions": {"fit_through_trial": 2, "observation_count": 1, "model_ref": "grid_plan.json",
+                            "sections": [section]},
+            "model": {"training_observations": [{"trial_number": 1, "normalized_rms": .2,
+                                                  "unit": [.1, .3, .5], "imputed": False}]},
+        }
+        self.assertEqual(display.prediction_choices(self.saved, through_step=1), [])
+        figure, note = display._prediction_figure(self.saved, 6, None, ("phi_deg", "psi_deg"), .5)
+        self.assertIn("グリッド範囲選定時", figure.layout.title.text)
+        self.assertIn("有効な実測RMSのみ", note)
+        points = next(layer for layer in figure.data if layer.type == "scatter")
+        self.assertEqual(len(points.x), 1)
+
+    def test_archive_grid_and_winning_trial_use_existing_saved_viewer(self):
+        archives = ModuleType("plane_cut_bayesian_optimization_archive")
+        archives.open_archive = Mock(return_value=self.saved)
+        with patch.dict(sys.modules, {archives.__name__: archives}), patch.object(
+            display, "isolated_archive_display", return_value={}
+        ) as render:
+            controls = display.archive_notebook_controls(str(self.saved["run_dir"]))
+            self.addCleanup(controls.close)
+            controls.children[2].click()
+
+            def widgets(root):
+                yield root
+                for child in getattr(root, "children", ()):
+                    yield from widgets(child)
+
+            controls_by_description = {widget.description: widget for widget in widgets(controls)
+                                       if getattr(widget, "description", None)}
+            controls_by_description["エリア"].value = 1
+            controls_by_description["グリッド u"].value = .6
+            controls_by_description["グリッド断面を表示"].click()
+            self.assertEqual(render.call_args.args[1], "grid")
+            self.assertEqual(render.call_args.kwargs["u"], .6)
+            controls_by_description["最良平面の3Dを表示"].click()
+            self.assertEqual(render.call_args.args[1], "candidate")
+            self.assertEqual(render.call_args.kwargs["trial_number"], 3)
 
 
 class NotebookControlTests(unittest.TestCase):

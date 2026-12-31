@@ -656,6 +656,12 @@ class CampaignBackend:
             if manifest["scheduling"] != "finished" or state["scheduling"] != "finished":
                 raise StateError(f"Expected finished design campaign: {campaign}")
 
+        if config.get("batch_config", {}).get("fail_fast"):
+            missing = sorted(set(state["expected_part_ids"]) - state["selected_parts"].keys())
+            if missing:
+                return _outcome(trial, campaign, state, parts, artifacts, history, geometry_status,
+                                [f"Missing eligible design result for part {part_id}" for part_id in missing])
+
         reports = {Path(r["report"]) for _, r, _ in history["compare"] if r and r.get("campaign") == str(campaign)
                    and (_child(trial, Path(r["report"]) / "COMMITTED")).is_file()}
         if len(reports) > 1:

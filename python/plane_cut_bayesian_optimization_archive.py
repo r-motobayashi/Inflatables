@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from plane_cut_bayesian_optimization import RUN_ID, SCHEMA, _batch_size, _check_checkpoint, _read_trials, _run_manifest, _run_path
+from plane_cut_bayesian_optimization import RUN_ID, SCHEMA, _result_snapshot, _run_manifest, _run_path
 from plane_cut_bayesian_optimization_state import StateError, ensure_inside, publish_directory, read_json, sha256
 
 
@@ -88,16 +88,8 @@ def open_archive(run_dir, *, original_mesh=None):
     elif local_mesh.exists():
         _check_mesh(local_mesh, info["mesh_sha256"])
 
-    checkpoint_path = ensure_inside(run, run / "checkpoint.json")
-    plan = manifest["settings"]
-    batch_size = _batch_size(plan)
-    for _ in range(3):
-        saved = read_json(checkpoint_path)
-        trials = _read_trials(run, plan["max_attempts"], strict_artifacts=False, batch_size=batch_size)
-        if saved == read_json(checkpoint_path):
-            checkpoint = {**saved, **_check_checkpoint(run, saved, trials, batch_size=batch_size)}
-            info["original_mesh"] = str(local_mesh)
-            return {"run_dir": run, "recorded_run_dir": recorded, "manifest": manifest,
-                    "checkpoint": checkpoint,
-                    "trials": _rebase(trials, recorded, run, source_mesh, local_mesh)}
-    raise StateError("Checkpoint changed while opening the BO archive. Refresh the results.")
+    saved = _result_snapshot(run, manifest, strict_artifacts=False)
+    info["original_mesh"] = str(local_mesh)
+    return {**saved, "recorded_run_dir": recorded,
+            **{key: _rebase(saved[key], recorded, run, source_mesh, local_mesh)
+               for key in ("trials", "grid", "mh") if key in saved}}

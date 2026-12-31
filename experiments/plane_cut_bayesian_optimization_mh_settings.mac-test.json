@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "original_mesh": "../examples/asymmetric_gourd.msh",
+  "campaign_template": "../python/Demos/cut_configuration_config.example.json",
+  "runtime_python": "./plane_cut_bo_env/bin/python",
+  "evaluation_python": "../.venv/bin/python",
+  "cutter_executable": "../mesh_plane_cut/build/mesh_plane_cut",
+  "output_root": "./plane_cut_bo",
+  "initial_sobol_attempts": 4,
+  "max_attempts": 24,
+  "min_valid_observations": 3,
+  "batch_size": 2,
+  "parallel_candidates": 2,
+  "u_bounds": [
+    0.05,
+    0.95
+  ],
+  "fixed_parameters": {},
+  "seed": 20261025,
+  "evaluation_seed": 20261025,
+  "target_part_count": 2,
+  "threads": 1,
+  "num_restarts": 10,
+  "raw_samples": 128,
+  "max_sobol_fallback": 32,
+  "prediction_resolution": 25,
+  "prediction_slices": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "campaign_overrides": {
+    "cutter": {
+      "repair_boundary": true,
+      "repair_method": "qem-flip"
+    }
+  },
+  "evaluation_overrides": {
+    "sample_count": 10000
+  },
+  "mh": {
+    "top_start_points": 2,
+    "max_attempts": 2,
+    "parallel_candidates": 2
+  }
+}

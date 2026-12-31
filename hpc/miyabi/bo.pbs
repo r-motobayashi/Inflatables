@@ -19,7 +19,8 @@ export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 GIT_OPTIO
 ulimit -c 0
 
 if [[ -n ${MIYABI_BO_RUN:-} ]]; then
-    if [[ -n ${MIYABI_BO_SETTINGS:-}${MIYABI_BO_SETTINGS_SHA256:-}${MIYABI_BO_PYTHON:-}${MIYABI_BO_EVALUATION_PYTHON:-}${MIYABI_BO_CUTTER:-}${MIYABI_BO_OUTPUT_ROOT:-} ]]; then
+    if [[ -n ${MIYABI_BO_SETTINGS:-}${MIYABI_BO_SETTINGS_SHA256:-}${MIYABI_BO_PYTHON:-}${MIYABI_BO_EVALUATION_PYTHON:-} ||
+          -n ${MIYABI_BO_CUTTER:-}${MIYABI_BO_OUTPUT_ROOT:-}${MIYABI_BO_GRID_PARALLEL_CANDIDATES:-}${MIYABI_BO_MH_PARALLEL_CANDIDATES:-} ]]; then
         printf 'Resume uses the frozen settings. Pass only MIYABI_BO_RUN for the input.\n' >&2
         exit 2
     fi
@@ -31,6 +32,12 @@ else
     if [[ -n ${MIYABI_BO_EVALUATION_PYTHON:-} ]]; then input+=(--evaluation-python "$MIYABI_BO_EVALUATION_PYTHON"); fi
     if [[ -n ${MIYABI_BO_CUTTER:-} ]]; then input+=(--cutter "$MIYABI_BO_CUTTER"); fi
     if [[ -n ${MIYABI_BO_OUTPUT_ROOT:-} ]]; then input+=(--output-root "$MIYABI_BO_OUTPUT_ROOT"); fi
+    if [[ -n ${MIYABI_BO_GRID_PARALLEL_CANDIDATES:-} ]]; then
+        input+=(--grid-parallel-candidates "$MIYABI_BO_GRID_PARALLEL_CANDIDATES")
+    fi
+    if [[ -n ${MIYABI_BO_MH_PARALLEL_CANDIDATES:-} ]]; then
+        input+=(--mh-parallel-candidates "$MIYABI_BO_MH_PARALLEL_CANDIDATES")
+    fi
 fi
 if [[ ${MIYABI_BO_CHECK_ONLY:-0} == 1 ]]; then input+=(--check-only); fi
 

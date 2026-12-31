@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "original_mesh": "../examples/asymmetric_gourd.msh",
+  "campaign_template": "../python/Demos/cut_configuration_config.example.json",
+  "runtime_python": "./plane_cut_bo_env/bin/python",
+  "evaluation_python": "../.venv/bin/python",
+  "cutter_executable": "../mesh_plane_cut/build/mesh_plane_cut",
+  "output_root": "./plane_cut_bo",
+  "initial_sobol_attempts": 30,
+  "max_attempts": 180,
+  "min_valid_observations": 10,
+  "batch_size": 30,
+  "parallel_candidates": 30,
+  "u_bounds": [
+    0.05,
+    0.95
+  ],
+  "fixed_parameters": {},
+  "seed": 20261025,
+  "evaluation_seed": 20261025,
+  "target_part_count": 2,
+  "threads": 1,
+  "num_restarts": 10,
+  "raw_samples": 128,
+  "max_sobol_fallback": 32,
+  "prediction_resolution": 25,
+  "prediction_slices": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "campaign_overrides": {
+  "cutter": {
+    "repair_boundary": true,
+    "repair_method": "qem-flip"
+  },
+  "execution": {
+    "candidate_timeout_seconds": 18000
+  },
+  "batch_overrides": {
+    "coordinates": {
+      "object_scale": 200.0
+    },
+    "pipeline": {
+      "stripe_frequency": 0.15,
+      "design_max_iterations": 1000,
+      "design_passes": 2
+    },
+    "fabrication": {
+      "scale_factor": 1.15
+    }
+  }
+},
+  "evaluation_overrides": {
+    "sample_count": 10000
+  },
+  "mh": {
+    "top_start_points": 3,
+    "max_attempts": 90,
+    "parallel_candidates": 90
+  }
+}

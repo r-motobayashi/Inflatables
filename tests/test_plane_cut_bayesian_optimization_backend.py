@@ -168,6 +168,25 @@ class CampaignContract(unittest.TestCase):
         with self.assertRaisesRegex(StateError, "changed"):
             backend._comparison_row(self.trial, self.campaign, report, self.request)
 
+    def test_missing_required_part_skips_comparison_in_fail_fast_mode(self):
+        evaluator = backend.CampaignBackend({"campaign_config": {"python_executable": sys.executable},
+                                             "target_part_count": 2}, self.trial / "runtime")
+        evaluator.inspection = self.request["inspection"]
+        config = {**self.config, "batch_config": {"fail_fast": True}}
+        state = {**self.state, "selected_parts": {}, "scheduling": "finished",
+                 "execution": {"status": "returned"}, "failures": {"positive": {}}}
+        frozen = {**self.manifest, "scheduling": "finished"}
+        proposal = {"run_id": "fixture", "trial_number": 1,
+                    "plane": {"explicit": self.explicit, "candidate": self.candidate}}
+        with (patch.object(evaluator, "_history", return_value={"prepare": [], "design": [], "compare": []}),
+              patch.object(backend, "_recover_campaign", return_value=self.campaign),
+              patch.object(backend, "_campaign_state", return_value=(config, frozen, state, self.parts, [])),
+              patch.object(evaluator, "_new_stage") as stage):
+            result = evaluator.evaluate(self.trial, proposal)
+        stage.assert_not_called()
+        self.assertIsNone(result["row"])
+        self.assertEqual(result["evaluation_status"], "inverse_design_failure")
+
     def test_detached_descendant_refuses_resume(self):
         atomic_json(self.directory / "worker.lock", {})
         atomic_json(self.directory / "request.json", self.request)

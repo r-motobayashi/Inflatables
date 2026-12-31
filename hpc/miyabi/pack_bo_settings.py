@@ -11,6 +11,7 @@ ALREADY_PACKED = {
     "examples/asymmetric_gourd.msh", "examples/paraboloid.hh",
     "experiments/plane_cut_grid_settings.example.json",
     "experiments/plane_cut_bayesian_optimization_settings.example.json",
+    "experiments/plane_cut_bayesian_optimization_mh_settings.example.json",
     "python/Demos/inverse_design_batch_config.example.json",
     "python/Demos/cut_configuration_config.example.json",
 }

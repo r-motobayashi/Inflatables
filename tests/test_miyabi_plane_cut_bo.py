@@ -49,6 +49,25 @@ class MiyabiBO(unittest.TestCase):
         self.assertEqual(result["fixed_parameters"], {"phi_deg": 150})
         self.assertEqual(self.settings.read_bytes(), self.body)
 
+    def test_grid_worker_override_is_frozen_without_changing_source_bytes(self):
+        overrides = {miyabi.GRID_PARALLEL_SETTING: 8}
+        with self.assertRaisesRegex(StateError, "requires a local_grid settings object"):
+            miyabi._prepare_settings(self.settings, hashlib.sha256(self.body).hexdigest(), overrides, self.job)
+        self.assertEqual(list(self.job.iterdir()), [])
+
+        source_grid = {"max_attempts": 36, "alpha": 0.2, "parallel_candidates": 4}
+        body = json.dumps({**self.raw, "local_grid": source_grid}).encode()
+        self.settings.write_bytes(body)
+        source_hash = hashlib.sha256(body).hexdigest()
+        settings = miyabi._prepare_settings(self.settings, source_hash, overrides, self.job)
+        self.assertEqual(self.settings.read_bytes(), body)
+        effective = json.loads(settings.read_bytes())
+        self.assertEqual(effective["local_grid"], {**source_grid, "parallel_candidates": 8})
+        receipt = json.loads((self.job / "settings_receipt.json").read_bytes())
+        self.assertEqual(receipt["source_settings_sha256"], source_hash)
+        self.assertEqual(receipt["effective_settings_sha256"], hashlib.sha256(settings.read_bytes()).hexdigest())
+        self.assertEqual(receipt["overrides"], overrides)
+
     def test_pack_selected_dependencies_using_each_file_base(self):
         (self.root / "mesh.msh").touch()
         demo = self.root / "demo"
@@ -63,9 +82,24 @@ class MiyabiBO(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "repository-relative batch_template"):
                 packing.packing_paths(self.settings)
 
+    def test_mh_override_checks_allocation_and_preserves_source_settings(self):
+        body = json.dumps({**self.raw, "fixed_parameters": {},
+                           "mh": {"max_attempts": 12, "parallel_candidates": 2}}).encode()
+        self.settings.write_bytes(body)
+        prepared = miyabi._prepare_settings(self.settings, hashlib.sha256(body).hexdigest(),
+                                             {miyabi.MH_PARALLEL_SETTING: 4}, self.job)
+        self.assertEqual(self.settings.read_bytes(), body)
+        mh = json.loads(prepared.read_bytes())["mh"]
+        self.assertEqual(mh, {"max_attempts": 12, "parallel_candidates": 4})
+        with (patch.dict(miyabi.os.environ, {"PBS_NCPUS": "6"}, clear=True),
+              patch.object(miyabi.os, "sched_getaffinity", create=True, return_value=set(range(112)))):
+            with self.assertRaisesRegex(StateError, "MH needs 4 candidate workers"):
+                miyabi._check_allocation({"threads": 2, "mh": mh}, 1800)
+
     def test_check_only_has_no_controller_or_output_root(self):
         args = SimpleNamespace(run=None, settings=self.settings, settings_sha256=hashlib.sha256(self.body).hexdigest(),
                                bo_python=None, evaluation_python=None, cutter=None, output_root=None,
+                               grid_parallel_candidates=None, mh_parallel_candidates=None,
                                check_only=True, walltime_seconds=1800, stop_reserve_seconds=300)
         output = self.root / "experiments/result"
         with (patch.object(miyabi, "preview", return_value={"settings": {"output_root": str(output)}, "dependency_errors": []}),
@@ -86,6 +120,12 @@ class MiyabiBO(unittest.TestCase):
             miyabi._check_allocation({"threads": 4}, 1800)
             miyabi._check_allocation({"threads": 2, "batch_size": 4, "parallel_candidates": 4,
                                       "max_attempts": 2}, 1800)
+            miyabi._check_allocation({"threads": 2, "batch_size": 4, "parallel_candidates": 2,
+                                      "max_attempts": 12, "local_grid": {
+                                          "parallel_candidates": 9, "max_attempts": 2}}, 1800)
+            with self.assertRaisesRegex(StateError, "Local grid needs 3 candidate workers.*2 threads"):
+                miyabi._check_allocation({"threads": 2, "batch_size": 2, "parallel_candidates": 2,
+                                          "local_grid": {"parallel_candidates": 3, "max_attempts": 36}}, 1800)
             with self.assertRaisesRegex(StateError, "3 candidate workers.*2 threads"):
                 miyabi._check_allocation({"threads": 2, "batch_size": 4, "parallel_candidates": 3,
                                           "max_attempts": 12}, 1800)

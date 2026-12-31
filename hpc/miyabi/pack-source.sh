@@ -16,7 +16,9 @@ if [[ $# == 3 ]]; then
     while IFS= read -r -d '' path; do
         extra+=("$path")
     done < "$listing"
-    extra+=(python/Demos/PlaneCutBayesianOptimizationReadOnly.ipynb)
+    extra+=(python/Demos/PlaneCutBayesianOptimization.ipynb
+            python/Demos/PlaneCutBayesianOptimizationReadOnly.ipynb
+            python/Demos/PlaneCutBOGridSearchReadOnly.ipynb)
 fi
 set -o noclobber
 
@@ -41,6 +43,9 @@ fi
         experiments/plane_cut_grid_settings.example.json \
         experiments/plane_cut_grid_u_settings.example.json \
         experiments/plane_cut_bayesian_optimization_settings.example.json \
+        experiments/plane_cut_bayesian_optimization_mh_settings.example.json \
+        python/Demos/PlaneCutBayesianOptimizationMH.ipynb \
+        python/Demos/PlaneCutBayesianOptimizationMHReadOnly.ipynb \
         python/Demos/inverse_design_batch_config.example.json \
         python/Demos/cut_configuration_config.example.json ${extra[@]+"${extra[@]}"}
 ) > "$output"

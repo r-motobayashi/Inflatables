@@ -1,4 +1,4 @@
-"""Notebook and PBS entry points for sequential and batched plane-cut BO."""
+"""Notebook and PBS entry points for plane-cut BO and second-stage evaluation."""
 
 from __future__ import annotations
 
@@ -28,7 +28,8 @@ from plane_cut_bayesian_optimization_state import (
 
 SOURCE_DIR = Path(__file__).resolve().parent
 SCHEMA = 1
-TRAINING_POLICY = "worst_observed_rms"
+TRAINING_POLICY = "observed_only"
+LEGACY_TRAINING_POLICY = "worst_observed_rms"
 RUN_ID = re.compile(r"bo_[0-9a-f]{32}\Z")
 COUNT_FIELDS = ("cutter_launches", "heavy_launches", "part_launches", "reuse_count", "launch_unknown")
 DEFAULTS = {
@@ -38,11 +39,16 @@ DEFAULTS = {
     "target_part_count": 2, "num_restarts": 10, "raw_samples": 128,
     "max_sobol_fallback": 32, "prediction_resolution": 25,
     "prediction_slices": [0.25, 0.5, 0.75], "threads": 1,
-    "batch_size": 1, "parallel_candidates": 1,
+    "batch_size": 1, "parallel_candidates": 1, "local_grid": None, "mh": None,
     "original_mesh": None, "campaign_template": None, "runtime_python": None,
     "evaluation_python": None, "cutter_executable": None, "output_root": None,
     "campaign_overrides": {}, "evaluation_overrides": {},
 }
+GRID_DEFAULTS = {"alpha": .20, "angle_radius_degrees": 15., "u_radius": .05, "max_attempts": 36,
+                 "parallel_candidates": 1, "max_centers": 3, "min_points_per_region": 2,
+                 "prediction_resolution": 11}
+MH_DEFAULTS = {"top_start_points": 4, "max_attempts": 216, "parallel_candidates": 1}
+REFINEMENT_SETTINGS = {"grid": "local_grid", "mh": "mh"}
 
 
 def _merge(target, changes):
@@ -87,6 +93,48 @@ def _batch_size(plan):
     return min(plan.get("batch_size", 1), plan["max_attempts"])
 
 
+def _ledger_limits(plan):
+    stage = _refinement_stage(plan)
+    if stage is None:
+        return plan["max_attempts"], _batch_size(plan)
+    # The entire second phase is planned before evaluation and shares one durable batch.
+    budget = plan[REFINEMENT_SETTINGS[stage]]["max_attempts"]
+    return plan["max_attempts"] + budget, max(2, _batch_size(plan), budget)
+
+
+def _refinement_stage(plan):
+    return next((stage for stage, key in REFINEMENT_SETTINGS.items() if plan.get(key) is not None), None)
+
+
+def _resolve_local_grid(value, fixed):
+    if value is None:
+        return None
+    if not isinstance(value, dict) or set(value) - set(GRID_DEFAULTS):
+        raise ValueError("local_grid must contain recognized grid settings")
+    if fixed:
+        raise ValueError("local_grid requires all three plane parameters to be free")
+    grid = {**GRID_DEFAULTS, **value}
+    for name in ("max_attempts", "parallel_candidates", "max_centers", "min_points_per_region"):
+        _integer(grid, name, 1)
+    _integer(grid, "prediction_resolution", 2, 64)
+    for name, lo, hi in (("alpha", 0, 1), ("angle_radius_degrees", 0, 90), ("u_radius", 0, 1)):
+        number = grid[name]
+        if not _finite(number) or not lo <= number <= hi or (name != "alpha" and number == 0):
+            raise ValueError(f"Invalid local_grid.{name}: {number!r}")
+    return grid
+
+
+def _resolve_mh(value, fixed):
+    if not isinstance(value, dict) or set(value) - set(MH_DEFAULTS):
+        raise ValueError("mh must contain recognized Metropolis–Hastings settings")
+    if fixed:
+        raise ValueError("mh requires all three plane parameters to be free")
+    mh = {**MH_DEFAULTS, **value}
+    for name in MH_DEFAULTS:
+        _integer(mh, name, 1)
+    return mh
+
+
 def _file(value, base, *, executable=False, preserve_link=False, allow_missing=False):
     if not isinstance(value, str) or not value:
         raise ValueError(f"Expected an explicit file path, got {value!r}")
@@ -119,6 +167,13 @@ def load_settings(settings_path, *, allow_missing_runtime=False):
             or not 0 < bounds[0] < bounds[1] < 1):
         raise ValueError("u_bounds must have 0 < lo < hi < 1")
     plan["fixed_parameters"] = _resolve_fixed_parameters(plan["fixed_parameters"], bounds)
+    plan["local_grid"] = _resolve_local_grid(plan["local_grid"], plan["fixed_parameters"])
+    if plan["mh"] is None:
+        del plan["mh"]
+    else:
+        if plan["local_grid"] is not None:
+            raise ValueError("Select one second stage: local_grid or mh")
+        plan["mh"] = _resolve_mh(plan["mh"], plan["fixed_parameters"])
     if _all_parameters_fixed(plan):
         _integer(plan, "max_attempts", 1)
         plan.update(max_attempts=1, initial_sobol_attempts=0, min_valid_observations=None)
@@ -189,6 +244,7 @@ def load_settings(settings_path, *, allow_missing_runtime=False):
         "fabrication": {"enabled": True},
         "evaluation": {**evaluation, "evaluate_input_target": True},
     })
+    campaign["batch_overrides"]["fail_fast"] = True
     plan.update(output_root=str(root), campaign_config=campaign, settings_path=str(settings_path))
     return plan
 
@@ -240,13 +296,17 @@ def runtime_metadata(python):
     return json.loads(completed.stdout)
 
 
-def _dependency_errors(metadata, *, require_gp=True):
+def _dependency_errors(metadata, *, require_gp=True, require_grid=False, require_mh=False):
     errors = []
     if metadata["python"] < [3, 10]:
         errors.append("Python >= 3.10")
     for package in (("botorch", "torch", "gpytorch", "numpy") if require_gp else ("numpy",)):
         if package not in metadata["packages"]:
             errors.append(package)
+    if require_grid and "scipy" not in metadata["packages"]:
+        errors.append("scipy")
+    if require_mh and "emcee" not in metadata["packages"]:
+        errors.append("emcee")
     return errors
 
 
@@ -256,7 +316,12 @@ def _file_fingerprints(plan):
         "batch_template": plan["campaign_config"]["batch_template"], "runtime_python": plan["runtime_python"],
         "evaluation_python": plan["evaluation_python"], "cutter": plan["cutter_executable"],
     }
-    for suffix in ("", "_state", "_backend", "_proposals"):
+    sources = ("", "_state", "_backend", "_proposals")
+    if plan.get("local_grid") is not None:
+        sources += ("_grid",)
+    if plan.get("mh") is not None:
+        sources += ("_mh",)
+    for suffix in sources:
         source = SOURCE_DIR / f"plane_cut_bayesian_optimization{suffix}.py"
         paths[f"source{suffix}"] = str(source)
     return {name: {"path": path, "real_path": str(Path(path).resolve()),
@@ -282,7 +347,8 @@ def preview(settings_path):
     )
     if resolved.returncode:
         raise StateError(f"Campaign preview failed: {resolved.stderr.strip()}")
-    errors = (_dependency_errors(metadata, require_gp=not _all_parameters_fixed(plan))
+    errors = (_dependency_errors(metadata, require_gp=not _all_parameters_fixed(plan),
+                                 require_grid=plan["local_grid"] is not None, require_mh=plan.get("mh") is not None)
               if metadata else ["BO Python path does not exist"])
     return {"settings": plan, "runtime": metadata, "dependency_errors": errors,
             "files": _file_fingerprints(plan), "resolved": json.loads(resolved.stdout)}
@@ -318,7 +384,8 @@ def launch_run(settings_path, *, run_dir=None):
     if not Path(plan["runtime_python"]).is_file():
         raise StateError(f"BO Python is unavailable: {plan['runtime_python']}. Select a separate BO Python.")
     metadata = runtime_metadata(plan["runtime_python"])
-    if missing := _dependency_errors(metadata, require_gp=not _all_parameters_fixed(plan)):
+    if missing := _dependency_errors(metadata, require_gp=not _all_parameters_fixed(plan),
+                                     require_grid=plan["local_grid"] is not None, require_mh=plan.get("mh") is not None):
         raise StateError("BO runtime requirements missing: " + ", ".join(missing) +
                          ". Select a BO Python with the required packages.")
     files = _file_fingerprints(plan)
@@ -485,9 +552,11 @@ def _scores(trials, *, use_raw=False):
     return observations
 
 
-def training_observations(trials, *, use_raw=False):
+def training_observations(trials, *, use_raw=False, impute_failures=True):
     """Derive GP targets from the committed ledger at the current trial prefix."""
     observed = _scores(trials, use_raw=use_raw)
+    if not impute_failures:
+        return [{**row, "imputed": False} for row in observed]
     if not observed:
         return []
     worst_rms = max(row["normalized_rms"] for row in observed)
@@ -513,6 +582,13 @@ def training_observations(trials, *, use_raw=False):
         if candidate is not None:
             candidates.add(candidate)
     return sorted(training, key=lambda row: row["trial_number"])
+
+
+def _training_rows(manifest, trials):
+    plan = manifest["settings"]
+    legacy = manifest.get("training_policy", LEGACY_TRAINING_POLICY) == LEGACY_TRAINING_POLICY
+    return training_observations(trials, use_raw=bool(plan.get("fixed_parameters")),
+                                 impute_failures=legacy and _refinement_stage(plan) is None)
 
 
 def _ledger_summary(trials):
@@ -545,6 +621,12 @@ def _batch_summary(trials):
 
 def _checkpoint(run, trials, status, reason=None, *, batched=False, running=()):
     summary = {**_batch_summary(trials), "running_trials": sorted(running)} if batched else _ledger_summary(trials)
+    if batched:
+        for stage in REFINEMENT_SETTINGS:
+            path = _refinement_plan_path(run, stage)
+            if path.is_file():
+                summary.update(stage=stage, **{f"{stage}_plan_sha256": sha256(path)})
+                break
     data = {"schema_version": SCHEMA, "run_id": run.name, "status": status, "reason": reason,
             "updated_at": utc_now(), **summary}
     atomic_json(run / "checkpoint.json", data, replace=True)
@@ -604,23 +686,80 @@ def browse_run(run_dir, *, strict_artifacts=False):
     """Verify a snapshot of committed JSON and references using only the standard library."""
     run = _run_path(run_dir)
     manifest = _run_manifest(run)
+    return _result_snapshot(run, manifest, strict_artifacts=strict_artifacts)
+
+
+def _refinement_plan_path(run, stage):
+    return ensure_inside(run, run / f"{stage}_plan.json")
+
+
+def _read_refinement_plan(run, stage, limit):
+    path = _refinement_plan_path(run, stage)
+    if not path.exists():
+        return None
+    data = read_json(path)
+    if (not isinstance(data, dict) or data.get("run_id") != run.name or data.get("schema_version") != SCHEMA
+            or not isinstance(data.get("proposals"), list) or len(data["proposals"]) > limit
+            or not isinstance(data.get("regions" if stage == "grid" else "start_trial_numbers"), list)):
+        raise StateError(f"Invalid {stage} plan: {path}")
+    return data, sha256(path)
+
+
+def _best_trial(trials):
+    best = min(_scores(trials), key=lambda row: (row["normalized_rms"], row["trial_number"]), default=None)
+    return best["trial_number"] if best is not None else None
+
+
+def _refinement_snapshot(run, plan, checkpoint, trials, draft, stage):
+    split = plan["max_attempts"]
+    bo, local = trials[:split], trials[split:]
+    digest_key = f"{stage}_plan_sha256"
+    if (any(t["proposal"].get("stage") != stage for t in local)
+            or any(t["proposal"].get("stage", "bo") != "bo" for t in bo)):
+        raise StateError(f"Invalid BO or {stage} trial sequence: {run}")
+    if draft is None:
+        if local or checkpoint.get(digest_key) or checkpoint["status"] == "finished":
+            raise StateError(f"Missing {stage} plan: {run}")
+        checkpoint["stage"] = "bo"
+        return None
+    data, digest = draft
+    if (checkpoint.get(digest_key, digest) != digest or len(bo) != plan["max_attempts"]
+            or any(t["result"] is None for t in bo)
+            or (local and [t["proposal"] for t in local] != data["proposals"])
+            or (checkpoint["status"] == "finished" and
+                (len(local) != len(data["proposals"]) or any(t["result"] is None for t in local)))):
+        raise StateError(f"{stage} plan disagrees with its checkpoint or proposals: {run}")
+    checkpoint["stage"] = stage
+    return {**{key: value for key, value in data.items() if key != "proposals"},
+            "status": data.get("reason") or checkpoint["status"],
+            "planned": len(data["proposals"]), "completed": sum(t["result"] is not None for t in local),
+            "best_trial_number": _best_trial(trials), "bo_best_trial_number": _best_trial(bo),
+            f"{stage}_best_trial_number": _best_trial(local)}
+
+
+def _result_snapshot(run, manifest, *, strict_artifacts):
     plan = manifest["settings"]
-    batch_size = _batch_size(plan)
+    budget, batch_size = _ledger_limits(plan)
+    stage = _refinement_stage(plan)
     checkpoint_path = ensure_inside(run, run / "checkpoint.json")
     # A writer can publish a new checkpoint between the reads. Retry that snapshot.
     for _ in range(3):
         saved = read_json(checkpoint_path)
-        trials = _read_trials(run, plan["max_attempts"], strict_artifacts=strict_artifacts, batch_size=batch_size)
+        trials = _read_trials(run, budget, strict_artifacts=strict_artifacts, batch_size=batch_size)
+        draft = _read_refinement_plan(run, stage, plan[REFINEMENT_SETTINGS[stage]]["max_attempts"]) if stage else None
         if saved == read_json(checkpoint_path):
             checkpoint = {**saved, **_check_checkpoint(run, saved, trials, batch_size=batch_size)}
-            return {"run_dir": run, "manifest": manifest, "checkpoint": checkpoint, "trials": trials}
+            result = {"run_dir": run, "manifest": manifest, "checkpoint": checkpoint, "trials": trials, "grid": None}
+            if stage:
+                result[stage] = _refinement_snapshot(run, plan, checkpoint, trials, draft, stage)
+            return result
     raise StateError("Checkpoint changed during Browse. Refresh the results.")
 
 
 def _new_ledger(run, manifest):
     attempts = ensure_inside(run, run / "attempts")
     attempts.mkdir()
-    batched = _batch_size(manifest["settings"]) > 1
+    batched = _ledger_limits(manifest["settings"])[1] > 1
     if batched:
         ensure_inside(run, run / "batches").mkdir()
     _checkpoint(run, [], "ready", batched=batched)
@@ -730,7 +869,6 @@ def _stamp_proposal(run, proposal, number, seconds):
 
 def _run_sequential(run, manifest, backend, proposer, trials, transition):
     plan = manifest["settings"]
-    use_raw = bool(plan.get("fixed_parameters"))
     while len(trials) < plan["max_attempts"] or (trials and trials[-1]["result"] is None):
         resumed = bool(trials and trials[-1]["result"] is None)
         if resumed:
@@ -739,7 +877,7 @@ def _run_sequential(run, manifest, backend, proposer, trials, transition):
             step = len(trials) + 1
             cursor = trials[-1]["proposal"]["sobol_cursor_after"] if trials else 0
             begin = time.monotonic()
-            proposal = proposer([trial["proposal"] for trial in trials], training_observations(trials, use_raw=use_raw),
+            proposal = proposer([trial["proposal"] for trial in trials], _training_rows(manifest, trials),
                                 trial_number=step, sobol_cursor=cursor)
             _stamp_proposal(run, proposal, step, time.monotonic() - begin)
             _write_proposal(run, proposal)
@@ -756,42 +894,57 @@ def _run_sequential(run, manifest, backend, proposer, trials, transition):
         _checkpoint(run, trials, "running")
 
 
-def _propose_batch(run, plan, trials, proposer):
+def _stamp_batch(run, trials, proposals, elapsed, stage):
     step = len(trials) + 1
     batch = trials[-1]["proposal"]["batch_number"] + 1 if trials else 1
     cursor = trials[-1]["proposal"]["sobol_cursor_after"] if trials else 0
-    size = min(_batch_size(plan), plan["max_attempts"] - len(trials))
-    sobol_remaining = plan.get("initial_sobol_attempts", 0) - len(trials)
-    if sobol_remaining > 0:
-        size = min(size, sobol_remaining)
-    begin = time.monotonic()
-    proposals = proposer([t["proposal"] for t in trials],
-                         training_observations(trials, use_raw=bool(plan.get("fixed_parameters"))),
-                         trial_number=step, sobol_cursor=cursor, batch_size=size)
-    elapsed = time.monotonic() - begin
-    if len(proposals) != size:
-        raise StateError(f"Expected {size} proposals for batch {batch}")
+    size = len(proposals)
     for position, proposal in enumerate(proposals, 1):
+        if stage in REFINEMENT_SETTINGS:
+            proposal.update(sobol_cursor_before=cursor, sobol_cursor_after=cursor)
         if (proposal.get("sobol_cursor_before") != cursor or type(proposal.get("sobol_cursor_after")) is not int
                 or proposal["sobol_cursor_after"] < cursor):
             raise StateError(f"Invalid Sobol cursor in proposed batch {batch}")
         cursor = proposal["sobol_cursor_after"]
         _stamp_proposal(run, proposal, step + position - 1, elapsed if position == 1 else None)
-        proposal.update(batch_number=batch, batch_position=position, batch_size=size)
+        proposal.update(batch_number=batch, batch_position=position, batch_size=size, stage=stage)
+
+
+def _publish_batch(run, trials, proposals):
+    batch = proposals[0]["batch_number"]
     path = _batch_path(run, batch)
     atomic_json(path, {"schema_version": SCHEMA, "run_id": run.name, "proposals": proposals})
     digest = sha256(path)
     trials.extend({"proposal": proposal, "result": None, "commit_sha256": None, "batch_sha256": digest}
                   for proposal in proposals)
     _checkpoint(run, trials, "running", batched=True)
-    return list(range(step, step + size))
+    return [proposal["trial_number"] for proposal in proposals]
+
+
+def _propose_batch(run, manifest, trials, proposer):
+    plan = manifest["settings"]
+    step = len(trials) + 1
+    cursor = trials[-1]["proposal"]["sobol_cursor_after"] if trials else 0
+    size = min(_batch_size(plan), plan["max_attempts"] - len(trials))
+    sobol_remaining = plan.get("initial_sobol_attempts", 0) - len(trials)
+    if sobol_remaining > 0:
+        size = min(size, sobol_remaining)
+    begin = time.monotonic()
+    proposals = proposer([t["proposal"] for t in trials], _training_rows(manifest, trials),
+                         trial_number=step, sobol_cursor=cursor, batch_size=size)
+    if len(proposals) != size:
+        raise StateError(f"Expected {size} proposals starting at trial {step}")
+    _stamp_batch(run, trials, proposals, time.monotonic() - begin, "bo")
+    return _publish_batch(run, trials, proposals)
 
 
 def _evaluate_batch(run, manifest, backend, trials, pending, transition, stop_event, *, resumed):
     plan = manifest["settings"]
     waiting = deque(pending)
     active = {}
-    workers = min(plan.get("parallel_candidates", 1), len(waiting))
+    stage = trials[pending[0] - 1]["proposal"].get("stage", "bo")
+    phase = plan[REFINEMENT_SETTINGS[stage]] if stage in REFINEMENT_SETTINGS else plan
+    workers = min(phase.get("parallel_candidates", 1), len(waiting))
     executor = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="bo-candidate")
 
     def record(number, result, *, report_transition=True):
@@ -817,7 +970,7 @@ def _evaluate_batch(run, manifest, backend, trials, pending, transition, stop_ev
                 folder = _attempt_path(run, number)
                 if not folder.exists():
                     _write_proposal(run, proposal)
-                print(f"Batch {proposal['batch_number']}, trial {number}/{plan['max_attempts']}: "
+                print(f"{stage.upper()} batch {proposal['batch_number']}, trial {number}: "
                       f"{proposal.get('proposal_source')}", flush=True)
                 future = executor.submit(_evaluate, folder, proposal, backend, manifest, resumed=resumed)
                 active[future] = number
@@ -845,30 +998,62 @@ def _evaluate_batch(run, manifest, backend, trials, pending, transition, stop_ev
 
 def _run_batches(run, manifest, backend, proposer, trials, transition, stop_event):
     plan = manifest["settings"]
-    pending = [t["proposal"]["trial_number"] for t in trials if t["result"] is None]
+    pending = [t["proposal"]["trial_number"] for t in trials[:plan["max_attempts"]] if t["result"] is None]
     while pending or len(trials) < plan["max_attempts"]:
         if stop_event.is_set():
             raise KeyboardInterrupt
         resumed = bool(pending)
         if not resumed:
-            pending = _propose_batch(run, plan, trials, proposer)
+            pending = _propose_batch(run, manifest, trials, proposer)
             for number in pending:
                 transition("proposed", trials[number - 1]["proposal"])
         _evaluate_batch(run, manifest, backend, trials, pending, transition, stop_event, resumed=resumed)
         pending = []
 
 
-def run_trials(run, manifest, backend, proposer, *, batch_proposer=None, stop_event=None, on_transition=None):
+def _run_refinement(run, manifest, backend, planner, trials, transition, stop_event, stage):
+    plan = manifest["settings"][REFINEMENT_SETTINGS[stage]]
+    saved = _read_refinement_plan(run, stage, plan["max_attempts"])
+    if saved is None:
+        if stop_event.is_set():
+            raise KeyboardInterrupt
+        begin = time.monotonic()
+        draft = planner(_training_rows(manifest, trials), [t["proposal"] for t in trials])
+        proposals = draft["proposals"]
+        if len(proposals) > plan["max_attempts"]:
+            raise StateError(f"{stage} plan exceeds the configured evaluation budget")
+        _stamp_batch(run, trials, proposals, time.monotonic() - begin, stage)
+        draft = {**draft, "schema_version": SCHEMA, "run_id": run.name}
+        atomic_json(_refinement_plan_path(run, stage), draft)
+        _checkpoint(run, trials, "running", batched=True)
+    else:
+        draft = saved[0]
+    if draft["proposals"] and len(trials) == manifest["settings"]["max_attempts"]:
+        pending = _publish_batch(run, trials, draft["proposals"])
+        for number in pending:
+            transition("proposed", trials[number - 1]["proposal"])
+    else:
+        pending = [t["proposal"]["trial_number"] for t in trials if t["result"] is None]
+    if pending:
+        _evaluate_batch(run, manifest, backend, trials, pending, transition, stop_event, resumed=saved is not None)
+
+
+def run_trials(run, manifest, backend, proposer, *, batch_proposer=None, grid_planner=None, mh_planner=None, stop_event=None,
+               on_transition=None):
     """Drive the frozen sequential or batch plan. Caller owns the writer lock."""
     plan = manifest["settings"]
-    batched = _batch_size(plan) > 1
+    batched = _ledger_limits(plan)[1] > 1
+    stage = _refinement_stage(plan)
     trials = browse_run(run, strict_artifacts=True)["trials"]
     _checkpoint(run, trials, "running", batched=batched)
     transition = on_transition or (lambda *_: None)
     try:
         if batched:
-            _run_batches(run, manifest, backend, batch_proposer, trials, transition,
-                         stop_event if stop_event is not None else Event())
+            stop_event = stop_event if stop_event is not None else Event()
+            _run_batches(run, manifest, backend, batch_proposer, trials, transition, stop_event)
+            if stage:
+                planner = grid_planner if stage == "grid" else mh_planner
+                _run_refinement(run, manifest, backend, planner, trials, transition, stop_event, stage)
         else:
             _run_sequential(run, manifest, backend, proposer, trials, transition)
     except KeyboardInterrupt:
@@ -882,8 +1067,17 @@ def run_trials(run, manifest, backend, proposer, *, batch_proposer=None, stop_ev
     count = len(_scores(trials))
     fixed_plane = _all_parameters_fixed(plan)
     reason = "fixed_parameters_evaluated" if fixed_plane else "budget_exhausted"
+    if stage:
+        reason = f"bo_{stage}_completed" if count else "no_valid_rms"
+        if stage == "mh":
+            draft, _ = _read_refinement_plan(run, stage, plan["mh"]["max_attempts"])
+            reason = draft["reason"] or reason
     checkpoint = _checkpoint(run, trials, "finished", reason, batched=batched)
-    if fixed_plane:
+    if stage:
+        label = "local grid" if stage == "grid" else "MH"
+        print(f"BO and {label} finished. Observed {count} of {len(trials)} trials. "
+              f"Best trial: {_best_trial(trials)}", flush=True)
+    elif fixed_plane:
         print(f"Fixed-parameter evaluation finished. Observed {count} of {len(trials)} trials.", flush=True)
     else:
         print(f"Budget exhausted. Observed {count} of {len(trials)} trials "
@@ -929,9 +1123,9 @@ def _worker(request_path, lock_descriptor):
         torch.set_num_interop_threads(1)
     from functools import partial
     from plane_cut_bayesian_optimization_backend import CampaignBackend
-    from plane_cut_bayesian_optimization_proposals import PlaneGeometry, propose, propose_batch
+    from plane_cut_bayesian_optimization_proposals import PlaneGeometry, fit_final_bo, propose, propose_batch
 
-    stop_event = Event() if _batch_size(plan) > 1 else None
+    stop_event = Event() if _ledger_limits(plan)[1] > 1 else None
     backend = CampaignBackend(plan, Path(request["cwd"]) / "evaluation", stop_event=stop_event)
     inspection = dict(backend.inspect())
     mesh = inspection.pop("mesh")
@@ -947,9 +1141,26 @@ def _worker(request_path, lock_descriptor):
         if any(manifest[key] != request[key] for key in ("settings", "files", "runtime")) or manifest["inspection"] != inspection:
             raise StateError("Evaluation environment or frozen numerical conditions changed. Resume stopped.")
     print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
+
+    def grid_planner(observations, prior_proposals):
+        from plane_cut_bayesian_optimization_grid import plan_grid
+
+        gp, fit = fit_final_bo(plan, observations, through_trial=len(prior_proposals))
+        return {**plan_grid(geometry, plan, observations, prior_proposals, gp), "final_fit": fit}
+
+    mh_planner = None
+    if plan.get("mh") is not None:
+        from emcee.moves import MHMove
+        from plane_cut_bayesian_optimization_mh import plan_mh_stage
+
+        if not callable(MHMove):
+            raise StateError("Required emcee MHMove API is unavailable")
+        mh_planner = partial(plan_mh_stage, geometry, plan, stop_event=stop_event)
+
     try:
         run_trials(run, manifest, backend, partial(propose, plan, geometry),
-                   batch_proposer=partial(propose_batch, plan, geometry), stop_event=stop_event)
+                   batch_proposer=partial(propose_batch, plan, geometry), grid_planner=grid_planner,
+                   mh_planner=mh_planner, stop_event=stop_event)
     except KeyboardInterrupt:
         saved = browse_run(run, strict_artifacts=True)
         checkpoint = saved["checkpoint"]

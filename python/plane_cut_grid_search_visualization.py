@@ -229,7 +229,12 @@ def _color_axis(values):
         low = max(0, low - margin)
         if math.isfinite(high + margin):
             high += margin
-    return {"cmin": low, "cmax": high, "colorscale": "Viridis", "colorbar": {"title": "正規化 RMS"}}
+    return {
+        "cmin": low,
+        "cmax": high,
+        "colorscale": "Jet",
+        "colorbar": {"title": "正規化 RMS"},
+    }
 
 
 def _place_legend_below_plot(figure, height):

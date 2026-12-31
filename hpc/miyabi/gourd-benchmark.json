@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "original_mesh": "../../examples/asymmetric_gourd.msh",
+  "campaign_template": "../../python/Demos/cut_configuration_config.example.json",
+  "experiment_root": "../../results-miyabi/gourd-benchmark",
+  "grid": {
+    "phi_deg": [-60, -30, 0, 30, 60, 90],
+    "psi_deg": [-60, -30, 0, 30, 60],
+    "offset": {"mode": "bbox_fraction", "values": [-0.1, 0, 0.1]}
+  },
+  "campaign_overrides": {
+    "cutter": {"repair_boundary": true, "repair_method": "qem-flip"},
+    "execution": {"threads": 1, "max_candidates": 90, "max_total_parts": 10000},
+    "reuse": {"enabled": false}
+  }
+}
